@@ -1,0 +1,43 @@
+name: Auto match scanner V1
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Run scanner
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TARGET_DATE: today
+          RELEG_ZONE: 5
+          LEAGUES: eng.2,ita.2,esp.2,ger.2,ned.2,fra.2,por.2
+          SEND_STATUS: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+        run: python scan_once_v1.py
+
+      - name: Save sent state
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add auto_sent_v1.json
+          git diff --cached --quiet || git commit -m "Update sent state v1"
+          git push
