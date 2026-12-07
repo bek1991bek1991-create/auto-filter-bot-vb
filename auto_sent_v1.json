@@ -1,1 +1,20 @@
-{}
+{
+  "ned.2:401875834": {
+    "date": "2026-12-07",
+    "match": "FC Dordrecht - Vitesse",
+    "league": "ned.2",
+    "sent_at": "2026-12-07T00:46:24.897971"
+  },
+  "ned.2:401875831": {
+    "date": "2026-12-07",
+    "match": "Jong FC Utrecht - Almere City",
+    "league": "ned.2",
+    "sent_at": "2026-12-07T00:46:24.897994"
+  },
+  "fra.2:401876675": {
+    "date": "2026-12-07",
+    "match": "Rodez Aveyron - Stade de Reims",
+    "league": "fra.2",
+    "sent_at": "2026-12-07T00:46:25.078550"
+  }
+}
