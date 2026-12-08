@@ -16,5 +16,11 @@
     "match": "Rodez Aveyron - Stade de Reims",
     "league": "fra.2",
     "sent_at": "2026-12-07T00:46:25.078550"
+  },
+  "ita.2:401899502": {
+    "date": "2026-12-08",
+    "match": "Vicenza - Mantova",
+    "league": "ita.2",
+    "sent_at": "2026-12-08T00:53:30.052800"
   }
 }
