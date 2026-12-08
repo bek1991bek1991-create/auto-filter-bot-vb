@@ -30,8 +30,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TARGET_DATE: today
           RELEG_ZONE: 5
-          LEAGUES: LEAGUES: >-
-  eng.1,eng.2,eng.3,eng.4,eng.5,
+          LEAGUES: eng.1,eng.2,eng.3,eng.4,eng.5,
   ita.1,ita.2,ita.3,
   esp.1,esp.2,esp.3,
   ger.1,ger.2,ger.3,ger.4,
