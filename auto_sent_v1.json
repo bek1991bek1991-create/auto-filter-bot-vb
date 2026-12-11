@@ -64,5 +64,59 @@
     "match": "Independiente Santa Fe - Independiente Medellín",
     "league": "col.1",
     "sent_at": "2026-12-09T00:52:32.334168"
+  },
+  "ita.1:401874775": {
+    "date": "2026-12-11",
+    "match": "Udinese - Frosinone",
+    "league": "ita.1",
+    "sent_at": "2026-12-11T01:04:00.894899"
+  },
+  "esp.1:401882773": {
+    "date": "2026-12-11",
+    "match": "Elche - Sevilla",
+    "league": "esp.1",
+    "sent_at": "2026-12-11T01:04:01.256652"
+  },
+  "fra.1:401876375": {
+    "date": "2026-12-11",
+    "match": "AJ Auxerre - Toulouse",
+    "league": "fra.1",
+    "sent_at": "2026-12-11T01:04:02.525770"
+  },
+  "fra.2:401876671": {
+    "date": "2026-12-11",
+    "match": "Stade Laval - Dunkerque",
+    "league": "fra.2",
+    "sent_at": "2026-12-11T01:04:02.890261"
+  },
+  "ned.2:401876069": {
+    "date": "2026-12-11",
+    "match": "Jong FC Utrecht - RKC Waalwijk",
+    "league": "ned.2",
+    "sent_at": "2026-12-11T01:04:03.224624"
+  },
+  "ned.2:401876072": {
+    "date": "2026-12-11",
+    "match": "Vitesse - Helmond Sport",
+    "league": "ned.2",
+    "sent_at": "2026-12-11T01:04:03.224641"
+  },
+  "sco.2:401878511": {
+    "date": "2026-12-11",
+    "match": "Arbroath - Partick Thistle",
+    "league": "sco.2",
+    "sent_at": "2026-12-11T01:04:04.307378"
+  },
+  "aut.1:401881726": {
+    "date": "2026-12-11",
+    "match": "Austria Lustenau - TSV Hartberg",
+    "league": "aut.1",
+    "sent_at": "2026-12-11T01:04:05.073008"
+  },
+  "aus.1:401892128": {
+    "date": "2026-12-11",
+    "match": "Adelaide United FC - Macarthur FC",
+    "league": "aus.1",
+    "sent_at": "2026-12-11T01:04:12.099961"
   }
 }
