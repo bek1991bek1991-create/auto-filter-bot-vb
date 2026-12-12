@@ -118,5 +118,197 @@
     "match": "Adelaide United FC - Macarthur FC",
     "league": "aus.1",
     "sent_at": "2026-12-11T01:04:12.099961"
+  },
+  "eng.1:401879206": {
+    "date": "2026-12-12",
+    "match": "Fulham - Brentford",
+    "league": "eng.1",
+    "sent_at": "2026-12-12T00:59:24.750422"
+  },
+  "eng.1:401878744": {
+    "date": "2026-12-12",
+    "match": "Ipswich Town - Newcastle United",
+    "league": "eng.1",
+    "sent_at": "2026-12-12T00:59:24.750440"
+  },
+  "eng.2:401880094": {
+    "date": "2026-12-12",
+    "match": "Preston North End - Middlesbrough",
+    "league": "eng.2",
+    "sent_at": "2026-12-12T00:59:24.886816"
+  },
+  "eng.4:401881224": {
+    "date": "2026-12-12",
+    "match": "Crawley Town - Newport County",
+    "league": "eng.4",
+    "sent_at": "2026-12-12T00:59:25.867473"
+  },
+  "eng.4:401881221": {
+    "date": "2026-12-12",
+    "match": "Oldham Athletic - Gillingham",
+    "league": "eng.4",
+    "sent_at": "2026-12-12T00:59:25.867493"
+  },
+  "eng.4:401881220": {
+    "date": "2026-12-12",
+    "match": "Rotherham United - Walsall",
+    "league": "eng.4",
+    "sent_at": "2026-12-12T00:59:25.867499"
+  },
+  "ita.2:401899496": {
+    "date": "2026-12-12",
+    "match": "Juve Stabia - Padova",
+    "league": "ita.2",
+    "sent_at": "2026-12-12T00:59:26.221642"
+  },
+  "esp.1:401882771": {
+    "date": "2026-12-12",
+    "match": "Levante - Alavés",
+    "league": "esp.1",
+    "sent_at": "2026-12-12T00:59:26.558993"
+  },
+  "esp.1:401882770": {
+    "date": "2026-12-12",
+    "match": "Málaga - Barcelona",
+    "league": "esp.1",
+    "sent_at": "2026-12-12T00:59:26.559011"
+  },
+  "esp.2:401883093": {
+    "date": "2026-12-12",
+    "match": "Cádiz - CD Sabadell",
+    "league": "esp.2",
+    "sent_at": "2026-12-12T00:59:26.789312"
+  },
+  "ger.1:401884701": {
+    "date": "2026-12-12",
+    "match": "SC Paderborn 07 - SV Elversberg",
+    "league": "ger.1",
+    "sent_at": "2026-12-12T00:59:27.057420"
+  },
+  "ger.1:401884705": {
+    "date": "2026-12-12",
+    "match": "Borussia Mönchengladbach - Eintracht Frankfurt",
+    "league": "ger.1",
+    "sent_at": "2026-12-12T00:59:27.057438"
+  },
+  "ger.2:401885026": {
+    "date": "2026-12-12",
+    "match": "Holstein Kiel - Hannover 96",
+    "league": "ger.2",
+    "sent_at": "2026-12-12T00:59:27.379697"
+  },
+  "fra.1:401876376": {
+    "date": "2026-12-12",
+    "match": "Angers - Strasbourg",
+    "league": "fra.1",
+    "sent_at": "2026-12-12T00:59:27.680434"
+  },
+  "fra.1:401876373": {
+    "date": "2026-12-12",
+    "match": "Le Havre AC - Le Mans",
+    "league": "fra.1",
+    "sent_at": "2026-12-12T00:59:27.680450"
+  },
+  "ned.1:401875516": {
+    "date": "2026-12-12",
+    "match": "FC Utrecht - Fortuna Sittard",
+    "league": "ned.1",
+    "sent_at": "2026-12-12T00:59:28.395294"
+  },
+  "por.1:401885373": {
+    "date": "2026-12-12",
+    "match": "Estoril - Santa Clara",
+    "league": "por.1",
+    "sent_at": "2026-12-12T00:59:28.849534"
+  },
+  "por.1:401885371": {
+    "date": "2026-12-12",
+    "match": "Maritimo - Rio Ave",
+    "league": "por.1",
+    "sent_at": "2026-12-12T00:59:28.849548"
+  },
+  "bel.1:401878923": {
+    "date": "2026-12-12",
+    "match": "KV Kortrijk - Lommel SK",
+    "league": "bel.1",
+    "sent_at": "2026-12-12T00:59:29.485762"
+  },
+  "bel.1:401878922": {
+    "date": "2026-12-12",
+    "match": "RAAL La Louvière - Antwerp",
+    "league": "bel.1",
+    "sent_at": "2026-12-12T00:59:29.485781"
+  },
+  "sco.1:401878310": {
+    "date": "2026-12-12",
+    "match": "Kilmarnock - Dundee",
+    "league": "sco.1",
+    "sent_at": "2026-12-12T00:59:29.799288"
+  },
+  "sco.2:401878510": {
+    "date": "2026-12-12",
+    "match": "Ayr United - Livingston",
+    "league": "sco.2",
+    "sent_at": "2026-12-12T00:59:31.301939"
+  },
+  "aut.1:401881727": {
+    "date": "2026-12-12",
+    "match": "WSG Swarovski Tirol - SC Rheindorf Altach",
+    "league": "aut.1",
+    "sent_at": "2026-12-12T00:59:31.663778"
+  },
+  "gre.1:401896803": {
+    "date": "2026-12-12",
+    "match": "Iraklis - Aris",
+    "league": "gre.1",
+    "sent_at": "2026-12-12T00:59:35.884250"
+  },
+  "gre.1:401896710": {
+    "date": "2026-12-12",
+    "match": "Levadiakos - Asteras Tripoli",
+    "league": "gre.1",
+    "sent_at": "2026-12-12T00:59:35.884266"
+  },
+  "tur.1:401888227": {
+    "date": "2026-12-12",
+    "match": "Eyupspor - Galatasaray",
+    "league": "tur.1",
+    "sent_at": "2026-12-12T00:59:36.168712"
+  },
+  "jpn.1:401877495": {
+    "date": "2026-12-12",
+    "match": "Cerezo Osaka - Machida Zelvia",
+    "league": "jpn.1",
+    "sent_at": "2026-12-12T00:59:39.595307"
+  },
+  "jpn.1:401877496": {
+    "date": "2026-12-12",
+    "match": "Gamba Osaka - Tokyo Verdy 1969",
+    "league": "jpn.1",
+    "sent_at": "2026-12-12T00:59:39.595322"
+  },
+  "aus.1:401892125": {
+    "date": "2026-12-12",
+    "match": "Central Coast Mariners FC - Brisbane Roar FC",
+    "league": "aus.1",
+    "sent_at": "2026-12-12T00:59:40.284155"
+  },
+  "bol.1:401938079": {
+    "date": "2026-12-12",
+    "match": "ABB - Nacional Potosí",
+    "league": "bol.1",
+    "sent_at": "2026-12-12T00:59:43.251826"
+  },
+  "bol.1:401938062": {
+    "date": "2026-12-12",
+    "match": "GV San José - Independiente Petrolero",
+    "league": "bol.1",
+    "sent_at": "2026-12-12T00:59:43.251841"
+  },
+  "bol.1:401938061": {
+    "date": "2026-12-12",
+    "match": "Real Tomayapo - Universitario de Vinto",
+    "league": "bol.1",
+    "sent_at": "2026-12-12T00:59:43.251849"
   }
 }
