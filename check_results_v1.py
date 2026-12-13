@@ -176,7 +176,7 @@ def get_team(competitors, side):
     return None
 
 
-def first_half_goals(team):
+def first_period_score_from_team(team):
     lines = team.get("linescores") or []
 
     if not lines:
@@ -194,17 +194,47 @@ def first_half_goals(team):
             if value is not None:
                 return value
 
-    if len(lines) >= 2:
-        first = lines[0] or {}
+    first = lines[0] or {}
 
-        value = int_or_none(first.get("value"))
+    value = int_or_none(first.get("value"))
 
-        if value is None:
-            value = int_or_none(first.get("displayValue"))
+    if value is None:
+        value = int_or_none(first.get("displayValue"))
 
-        return value
+    return value
 
-    return None
+
+def first_half_from_scoreboard(home, away):
+    home_ht = first_period_score_from_team(home)
+    away_ht = first_period_score_from_team(away)
+
+    if home_ht is None or away_ht is None:
+        return None, None
+
+    return home_ht, away_ht
+
+
+def first_half_from_summary_header(summary, home_id, away_id):
+    header = summary.get("header") or {}
+
+    home_id = str(home_id or "")
+    away_id = str(away_id or "")
+
+    for competition in header.get("competitions") or []:
+        values = {}
+
+        for team in competition.get("competitors") or []:
+            team_id = str((team.get("team") or {}).get("id") or "")
+
+            value = first_period_score_from_team(team)
+
+            if team_id and value is not None:
+                values[team_id] = value
+
+        if home_id in values and away_id in values:
+            return values[home_id], values[away_id]
+
+    return None, None
 
 
 def event_text(item):
@@ -231,6 +261,9 @@ def event_period(item):
 
     if number == 1:
         return 1
+
+    if number == 2:
+        return 2
 
     clock = item.get("clock") or {}
 
@@ -297,7 +330,10 @@ def count_goals_first_half(items, home_id, away_id):
     away = 0
 
     found_goal_event = False
-    unattributed_first_half_goal = False
+    unknown_goal_event = False
+
+    home_id = str(home_id or "")
+    away_id = str(away_id or "")
 
     for item in items:
         text = event_text(item)
@@ -307,24 +343,30 @@ def count_goals_first_half(items, home_id, away_id):
 
         found_goal_event = True
 
-        if event_period(item) != 1:
+        period = event_period(item)
+
+        if period is None:
+            unknown_goal_event = True
+            continue
+
+        if period != 1:
             continue
 
         team_id = event_team_id(item)
 
-        if team_id and team_id == str(home_id):
+        if team_id == home_id:
             home += 1
 
-        elif team_id and team_id == str(away_id):
+        elif team_id == away_id:
             away += 1
 
         else:
-            unattributed_first_half_goal = True
+            unknown_goal_event = True
 
     if not found_goal_event:
         return None, None
 
-    if unattributed_first_half_goal:
+    if unknown_goal_event:
         return None, None
 
     return home, away
@@ -336,7 +378,7 @@ def first_half_from_details(competition, home_id, away_id):
     return count_goals_first_half(details, home_id, away_id)
 
 
-def first_half_from_summary(summary, home_id, away_id):
+def first_half_from_summary_events(summary, home_id, away_id):
     items = collect_event_items(summary)
 
     return count_goals_first_half(items, home_id, away_id)
@@ -344,7 +386,7 @@ def first_half_from_summary(summary, home_id, away_id):
 
 def scored_by_label(home_name, away_name, home_ht, away_ht):
     if home_ht is None or away_ht is None:
-        return "нет данных ESPN по 1-му тайму"
+        return "нет надёжных данных ESPN по 1-му тайму"
 
     if home_ht > 0 and away_ht > 0:
         return "обе команды"
@@ -451,12 +493,11 @@ def calc_stats(rows):
     }
 
 
-def render_stats(title, st):
+def render_stats(st):
     return (
-        f"<b>{title}</b>\n"
-        f"Всего матчей в базе: {st['total']}\n"
+        f"Всего проверено матчей: {st['total']}\n"
         f"Завершено и определено: {st['decided']}\n"
-        f"Прошло фильтр: {st['passed']}\n\n"
+        f"Прошло фильтр / кандидатов: {st['passed']}\n\n"
 
         f"Гол в 1-м тайме любой команды:\n"
         f"➕ Плюс: {st['plus']}\n"
@@ -493,14 +534,14 @@ def stats_block(results):
     total_stats = calc_stats(all_rows)
 
     return (
-        f"🌙 <b>СТАТИСТИКА ЗА ВЧЕРА ({yesterday})</b>\n"
-        f"{render_stats('', yesterday_stats)}\n\n"
+        f"🌙 <b>СТАТИСТИКА ПО МАТЧАМ ВЧЕРА ({yesterday})</b>\n"
+        f"{render_stats(yesterday_stats)}\n\n"
         f"━━━━━━━━━━━━━━━━━━\n\n"
-        f"📊 <b>СТАТИСТИКА ЗА СЕГОДНЯ ({today})</b>\n"
-        f"{render_stats('', today_stats)}\n\n"
+        f"📊 <b>СТАТИСТИКА ПО МАТЧАМ СЕГОДНЯ ({today})</b>\n"
+        f"{render_stats(today_stats)}\n\n"
         f"━━━━━━━━━━━━━━━━━━\n\n"
         f"📈 <b>СТАТИСТИКА ЗА ВСЁ ВРЕМЯ</b>\n"
-        f"{render_stats('', total_stats)}"
+        f"{render_stats(total_stats)}"
     )
 
 
@@ -520,6 +561,7 @@ def build_result_lines(items):
             f"<b>{e(item['home_name'])} {e(item['final_score'])} "
             f"{e(item['away_name'])}</b>",
             f"Счёт 1-го тайма: <b>{e(item['ht_score'])}</b>",
+            f"Источник 1-го тайма: {e(item.get('ht_source', '—'))}",
             f"Кто забил в 1-м тайме: {e(item['scored_by'])}",
             f"Гол в 1-м тайме любой команды: "
             f"<b>{item['result_1h']}</b>",
@@ -636,39 +678,59 @@ def main():
         if home_score is None or away_score is None:
             continue
 
-        home_ht = first_half_goals(home)
-        away_ht = first_half_goals(away)
-
         summary = get_summary(
             league_code,
             event_id,
             cache
         )
 
+        home_ht = None
+        away_ht = None
+        ht_source = "нет данных ESPN по 1-му тайму"
+
+        # 1. Самый надёжный источник: ESPN summary header
+        home_ht, away_ht = first_half_from_summary_header(
+            summary,
+            home_id,
+            away_id
+        )
+
+        if home_ht is not None and away_ht is not None:
+            ht_source = "ESPN summary: счёт 1-го тайма"
+
+        # 2. Scoreboard linescores
         if home_ht is None or away_ht is None:
-            d_home, d_away = first_half_from_details(
+            home_ht, away_ht = first_half_from_scoreboard(home, away)
+
+            if home_ht is not None and away_ht is not None:
+                ht_source = "ESPN scoreboard linescores"
+
+        # 3. События матча в scoreboard
+        if home_ht is None or away_ht is None:
+            home_ht, away_ht = first_half_from_details(
                 competition,
                 home_id,
                 away_id
             )
 
-            if d_home is not None and d_away is not None:
-                home_ht, away_ht = d_home, d_away
+            if home_ht is not None and away_ht is not None:
+                ht_source = "ESPN scoreboard events"
 
+        # 4. События матча в summary
         if home_ht is None or away_ht is None:
-            d_home, d_away = first_half_from_summary(
+            home_ht, away_ht = first_half_from_summary_events(
                 summary,
                 home_id,
                 away_id
             )
 
-            if d_home is not None and d_away is not None:
-                home_ht, away_ht = d_home, d_away
+            if home_ht is not None and away_ht is not None:
+                ht_source = "ESPN summary events"
 
         if home_ht is None or away_ht is None:
             result_1h = "UNKNOWN"
             ht_score_text = "нет данных"
-            scored_by = "нет данных ESPN по 1-му тайму"
+            scored_by = "нет надёжных данных ESPN по 1-му тайму"
         else:
             ht_total = home_ht + away_ht
             result_1h = "WIN" if ht_total >= 1 else "LOSE"
@@ -707,6 +769,7 @@ def main():
             "home_ht_goals": home_ht,
             "away_ht_goals": away_ht,
             "ht_score": ht_score_text,
+            "ht_source": ht_source,
             "scored_by": scored_by,
 
             "result_1h": result_1h,
