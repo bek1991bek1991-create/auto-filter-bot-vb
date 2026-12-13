@@ -1,1 +1,46 @@
-{}
+{
+  "ita.1:401875007": {
+    "date": "2026-12-13",
+    "league_code": "ita.1",
+    "league": "ita.1",
+    "event_id": "401875007",
+    "match": "Lazio - AS Roma",
+    "home_name": "Lazio",
+    "away_name": "AS Roma",
+    "final_home_goals": 2,
+    "final_away_goals": 1,
+    "final_total_goals": 3,
+    "final_score": "2-1",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-13T16:54:08.307410+03:00",
+    "checked_at": "2026-12-13T16:54:08.307410+03:00"
+  },
+  "ned.1:401875514": {
+    "date": "2026-12-13",
+    "league_code": "ned.1",
+    "league": "ned.1",
+    "event_id": "401875514",
+    "match": "PSV Eindhoven - Telstar",
+    "home_name": "PSV Eindhoven",
+    "away_name": "Telstar",
+    "final_home_goals": 4,
+    "final_away_goals": 1,
+    "final_total_goals": 5,
+    "final_score": "4-1",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-13T16:54:09.071102+03:00",
+    "checked_at": "2026-12-13T16:54:09.071102+03:00"
+  }
+}
