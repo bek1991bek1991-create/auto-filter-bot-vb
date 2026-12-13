@@ -1,0 +1,41 @@
+name: Daily stats V1
+
+on:
+  schedule:
+    - cron: "50 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily_stats:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Send daily stats
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TIMEZONE_OFFSET_HOURS: 3
+          SEND_STATUS: true
+        run: python check_results_v1.py
+
+      - name: Save result state
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add results_all_v1.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Update results daily"
+          git push
