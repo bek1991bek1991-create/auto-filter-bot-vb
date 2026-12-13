@@ -19,7 +19,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T16:54:08.307410+03:00",
-    "checked_at": "2026-12-13T21:51:09.351430+03:00"
+    "checked_at": "2026-12-13T23:09:10.419720+03:00"
   },
   "ned.1:401875514": {
     "date": "2026-12-13",
@@ -41,7 +41,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T16:54:09.071102+03:00",
-    "checked_at": "2026-12-13T21:51:10.612066+03:00"
+    "checked_at": "2026-12-13T23:09:10.780132+03:00"
   },
   "ger.2:401885022": {
     "date": "2026-12-13",
@@ -63,7 +63,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T17:54:57.646588+03:00",
-    "checked_at": "2026-12-13T21:51:10.328832+03:00"
+    "checked_at": "2026-12-13T23:09:10.685358+03:00"
   },
   "ger.2:401885028": {
     "date": "2026-12-13",
@@ -85,7 +85,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T17:54:57.646620+03:00",
-    "checked_at": "2026-12-13T21:51:10.328857+03:00"
+    "checked_at": "2026-12-13T23:09:10.685380+03:00"
   },
   "ger.2:401885021": {
     "date": "2026-12-13",
@@ -107,7 +107,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T17:54:57.646629+03:00",
-    "checked_at": "2026-12-13T21:51:10.328865+03:00"
+    "checked_at": "2026-12-13T23:09:10.685387+03:00"
   },
   "bel.1:401878919": {
     "date": "2026-12-13",
@@ -129,7 +129,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T17:54:58.002584+03:00",
-    "checked_at": "2026-12-13T21:51:10.999769+03:00"
+    "checked_at": "2026-12-13T23:09:10.896096+03:00"
   },
   "tur.1:401888225": {
     "date": "2026-12-13",
@@ -151,7 +151,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T17:55:01.429017+03:00",
-    "checked_at": "2026-12-13T21:51:11.777710+03:00"
+    "checked_at": "2026-12-13T23:09:11.258432+03:00"
   },
   "eng.1:401878746": {
     "date": "2026-12-13",
@@ -173,7 +173,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:19.965870+03:00",
-    "checked_at": "2026-12-13T21:51:09.086735+03:00"
+    "checked_at": "2026-12-13T23:09:10.250659+03:00"
   },
   "eng.2:401880096": {
     "date": "2026-12-13",
@@ -195,7 +195,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T18:53:20.037358+03:00",
-    "checked_at": "2026-12-13T21:51:09.252976+03:00"
+    "checked_at": "2026-12-13T23:09:10.335999+03:00"
   },
   "ita.2:401899491": {
     "date": "2026-12-13",
@@ -217,7 +217,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:20.155064+03:00",
-    "checked_at": "2026-12-13T21:51:09.514590+03:00"
+    "checked_at": "2026-12-13T23:09:10.477863+03:00"
   },
   "esp.1:401882776": {
     "date": "2026-12-13",
@@ -239,7 +239,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:20.201700+03:00",
-    "checked_at": "2026-12-13T21:51:09.932381+03:00"
+    "checked_at": "2026-12-13T23:09:10.524147+03:00"
   },
   "esp.2:401883091": {
     "date": "2026-12-13",
@@ -261,7 +261,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:20.247897+03:00",
-    "checked_at": "2026-12-13T21:51:10.044412+03:00"
+    "checked_at": "2026-12-13T23:09:10.586375+03:00"
   },
   "ned.1:401875518": {
     "date": "2026-12-13",
@@ -283,7 +283,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T18:53:20.473540+03:00",
-    "checked_at": "2026-12-13T21:51:10.612102+03:00"
+    "checked_at": "2026-12-13T23:09:10.780163+03:00"
   },
   "ned.1:401875512": {
     "date": "2026-12-13",
@@ -305,7 +305,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T18:53:20.473548+03:00",
-    "checked_at": "2026-12-13T21:51:10.612113+03:00"
+    "checked_at": "2026-12-13T23:09:10.780172+03:00"
   },
   "aut.1:401881728": {
     "date": "2026-12-13",
@@ -327,7 +327,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T18:53:20.703854+03:00",
-    "checked_at": "2026-12-13T21:51:11.296944+03:00"
+    "checked_at": "2026-12-13T23:09:11.020103+03:00"
   },
   "aut.1:401881731": {
     "date": "2026-12-13",
@@ -349,7 +349,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:20.703883+03:00",
-    "checked_at": "2026-12-13T21:51:11.296976+03:00"
+    "checked_at": "2026-12-13T23:09:11.020126+03:00"
   },
   "tur.1:401888224": {
     "date": "2026-12-13",
@@ -371,7 +371,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:21.041867+03:00",
-    "checked_at": "2026-12-13T21:51:11.777738+03:00"
+    "checked_at": "2026-12-13T23:09:11.258459+03:00"
   },
   "eng.1:401878745": {
     "date": "2026-12-13",
@@ -393,7 +393,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T19:53:07.845887+03:00",
-    "checked_at": "2026-12-13T21:51:09.086776+03:00"
+    "checked_at": "2026-12-13T23:09:10.250691+03:00"
   },
   "eng.1:401878741": {
     "date": "2026-12-13",
@@ -415,7 +415,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T19:53:07.845901+03:00",
-    "checked_at": "2026-12-13T21:51:09.086789+03:00"
+    "checked_at": "2026-12-13T23:09:10.250728+03:00"
   },
   "ita.1:401874766": {
     "date": "2026-12-13",
@@ -437,7 +437,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T19:53:07.907935+03:00",
-    "checked_at": "2026-12-13T21:51:09.351484+03:00"
+    "checked_at": "2026-12-13T23:09:10.419762+03:00"
   },
   "ita.2:401899497": {
     "date": "2026-12-13",
@@ -459,7 +459,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T19:53:07.958386+03:00",
-    "checked_at": "2026-12-13T21:51:09.514560+03:00"
+    "checked_at": "2026-12-13T23:09:10.477839+03:00"
   },
   "ita.2:401899490": {
     "date": "2026-12-13",
@@ -481,7 +481,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T19:53:07.958430+03:00",
-    "checked_at": "2026-12-13T21:51:09.514600+03:00"
+    "checked_at": "2026-12-13T23:09:10.477875+03:00"
   },
   "ger.1:401884706": {
     "date": "2026-12-13",
@@ -503,7 +503,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T19:53:08.080216+03:00",
-    "checked_at": "2026-12-13T21:51:10.188592+03:00"
+    "checked_at": "2026-12-13T23:09:10.646350+03:00"
   },
   "fra.1:401876372": {
     "date": "2026-12-13",
@@ -525,7 +525,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T19:53:08.206628+03:00",
-    "checked_at": "2026-12-13T21:51:10.500050+03:00"
+    "checked_at": "2026-12-13T23:09:10.726995+03:00"
   },
   "bel.1:401878918": {
     "date": "2026-12-13",
@@ -547,7 +547,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T19:53:08.356157+03:00",
-    "checked_at": "2026-12-13T21:51:10.999798+03:00"
+    "checked_at": "2026-12-13T23:09:10.896119+03:00"
   },
   "sco.1:401878311": {
     "date": "2026-12-13",
@@ -569,7 +569,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T19:53:08.393871+03:00",
-    "checked_at": "2026-12-13T21:51:11.205902+03:00"
+    "checked_at": "2026-12-13T23:09:10.950727+03:00"
   },
   "esp.1:401882774": {
     "date": "2026-12-13",
@@ -591,7 +591,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T20:52:22.109836+03:00",
-    "checked_at": "2026-12-13T21:51:09.932411+03:00"
+    "checked_at": "2026-12-13T23:09:10.524170+03:00"
   },
   "esp.2:401883090": {
     "date": "2026-12-13",
@@ -613,7 +613,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T20:52:22.166220+03:00",
-    "checked_at": "2026-12-13T21:51:10.044432+03:00"
+    "checked_at": "2026-12-13T23:09:10.586399+03:00"
   },
   "ned.1:401875519": {
     "date": "2026-12-13",
@@ -635,7 +635,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T20:52:22.583121+03:00",
-    "checked_at": "2026-12-13T21:51:10.612123+03:00"
+    "checked_at": "2026-12-13T23:09:10.780180+03:00"
   },
   "por.1:401885374": {
     "date": "2026-12-13",
@@ -657,7 +657,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T20:52:22.702379+03:00",
-    "checked_at": "2026-12-13T21:51:10.759470+03:00"
+    "checked_at": "2026-12-13T23:09:10.839744+03:00"
   },
   "por.1:401885370": {
     "date": "2026-12-13",
@@ -679,7 +679,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T20:52:22.702415+03:00",
-    "checked_at": "2026-12-13T21:51:10.759503+03:00"
+    "checked_at": "2026-12-13T23:09:10.839772+03:00"
   },
   "gre.1:401896712": {
     "date": "2026-12-13",
@@ -701,7 +701,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T20:52:23.079866+03:00",
-    "checked_at": "2026-12-13T21:51:11.579203+03:00"
+    "checked_at": "2026-12-13T23:09:11.176711+03:00"
   },
   "eng.1:401879208": {
     "date": "2026-12-13",
@@ -723,7 +723,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T21:51:09.086802+03:00",
-    "checked_at": "2026-12-13T21:51:09.086802+03:00"
+    "checked_at": "2026-12-13T23:09:10.250745+03:00"
   },
   "ita.2:401899499": {
     "date": "2026-12-13",
@@ -745,7 +745,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T21:51:09.514609+03:00",
-    "checked_at": "2026-12-13T21:51:09.514609+03:00"
+    "checked_at": "2026-12-13T23:09:10.477886+03:00"
   },
   "ger.1:401884707": {
     "date": "2026-12-13",
@@ -767,7 +767,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T21:51:10.188609+03:00",
-    "checked_at": "2026-12-13T21:51:10.188609+03:00"
+    "checked_at": "2026-12-13T23:09:10.646373+03:00"
   },
   "fra.1:401876369": {
     "date": "2026-12-13",
@@ -789,7 +789,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T21:51:10.500082+03:00",
-    "checked_at": "2026-12-13T21:51:10.500082+03:00"
+    "checked_at": "2026-12-13T23:09:10.727020+03:00"
   },
   "aut.1:401881730": {
     "date": "2026-12-13",
@@ -811,7 +811,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T21:51:11.296986+03:00",
-    "checked_at": "2026-12-13T21:51:11.296986+03:00"
+    "checked_at": "2026-12-13T23:09:11.020138+03:00"
   },
   "nor.1:401843507": {
     "date": "2026-12-13",
@@ -833,7 +833,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T21:51:11.457759+03:00",
-    "checked_at": "2026-12-13T21:51:11.457759+03:00"
+    "checked_at": "2026-12-13T23:09:11.094075+03:00"
   },
   "nor.1:401843509": {
     "date": "2026-12-13",
@@ -855,7 +855,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T21:51:11.457791+03:00",
-    "checked_at": "2026-12-13T21:51:11.457791+03:00"
+    "checked_at": "2026-12-13T23:09:11.094106+03:00"
   },
   "nor.1:401843513": {
     "date": "2026-12-13",
@@ -877,7 +877,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T21:51:11.457801+03:00",
-    "checked_at": "2026-12-13T21:51:11.457801+03:00"
+    "checked_at": "2026-12-13T23:09:11.094118+03:00"
   },
   "nor.1:401843514": {
     "date": "2026-12-13",
@@ -899,7 +899,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T21:51:11.457807+03:00",
-    "checked_at": "2026-12-13T21:51:11.457807+03:00"
+    "checked_at": "2026-12-13T23:09:11.094127+03:00"
   },
   "nor.1:401843511": {
     "date": "2026-12-13",
@@ -921,7 +921,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T21:51:11.457818+03:00",
-    "checked_at": "2026-12-13T21:51:11.457818+03:00"
+    "checked_at": "2026-12-13T23:09:11.094137+03:00"
   },
   "nor.1:401843512": {
     "date": "2026-12-13",
@@ -943,7 +943,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T21:51:11.457825+03:00",
-    "checked_at": "2026-12-13T21:51:11.457825+03:00"
+    "checked_at": "2026-12-13T23:09:11.094147+03:00"
   },
   "nor.1:401843508": {
     "date": "2026-12-13",
@@ -965,7 +965,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T21:51:11.457833+03:00",
-    "checked_at": "2026-12-13T21:51:11.457833+03:00"
+    "checked_at": "2026-12-13T23:09:11.094156+03:00"
   },
   "nor.1:401843510": {
     "date": "2026-12-13",
@@ -987,7 +987,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T21:51:11.457839+03:00",
-    "checked_at": "2026-12-13T21:51:11.457839+03:00"
+    "checked_at": "2026-12-13T23:09:11.094164+03:00"
   },
   "tur.1:401888223": {
     "date": "2026-12-13",
@@ -1009,6 +1009,182 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T21:51:11.777749+03:00",
-    "checked_at": "2026-12-13T21:51:11.777749+03:00"
+    "checked_at": "2026-12-13T23:09:11.258470+03:00"
+  },
+  "ita.1:401874761": {
+    "date": "2026-12-13",
+    "league_code": "ita.1",
+    "league": "ita.1",
+    "event_id": "401874761",
+    "match": "Parma - Fiorentina",
+    "home_name": "Parma",
+    "away_name": "Fiorentina",
+    "final_home_goals": 1,
+    "final_away_goals": 0,
+    "final_total_goals": 1,
+    "final_score": "1-0",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-13T23:09:10.419774+03:00",
+    "checked_at": "2026-12-13T23:09:10.419774+03:00"
+  },
+  "esp.1:401882768": {
+    "date": "2026-12-13",
+    "league_code": "esp.1",
+    "league": "esp.1",
+    "event_id": "401882768",
+    "match": "Real Sociedad - Getafe",
+    "home_name": "Real Sociedad",
+    "away_name": "Getafe",
+    "final_home_goals": 2,
+    "final_away_goals": 0,
+    "final_total_goals": 2,
+    "final_score": "2-0",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-13T23:09:10.524178+03:00",
+    "checked_at": "2026-12-13T23:09:10.524178+03:00"
+  },
+  "esp.2:401883092": {
+    "date": "2026-12-13",
+    "league_code": "esp.2",
+    "league": "esp.2",
+    "event_id": "401883092",
+    "match": "Córdoba - Castellón",
+    "home_name": "Córdoba",
+    "away_name": "Castellón",
+    "final_home_goals": 1,
+    "final_away_goals": 4,
+    "final_total_goals": 5,
+    "final_score": "1-4",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не в зоне вылета/рядом",
+    "finished_at": "2026-12-13T23:09:10.586414+03:00",
+    "checked_at": "2026-12-13T23:09:10.586414+03:00"
+  },
+  "esp.2:401883088": {
+    "date": "2026-12-13",
+    "league_code": "esp.2",
+    "league": "esp.2",
+    "event_id": "401883088",
+    "match": "Mallorca - Burgos",
+    "home_name": "Mallorca",
+    "away_name": "Burgos",
+    "final_home_goals": 1,
+    "final_away_goals": 0,
+    "final_total_goals": 1,
+    "final_score": "1-0",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не в зоне вылета/рядом",
+    "finished_at": "2026-12-13T23:09:10.586423+03:00",
+    "checked_at": "2026-12-13T23:09:10.586423+03:00"
+  },
+  "por.1:401885367": {
+    "date": "2026-12-13",
+    "league_code": "por.1",
+    "league": "por.1",
+    "event_id": "401885367",
+    "match": "Vitória de Guimaraes - Alverca",
+    "home_name": "Vitória de Guimaraes",
+    "away_name": "Alverca",
+    "final_home_goals": 2,
+    "final_away_goals": 1,
+    "final_total_goals": 3,
+    "final_score": "2-1",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-13T23:09:10.839784+03:00",
+    "checked_at": "2026-12-13T23:09:10.839784+03:00"
+  },
+  "bel.1:401878916": {
+    "date": "2026-12-13",
+    "league_code": "bel.1",
+    "league": "bel.1",
+    "event_id": "401878916",
+    "match": "KV Mechelen - Union St.-Gilloise",
+    "home_name": "KV Mechelen",
+    "away_name": "Union St.-Gilloise",
+    "final_home_goals": 0,
+    "final_away_goals": 4,
+    "final_total_goals": 4,
+    "final_score": "0-4",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-13T23:09:10.896131+03:00",
+    "checked_at": "2026-12-13T23:09:10.896131+03:00"
+  },
+  "gre.1:401896713": {
+    "date": "2026-12-13",
+    "league_code": "gre.1",
+    "league": "gre.1",
+    "event_id": "401896713",
+    "match": "AEK Athens - Volos NFC",
+    "home_name": "AEK Athens",
+    "away_name": "Volos NFC",
+    "final_home_goals": 4,
+    "final_away_goals": 0,
+    "final_total_goals": 4,
+    "final_score": "4-0",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-13T23:09:11.176741+03:00",
+    "checked_at": "2026-12-13T23:09:11.176741+03:00"
+  },
+  "gre.1:401896709": {
+    "date": "2026-12-13",
+    "league_code": "gre.1",
+    "league": "gre.1",
+    "event_id": "401896709",
+    "match": "PAOK - Panathinaikos",
+    "home_name": "PAOK",
+    "away_name": "Panathinaikos",
+    "final_home_goals": 1,
+    "final_away_goals": 2,
+    "final_total_goals": 3,
+    "final_score": "1-2",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не в зоне вылета/рядом",
+    "finished_at": "2026-12-13T23:09:11.176752+03:00",
+    "checked_at": "2026-12-13T23:09:11.176752+03:00"
   }
 }
