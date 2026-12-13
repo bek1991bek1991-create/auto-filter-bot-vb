@@ -1,7 +1,7 @@
 import os
 import json
 import requests
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from html import escape
 
@@ -25,6 +25,10 @@ SEND_STATUS = os.environ.get("SEND_STATUS", "false").lower() == "true"
 
 STATE_FILE = Path("auto_sent_v1.json")
 
+# Московское время: UTC+3
+TIMEZONE_OFFSET_HOURS = int(os.environ.get("TIMEZONE_OFFSET_HOURS", "3"))
+TIMEZONE_NAME = "МСК" if TIMEZONE_OFFSET_HOURS == 3 else f"UTC+{TIMEZONE_OFFSET_HOURS}"
+
 BLOCK_WORDS = [
     "women", "woman", "womens", "female",
     "u16", "u17", "u18", "u19", "u20", "u21", "u22", "u23",
@@ -39,6 +43,36 @@ HEADERS = {
 
 def e(value):
     return escape(str(value if value is not None else ""))
+
+
+def format_kickoff(value):
+    raw = str(value or "").strip()
+
+    if not raw:
+        return "—"
+
+    try:
+        text = raw
+
+        if text.endswith("Z"):
+            text = text[:-1] + "+00:00"
+
+        dt = datetime.fromisoformat(text)
+
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+
+        local = dt.astimezone(
+            timezone(timedelta(hours=TIMEZONE_OFFSET_HOURS))
+        )
+
+        return (
+            local.strftime("%d.%m.%Y %H:%M")
+            + f" {TIMEZONE_NAME} (UTC+{TIMEZONE_OFFSET_HOURS})"
+        )
+
+    except Exception:
+        return raw
 
 
 def load_json(path, default):
@@ -130,7 +164,7 @@ def parse_standings(data):
     if isinstance(data.get("entries"), list):
         candidates.append(data)
 
-    for child in data.get("children", []):
+    for child in data.get("children") or []:
         if isinstance(child.get("standings"), dict):
             candidates.append(child["standings"])
 
@@ -154,7 +188,7 @@ def parse_standings(data):
 
             rank = index
 
-            for stat in entry.get("stats", []):
+            for stat in entry.get("stats") or []:
                 if str(stat.get("name", "")).lower() == "rank":
                     value = stat.get("value")
 
@@ -179,7 +213,10 @@ def get_standings(league_code, season, cache):
     if league_code in cache:
         return cache[league_code]
 
-    url = f"https://site.api.espn.com/apis/v2/sports/soccer/{league_code}/standings"
+    url = (
+        f"https://site.api.espn.com/apis/v2/sports/soccer/"
+        f"{league_code}/standings"
+    )
 
     data = get_json(url, {"season": season})
     ranks, total = parse_standings(data)
@@ -192,7 +229,10 @@ def get_standings(league_code, season, cache):
 def get_fixtures(league_code, day):
     ymd = day.replace("-", "")
 
-    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league_code}/scoreboard"
+    url = (
+        f"https://site.api.espn.com/apis/site/v2/sports/soccer/"
+        f"{league_code}/scoreboard"
+    )
 
     data = get_json(url, {"dates": ymd})
     events = data.get("events", [])
@@ -244,8 +284,16 @@ def get_fixtures(league_code, day):
             "kickoff": event.get("date") or competition.get("date") or "",
             "home_id": str(home_team.get("id") or ""),
             "away_id": str(away_team.get("id") or ""),
-            "home_name": home_team.get("displayName") or home_team.get("shortDisplayName") or "?",
-            "away_name": away_team.get("displayName") or away_team.get("shortDisplayName") or "?",
+            "home_name": (
+                home_team.get("displayName")
+                or home_team.get("shortDisplayName")
+                or "?"
+            ),
+            "away_name": (
+                away_team.get("displayName")
+                or away_team.get("shortDisplayName")
+                or "?"
+            ),
         })
 
     return result
@@ -308,11 +356,13 @@ def scan():
             if not in_relegation_zone(home_rank, total):
                 continue
 
+            kickoff_text = format_kickoff(match["kickoff"])
+
             text = (
                 f"🔥 <b>ПРЕДКАНДИДАТ</b>\n"
                 f"<b>{e(match['home_name'])} — {e(match['away_name'])}</b>\n"
                 f"Лига: {e(match['league_name'])}\n"
-                f"Старт: {e(match['kickoff'])}\n\n"
+                f"Старт: {e(kickoff_text)}\n\n"
 
                 f"✅ 1. Аутсайдер играет дома: "
                 f"<b>{e(match['home_name'])}</b>\n"
