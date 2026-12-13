@@ -316,5 +316,113 @@
     "match": "PEC Zwolle - Excelsior",
     "league": "ned.1",
     "sent_at": "2026-12-12T17:52:25.615468"
+  },
+  "eng.1:401878741": {
+    "date": "2026-12-13",
+    "match": "Sunderland - Nottingham Forest",
+    "league": "eng.1",
+    "sent_at": "2026-12-13T01:09:34.504274"
+  },
+  "eng.1:401879207": {
+    "date": "2026-12-13",
+    "match": "Crystal Palace - Manchester United",
+    "league": "eng.1",
+    "sent_at": "2026-12-13T01:09:34.504293"
+  },
+  "ita.1:401874761": {
+    "date": "2026-12-13",
+    "match": "Parma - Fiorentina",
+    "league": "ita.1",
+    "sent_at": "2026-12-13T01:09:35.138015"
+  },
+  "ita.2:401899490": {
+    "date": "2026-12-13",
+    "match": "Virtus Entella - Arezzo",
+    "league": "ita.2",
+    "sent_at": "2026-12-13T01:09:35.445178"
+  },
+  "ger.1:401884707": {
+    "date": "2026-12-13",
+    "match": "TSG Hoffenheim - Bayern Munich",
+    "league": "ger.1",
+    "sent_at": "2026-12-13T01:09:36.580472"
+  },
+  "ger.2:401885022": {
+    "date": "2026-12-13",
+    "match": "SpVgg Greuther Fürth - VfL Wolfsburg",
+    "league": "ger.2",
+    "sent_at": "2026-12-13T01:09:37.164020"
+  },
+  "ger.2:401885021": {
+    "date": "2026-12-13",
+    "match": "VfL Osnabruck - St. Pauli",
+    "league": "ger.2",
+    "sent_at": "2026-12-13T01:09:37.164030"
+  },
+  "ned.1:401875512": {
+    "date": "2026-12-13",
+    "match": "Willem II - ADO Den Haag",
+    "league": "ned.1",
+    "sent_at": "2026-12-13T01:09:38.588236"
+  },
+  "por.1:401885374": {
+    "date": "2026-12-13",
+    "match": "Casa Pia - C.D. Nacional",
+    "league": "por.1",
+    "sent_at": "2026-12-13T01:09:39.183010"
+  },
+  "por.1:401885367": {
+    "date": "2026-12-13",
+    "match": "Vitória de Guimaraes - Alverca",
+    "league": "por.1",
+    "sent_at": "2026-12-13T01:09:39.183030"
+  },
+  "bel.1:401878916": {
+    "date": "2026-12-13",
+    "match": "KV Mechelen - Union St.-Gilloise",
+    "league": "bel.1",
+    "sent_at": "2026-12-13T01:09:39.692763"
+  },
+  "aut.1:401881728": {
+    "date": "2026-12-13",
+    "match": "Grazer AK - SK Sturm Graz",
+    "league": "aut.1",
+    "sent_at": "2026-12-13T01:09:41.263171"
+  },
+  "nor.1:401843513": {
+    "date": "2026-12-13",
+    "match": "IK Start - Kristiansund BK",
+    "league": "nor.1",
+    "sent_at": "2026-12-13T01:09:42.785963"
+  },
+  "nor.1:401843512": {
+    "date": "2026-12-13",
+    "match": "Sandefjord - Vålerenga",
+    "league": "nor.1",
+    "sent_at": "2026-12-13T01:09:42.785981"
+  },
+  "gre.1:401896712": {
+    "date": "2026-12-13",
+    "match": "Atromitos - Olympiacos",
+    "league": "gre.1",
+    "sent_at": "2026-12-13T01:09:47.104024"
+  },
+  "jpn.1:401877504": {
+    "date": "2026-12-13",
+    "match": "Avispa Fukuoka - FC Tokyo",
+    "league": "jpn.1",
+    "sent_at": "2026-12-13T01:09:50.712487"
+  },
+  "bol.1:401938060": {
+    "date": "2026-12-13",
+    "match": "San Antonio Bulo Bulo - Bolívar",
+    "league": "bol.1",
+    "sent_at": "2026-12-13T01:09:56.103529"
+  },
+  "ecu.1:401921312": {
+    "date": "2026-12-13",
+    "match": "Universidad Católica (Quito) - Liga de Quito",
+    "league": "ecu.1",
+    "sent_at": "2026-12-13T01:09:56.543962"
   }
 }
