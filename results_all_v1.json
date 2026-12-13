@@ -19,7 +19,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T16:54:08.307410+03:00",
-    "checked_at": "2026-12-13T18:53:20.086375+03:00"
+    "checked_at": "2026-12-13T19:53:07.907892+03:00"
   },
   "ned.1:401875514": {
     "date": "2026-12-13",
@@ -41,7 +41,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T16:54:09.071102+03:00",
-    "checked_at": "2026-12-13T18:53:20.473504+03:00"
+    "checked_at": "2026-12-13T19:53:08.256815+03:00"
   },
   "ger.2:401885022": {
     "date": "2026-12-13",
@@ -63,7 +63,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T17:54:57.646588+03:00",
-    "checked_at": "2026-12-13T18:53:20.356603+03:00"
+    "checked_at": "2026-12-13T19:53:08.149770+03:00"
   },
   "ger.2:401885028": {
     "date": "2026-12-13",
@@ -85,7 +85,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T17:54:57.646620+03:00",
-    "checked_at": "2026-12-13T18:53:20.356639+03:00"
+    "checked_at": "2026-12-13T19:53:08.149806+03:00"
   },
   "ger.2:401885021": {
     "date": "2026-12-13",
@@ -107,7 +107,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T17:54:57.646629+03:00",
-    "checked_at": "2026-12-13T18:53:20.356650+03:00"
+    "checked_at": "2026-12-13T19:53:08.149816+03:00"
   },
   "bel.1:401878919": {
     "date": "2026-12-13",
@@ -129,7 +129,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T17:54:58.002584+03:00",
-    "checked_at": "2026-12-13T18:53:20.588713+03:00"
+    "checked_at": "2026-12-13T19:53:08.356123+03:00"
   },
   "tur.1:401888225": {
     "date": "2026-12-13",
@@ -151,7 +151,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T17:55:01.429017+03:00",
-    "checked_at": "2026-12-13T18:53:21.041834+03:00"
+    "checked_at": "2026-12-13T19:53:08.639044+03:00"
   },
   "eng.1:401878746": {
     "date": "2026-12-13",
@@ -173,7 +173,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:19.965870+03:00",
-    "checked_at": "2026-12-13T18:53:19.965870+03:00"
+    "checked_at": "2026-12-13T19:53:07.845847+03:00"
   },
   "eng.2:401880096": {
     "date": "2026-12-13",
@@ -195,7 +195,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T18:53:20.037358+03:00",
-    "checked_at": "2026-12-13T18:53:20.037358+03:00"
+    "checked_at": "2026-12-13T19:53:07.880291+03:00"
   },
   "ita.2:401899491": {
     "date": "2026-12-13",
@@ -217,7 +217,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:20.155064+03:00",
-    "checked_at": "2026-12-13T18:53:20.155064+03:00"
+    "checked_at": "2026-12-13T19:53:07.958418+03:00"
   },
   "esp.1:401882776": {
     "date": "2026-12-13",
@@ -239,7 +239,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:20.201700+03:00",
-    "checked_at": "2026-12-13T18:53:20.201700+03:00"
+    "checked_at": "2026-12-13T19:53:07.991199+03:00"
   },
   "esp.2:401883091": {
     "date": "2026-12-13",
@@ -261,7 +261,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:20.247897+03:00",
-    "checked_at": "2026-12-13T18:53:20.247897+03:00"
+    "checked_at": "2026-12-13T19:53:08.024774+03:00"
   },
   "ned.1:401875518": {
     "date": "2026-12-13",
@@ -283,7 +283,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-13T18:53:20.473540+03:00",
-    "checked_at": "2026-12-13T18:53:20.473540+03:00"
+    "checked_at": "2026-12-13T19:53:08.256854+03:00"
   },
   "ned.1:401875512": {
     "date": "2026-12-13",
@@ -305,7 +305,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T18:53:20.473548+03:00",
-    "checked_at": "2026-12-13T18:53:20.473548+03:00"
+    "checked_at": "2026-12-13T19:53:08.256865+03:00"
   },
   "aut.1:401881728": {
     "date": "2026-12-13",
@@ -327,7 +327,7 @@
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-13T18:53:20.703854+03:00",
-    "checked_at": "2026-12-13T18:53:20.703854+03:00"
+    "checked_at": "2026-12-13T19:53:08.429664+03:00"
   },
   "aut.1:401881731": {
     "date": "2026-12-13",
@@ -349,7 +349,7 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:20.703883+03:00",
-    "checked_at": "2026-12-13T18:53:20.703883+03:00"
+    "checked_at": "2026-12-13T19:53:08.429698+03:00"
   },
   "tur.1:401888224": {
     "date": "2026-12-13",
@@ -371,6 +371,204 @@
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-13T18:53:21.041867+03:00",
-    "checked_at": "2026-12-13T18:53:21.041867+03:00"
+    "checked_at": "2026-12-13T19:53:08.639080+03:00"
+  },
+  "eng.1:401878745": {
+    "date": "2026-12-13",
+    "league_code": "eng.1",
+    "league": "eng.1",
+    "event_id": "401878745",
+    "match": "Brighton & Hove Albion - Everton",
+    "home_name": "Brighton & Hove Albion",
+    "away_name": "Everton",
+    "final_home_goals": 2,
+    "final_away_goals": 1,
+    "final_total_goals": 3,
+    "final_score": "2-1",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-13T19:53:07.845887+03:00",
+    "checked_at": "2026-12-13T19:53:07.845887+03:00"
+  },
+  "eng.1:401878741": {
+    "date": "2026-12-13",
+    "league_code": "eng.1",
+    "league": "eng.1",
+    "event_id": "401878741",
+    "match": "Sunderland - Nottingham Forest",
+    "home_name": "Sunderland",
+    "away_name": "Nottingham Forest",
+    "final_home_goals": 2,
+    "final_away_goals": 2,
+    "final_total_goals": 4,
+    "final_score": "2-2",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-13T19:53:07.845901+03:00",
+    "checked_at": "2026-12-13T19:53:07.845901+03:00"
+  },
+  "ita.1:401874766": {
+    "date": "2026-12-13",
+    "league_code": "ita.1",
+    "league": "ita.1",
+    "event_id": "401874766",
+    "match": "Internazionale - Torino",
+    "home_name": "Internazionale",
+    "away_name": "Torino",
+    "final_home_goals": 3,
+    "final_away_goals": 3,
+    "final_total_goals": 6,
+    "final_score": "3-3",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-13T19:53:07.907935+03:00",
+    "checked_at": "2026-12-13T19:53:07.907935+03:00"
+  },
+  "ita.2:401899497": {
+    "date": "2026-12-13",
+    "league_code": "ita.2",
+    "league": "ita.2",
+    "event_id": "401899497",
+    "match": "Cremonese - Carrarese",
+    "home_name": "Cremonese",
+    "away_name": "Carrarese",
+    "final_home_goals": 2,
+    "final_away_goals": 2,
+    "final_total_goals": 4,
+    "final_score": "2-2",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не в зоне вылета/рядом",
+    "finished_at": "2026-12-13T19:53:07.958386+03:00",
+    "checked_at": "2026-12-13T19:53:07.958386+03:00"
+  },
+  "ita.2:401899490": {
+    "date": "2026-12-13",
+    "league_code": "ita.2",
+    "league": "ita.2",
+    "event_id": "401899490",
+    "match": "Virtus Entella - Arezzo",
+    "home_name": "Virtus Entella",
+    "away_name": "Arezzo",
+    "final_home_goals": 0,
+    "final_away_goals": 1,
+    "final_total_goals": 1,
+    "final_score": "0-1",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-13T19:53:07.958430+03:00",
+    "checked_at": "2026-12-13T19:53:07.958430+03:00"
+  },
+  "ger.1:401884706": {
+    "date": "2026-12-13",
+    "league_code": "ger.1",
+    "league": "ger.1",
+    "event_id": "401884706",
+    "match": "Mainz - SC Freiburg",
+    "home_name": "Mainz",
+    "away_name": "SC Freiburg",
+    "final_home_goals": 1,
+    "final_away_goals": 4,
+    "final_total_goals": 5,
+    "final_score": "1-4",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не в зоне вылета/рядом",
+    "finished_at": "2026-12-13T19:53:08.080216+03:00",
+    "checked_at": "2026-12-13T19:53:08.080216+03:00"
+  },
+  "fra.1:401876372": {
+    "date": "2026-12-13",
+    "league_code": "fra.1",
+    "league": "fra.1",
+    "event_id": "401876372",
+    "match": "Lorient - Lille",
+    "home_name": "Lorient",
+    "away_name": "Lille",
+    "final_home_goals": 2,
+    "final_away_goals": 0,
+    "final_total_goals": 2,
+    "final_score": "2-0",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не в зоне вылета/рядом",
+    "finished_at": "2026-12-13T19:53:08.206628+03:00",
+    "checked_at": "2026-12-13T19:53:08.206628+03:00"
+  },
+  "bel.1:401878918": {
+    "date": "2026-12-13",
+    "league_code": "bel.1",
+    "league": "bel.1",
+    "event_id": "401878918",
+    "match": "Club Brugge - KVC Westerlo",
+    "home_name": "Club Brugge",
+    "away_name": "KVC Westerlo",
+    "final_home_goals": 2,
+    "final_away_goals": 1,
+    "final_total_goals": 3,
+    "final_score": "2-1",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-13T19:53:08.356157+03:00",
+    "checked_at": "2026-12-13T19:53:08.356157+03:00"
+  },
+  "sco.1:401878311": {
+    "date": "2026-12-13",
+    "league_code": "sco.1",
+    "league": "sco.1",
+    "event_id": "401878311",
+    "match": "Heart of Midlothian - Motherwell",
+    "home_name": "Heart of Midlothian",
+    "away_name": "Motherwell",
+    "final_home_goals": 3,
+    "final_away_goals": 0,
+    "final_total_goals": 3,
+    "final_score": "3-0",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "scored_by": "нет данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-13T19:53:08.393871+03:00",
+    "checked_at": "2026-12-13T19:53:08.393871+03:00"
   }
 }
