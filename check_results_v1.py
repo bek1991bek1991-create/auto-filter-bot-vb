@@ -15,11 +15,12 @@ RESULT_FILE = Path("results_all_v1.json")
 
 TIMEZONE_OFFSET_HOURS = int(os.environ.get("TIMEZONE_OFFSET_HOURS", "3"))
 MSK = timezone(timedelta(hours=TIMEZONE_OFFSET_HOURS))
-TIMEZONE_NAME = "МСК" if TIMEZONE_OFFSET_HOURS == 3 else f"UTC+{TIMEZONE_OFFSET_HOURS}"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0"
 }
+
+MAX_RESULTS_PER_MESSAGE = 8
 
 
 def e(value):
@@ -32,6 +33,10 @@ def now_msk():
 
 def today_msk():
     return datetime.now(MSK).date().isoformat()
+
+
+def yesterday_msk():
+    return (datetime.now(MSK).date() - timedelta(days=1)).isoformat()
 
 
 def load_json(path, default):
@@ -54,7 +59,7 @@ def get_json(url, params=None):
             url,
             params=params,
             headers=HEADERS,
-            timeout=25
+            timeout=30
         )
 
         if not r.ok:
@@ -84,7 +89,7 @@ def telegram_send(text):
                 "parse_mode": "HTML",
                 "disable_web_page_preview": True
             },
-            timeout=20
+            timeout=25
         )
 
         if not r.ok:
@@ -119,7 +124,7 @@ def is_finished(status_obj):
 
 
 def get_scoreboard(league_code, day, cache):
-    cache_key = f"{league_code}|{day}"
+    cache_key = f"scoreboard|{league_code}|{day}"
 
     if cache_key in cache:
         return cache[cache_key]
@@ -137,6 +142,24 @@ def get_scoreboard(league_code, day, cache):
     cache[cache_key] = events
 
     return events
+
+
+def get_summary(league_code, event_id, cache):
+    cache_key = f"summary|{league_code}|{event_id}"
+
+    if cache_key in cache:
+        return cache[cache_key]
+
+    url = (
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/"
+        f"{league_code}/summary"
+    )
+
+    data = get_json(url, {"event": str(event_id)})
+
+    cache[cache_key] = data
+
+    return data
 
 
 def find_event(events, event_id):
@@ -184,46 +207,139 @@ def first_half_goals(team):
     return None
 
 
-def first_half_from_details(competition, home_id, away_id):
-    details = competition.get("details") or []
+def event_text(item):
+    typ = item.get("type") or {}
 
+    parts = [
+        typ.get("text"),
+        typ.get("displayText"),
+        typ.get("description"),
+        typ.get("displayName"),
+        typ.get("name"),
+        item.get("text"),
+        item.get("description"),
+    ]
+
+    return " ".join(
+        str(x) for x in parts if x
+    ).lower()
+
+
+def event_period(item):
+    period = item.get("period") or {}
+    number = int_or_none(period.get("number"))
+
+    if number == 1:
+        return 1
+
+    clock = item.get("clock") or {}
+
+    text = " ".join(
+        str(x) for x in [
+            period.get("displayValue"),
+            period.get("text"),
+            clock.get("displayValue"),
+            clock.get("displayText"),
+        ] if x
+    ).lower()
+
+    if (
+        "1st" in text
+        or "first" in text
+        or "перв" in text
+        or "45" in text
+    ):
+        return 1
+
+    return number
+
+
+def event_team_id(item):
+    team = item.get("team") or {}
+
+    team_id = team.get("id") or item.get("teamId")
+
+    if not team_id:
+        athlete = item.get("athlete") or {}
+        athlete_team = athlete.get("team") or {}
+        team_id = athlete_team.get("id")
+
+    if not team_id:
+        participant = item.get("participant") or {}
+        participant_team = participant.get("team") or {}
+        team_id = participant_team.get("id")
+
+    return str(team_id or "")
+
+
+def collect_event_items(summary):
+    items = []
+
+    for key in ("keyEvents", "details", "plays"):
+        value = summary.get(key) or []
+
+        if isinstance(value, list):
+            items.extend(value)
+
+    header = summary.get("header") or {}
+
+    for comp in header.get("competitions") or []:
+        details = comp.get("details") or []
+
+        if isinstance(details, list):
+            items.extend(details)
+
+    return items
+
+
+def count_goals_first_half(items, home_id, away_id):
     home = 0
     away = 0
-    found = False
 
-    for item in details:
-        typ = item.get("type") or {}
-        text = str(
-            typ.get("text")
-            or typ.get("displayText")
-            or typ.get("description")
-            or ""
-        ).lower()
+    found_goal_event = False
+    unattributed_first_half_goal = False
+
+    for item in items:
+        text = event_text(item)
 
         if "goal" not in text:
             continue
 
-        period = item.get("period") or {}
-        number = int_or_none(period.get("number"))
+        found_goal_event = True
 
-        if number != 1:
+        if event_period(item) != 1:
             continue
 
-        team = item.get("team") or {}
-        team_id = str(team.get("id") or "")
+        team_id = event_team_id(item)
 
         if team_id and team_id == str(home_id):
             home += 1
-            found = True
 
         elif team_id and team_id == str(away_id):
             away += 1
-            found = True
 
-    if found:
-        return home, away
+        else:
+            unattributed_first_half_goal = True
 
-    return None, None
+    if not found_goal_event:
+        return None, None
+
+    if unattributed_first_half_goal:
+        return None, None
+
+    return home, away
+
+
+def first_half_from_details(competition, home_id, away_id):
+    details = competition.get("details") or []
+
+    return count_goals_first_half(details, home_id, away_id)
+
+
+def first_half_from_summary(summary, home_id, away_id):
+    items = collect_event_items(summary)
+
+    return count_goals_first_half(items, home_id, away_id)
 
 
 def scored_by_label(home_name, away_name, home_ht, away_ht):
@@ -245,8 +361,10 @@ def scored_by_label(home_name, away_name, home_ht, away_ht):
 def result_emoji(result):
     if result == "WIN":
         return "✅"
+
     if result == "LOSE":
         return "❌"
+
     return "❓"
 
 
@@ -256,9 +374,20 @@ def calc_stats(rows):
         if r.get("result_1h") in ("WIN", "LOSE")
     ]
 
-    plus = sum(1 for r in decided if r.get("result_1h") == "WIN")
-    minus = sum(1 for r in decided if r.get("result_1h") == "LOSE")
-    unknown = sum(1 for r in rows if r.get("result_1h") == "UNKNOWN")
+    plus = sum(
+        1 for r in decided
+        if r.get("result_1h") == "WIN"
+    )
+
+    minus = sum(
+        1 for r in decided
+        if r.get("result_1h") == "LOSE"
+    )
+
+    unknown = sum(
+        1 for r in rows
+        if r.get("result_1h") == "UNKNOWN"
+    )
 
     winrate = 0
 
@@ -322,50 +451,105 @@ def calc_stats(rows):
     }
 
 
+def render_stats(title, st):
+    return (
+        f"<b>{title}</b>\n"
+        f"Всего матчей в базе: {st['total']}\n"
+        f"Завершено и определено: {st['decided']}\n"
+        f"Прошло фильтр: {st['passed']}\n\n"
+
+        f"Гол в 1-м тайме любой команды:\n"
+        f"➕ Плюс: {st['plus']}\n"
+        f"➖ Минус: {st['minus']}\n"
+        f"❓ Неизвестно: {st['unknown']}\n"
+        f"Winrate: {st['winrate']}%\n\n"
+
+        f"Среди матчей, прошедших фильтр:\n"
+        f"➕ Плюс: {st['passed_plus']}\n"
+        f"➖ Минус: {st['passed_minus']}\n"
+        f"Winrate: {st['passed_winrate']}%\n"
+        f"Средний тотал за матч: {st['avg_total']}"
+    )
+
+
 def stats_block(results):
     all_rows = list(results.values())
 
     today = today_msk()
+    yesterday = yesterday_msk()
 
     today_rows = [
         r for r in all_rows
         if r.get("date") == today
     ]
 
-    total = calc_stats(all_rows)
-    day = calc_stats(today_rows)
+    yesterday_rows = [
+        r for r in all_rows
+        if r.get("date") == yesterday
+    ]
+
+    yesterday_stats = calc_stats(yesterday_rows)
+    today_stats = calc_stats(today_rows)
+    total_stats = calc_stats(all_rows)
 
     return (
+        f"🌙 <b>СТАТИСТИКА ЗА ВЧЕРА ({yesterday})</b>\n"
+        f"{render_stats('', yesterday_stats)}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n\n"
         f"📊 <b>СТАТИСТИКА ЗА СЕГОДНЯ ({today})</b>\n"
-        f"Всего матчей в базе за день: {day['total']}\n"
-        f"Завершено и определено: {day['decided']}\n"
-        f"Прошло фильтр: {day['passed']}\n\n"
-        f"Гол в 1-м тайме любой команды:\n"
-        f"➕ Плюс: {day['plus']}\n"
-        f"➖ Минус: {day['minus']}\n"
-        f"❓ Неизвестно: {day['unknown']}\n"
-        f"Winrate: {day['winrate']}%\n\n"
-        f"Среди матчей, прошедших фильтр:\n"
-        f"➕ Плюс: {day['passed_plus']}\n"
-        f"➖ Минус: {day['passed_minus']}\n"
-        f"Winrate: {day['passed_winrate']}%\n"
-        f"Средний тотал за матч: {day['avg_total']}\n\n"
+        f"{render_stats('', today_stats)}\n\n"
         f"━━━━━━━━━━━━━━━━━━\n\n"
         f"📈 <b>СТАТИСТИКА ЗА ВСЁ ВРЕМЯ</b>\n"
-        f"Всего матчей в базе: {total['total']}\n"
-        f"Завершено и определено: {total['decided']}\n"
-        f"Прошло фильтр: {total['passed']}\n\n"
-        f"Гол в 1-м тайме любой команды:\n"
-        f"➕ Плюс: {total['plus']}\n"
-        f"➖ Минус: {total['minus']}\n"
-        f"❓ Неизвестно: {total['unknown']}\n"
-        f"Winrate: {total['winrate']}%\n\n"
-        f"Среди матчей, прошедших фильтр:\n"
-        f"➕ Плюс: {total['passed_plus']}\n"
-        f"➖ Минус: {total['passed_minus']}\n"
-        f"Winrate: {total['passed_winrate']}%\n"
-        f"Средний тотал за матч: {total['avg_total']}"
+        f"{render_stats('', total_stats)}"
     )
+
+
+def build_result_lines(items):
+    lines = [
+        "📊 <b>НОВЫЕ ЗАФИКСИРОВАННЫЕ РЕЗУЛЬТАТЫ</b>",
+        ""
+    ]
+
+    for item in items:
+        emoji = result_emoji(item["result_1h"])
+
+        lines += [
+            f"{emoji} <b>{e(item['match'])}</b>",
+            f"Лига: {e(item['league'])}",
+            f"Итоговый счёт: "
+            f"<b>{e(item['home_name'])} {e(item['final_score'])} "
+            f"{e(item['away_name'])}</b>",
+            f"Счёт 1-го тайма: <b>{e(item['ht_score'])}</b>",
+            f"Кто забил в 1-м тайме: {e(item['scored_by'])}",
+            f"Гол в 1-м тайме любой команды: "
+            f"<b>{item['result_1h']}</b>",
+            f"Прошёл фильтр: "
+            f"<b>{'да' if item['passed_filter'] else 'нет'}</b>",
+            f"Голов в матче всего: <b>{item['final_total_goals']}</b>",
+            ""
+        ]
+
+    return lines
+
+
+def send_new_results(new_results, results):
+    total = len(new_results)
+
+    for start in range(0, total, MAX_RESULTS_PER_MESSAGE):
+        chunk = new_results[
+            start:start + MAX_RESULTS_PER_MESSAGE
+        ]
+
+        lines = build_result_lines(chunk)
+
+        is_last = (
+            start + MAX_RESULTS_PER_MESSAGE >= total
+        )
+
+        if is_last:
+            lines.append(stats_block(results))
+
+        telegram_send("\n".join(lines))
 
 
 def main():
@@ -379,7 +563,7 @@ def main():
     results = load_json(RESULT_FILE, {})
 
     new_results = []
-    scoreboard_cache = {}
+    cache = {}
 
     print(
         f"Проверяем результаты. "
@@ -405,7 +589,7 @@ def main():
         events = get_scoreboard(
             league_code,
             day,
-            scoreboard_cache
+            cache
         )
 
         event = find_event(events, event_id)
@@ -428,15 +612,21 @@ def main():
         if not home or not away:
             continue
 
+        home_team = home.get("team") or {}
+        away_team = away.get("team") or {}
+
+        home_id = home_team.get("id")
+        away_id = away_team.get("id")
+
         home_name = (
-            (home.get("team") or {}).get("displayName")
-            or (home.get("team") or {}).get("shortDisplayName")
+            home_team.get("displayName")
+            or home_team.get("shortDisplayName")
             or "Дома"
         )
 
         away_name = (
-            (away.get("team") or {}).get("displayName")
-            or (away.get("team") or {}).get("shortDisplayName")
+            away_team.get("displayName")
+            or away_team.get("shortDisplayName")
             or "В гостях"
         )
 
@@ -449,11 +639,27 @@ def main():
         home_ht = first_half_goals(home)
         away_ht = first_half_goals(away)
 
+        summary = get_summary(
+            league_code,
+            event_id,
+            cache
+        )
+
         if home_ht is None or away_ht is None:
             d_home, d_away = first_half_from_details(
                 competition,
-                (home.get("team") or {}).get("id"),
-                (away.get("team") or {}).get("id")
+                home_id,
+                away_id
+            )
+
+            if d_home is not None and d_away is not None:
+                home_ht, away_ht = d_home, d_away
+
+        if home_ht is None or away_ht is None:
+            d_home, d_away = first_half_from_summary(
+                summary,
+                home_id,
+                away_id
             )
 
             if d_home is not None and d_away is not None:
@@ -534,33 +740,7 @@ def main():
 
         return
 
-    lines = [
-        "📊 <b>НОВЫЕ ЗАФИКСИРОВАННЫЕ РЕЗУЛЬТАТЫ</b>",
-        ""
-    ]
-
-    for item in new_results:
-        emoji = result_emoji(item["result_1h"])
-
-        lines += [
-            f"{emoji} <b>{e(item['match'])}</b>",
-            f"Лига: {e(item['league'])}",
-            f"Итоговый счёт: "
-            f"<b>{e(item['home_name'])} {e(item['final_score'])} "
-            f"{e(item['away_name'])}</b>",
-            f"Счёт 1-го тайма: <b>{e(item['ht_score'])}</b>",
-            f"Кто забил в 1-м тайме: {e(item['scored_by'])}",
-            f"Гол в 1-м тайме любой команды: "
-            f"<b>{item['result_1h']}</b>",
-            f"Прошёл фильтр: "
-            f"<b>{'да' if item['passed_filter'] else 'нет'}</b>",
-            f"Голов в матче всего: <b>{item['final_total_goals']}</b>",
-            ""
-        ]
-
-    lines.append(stats_block(results))
-
-    telegram_send("\n".join(lines))
+    send_new_results(new_results, results)
 
 
 if __name__ == "__main__":
