@@ -100,5 +100,17 @@
     "match": "Universidad Católica (Quito) - Liga de Quito",
     "league": "ecu.1",
     "sent_at": "2026-12-13T09:04:24.328820"
+  },
+  "fra.2:401876665": {
+    "date": "2026-12-14",
+    "match": "Sochaux - Montpellier",
+    "league": "fra.2",
+    "sent_at": "2026-12-14T00:50:27.978069+03:00"
+  },
+  "tur.1:401888228": {
+    "date": "2026-12-14",
+    "match": "Gaziantep FK - Besiktas",
+    "league": "tur.1",
+    "sent_at": "2026-12-14T00:50:33.039695+03:00"
   }
 }
