@@ -24,9 +24,11 @@ LEAGUES = [
 SEND_STATUS = os.environ.get("SEND_STATUS", "false").lower() == "true"
 
 STATE_FILE = Path("auto_sent_v1.json")
+ALL_FILE = Path("all_matches_v1.json")
 
-# Московское время: UTC+3
+# Московское время
 TIMEZONE_OFFSET_HOURS = int(os.environ.get("TIMEZONE_OFFSET_HOURS", "3"))
+MSK = timezone(timedelta(hours=TIMEZONE_OFFSET_HOURS))
 TIMEZONE_NAME = "МСК" if TIMEZONE_OFFSET_HOURS == 3 else f"UTC+{TIMEZONE_OFFSET_HOURS}"
 
 BLOCK_WORDS = [
@@ -43,6 +45,10 @@ HEADERS = {
 
 def e(value):
     return escape(str(value if value is not None else ""))
+
+
+def now_msk():
+    return datetime.now(MSK).isoformat()
 
 
 def format_kickoff(value):
@@ -62,9 +68,7 @@ def format_kickoff(value):
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
 
-        local = dt.astimezone(
-            timezone(timedelta(hours=TIMEZONE_OFFSET_HOURS))
-        )
+        local = dt.astimezone(MSK)
 
         return (
             local.strftime("%d.%m.%Y %H:%M")
@@ -141,7 +145,7 @@ def telegram_send(text):
 
 def target_day():
     if TARGET_DATE == "today":
-        return date.today().isoformat()
+        return datetime.now(MSK).date().isoformat()
     return TARGET_DATE
 
 
@@ -306,11 +310,77 @@ def in_relegation_zone(rank, total):
     return rank >= total - RELEG_ZONE + 1
 
 
+def save_all_match(
+    all_matches,
+    match,
+    day,
+    passed,
+    reason,
+    home_rank=None,
+    away_rank=None,
+    total_teams=None
+):
+    key = f"{match['league_code']}:{match['id']}"
+
+    old = all_matches.get(key, {})
+
+    record = {
+        "date": day,
+        "league_code": match["league_code"],
+        "league_name": match["league_name"],
+        "event_id": match["id"],
+        "match": f"{match['home_name']} - {match['away_name']}",
+        "home_name": match["home_name"],
+        "away_name": match["away_name"],
+        "home_id": match["home_id"],
+        "away_id": match["away_id"],
+        "kickoff": match["kickoff"],
+        "passed_filter": bool(passed),
+        "filter_reason": reason,
+        "home_rank": home_rank,
+        "away_rank": away_rank,
+        "total_teams": total_teams,
+        "first_seen_at": old.get("first_seen_at") or now_msk(),
+        "last_seen_at": now_msk(),
+    }
+
+    all_matches[key] = record
+
+
+def build_candidate_message(match, home_rank, total):
+    kickoff_text = format_kickoff(match["kickoff"])
+
+    return (
+        f"🔥 <b>ПРЕДКАНДИДАТ</b>\n"
+        f"<b>{e(match['home_name'])} — {e(match['away_name'])}</b>\n"
+        f"Лига: {e(match['league_name'])}\n"
+        f"Старт: {e(kickoff_text)}\n\n"
+
+        f"✅ 1. Аутсайдер играет дома: "
+        f"<b>{e(match['home_name'])}</b>\n"
+
+        f"✅ 2. Аутсайдер в зоне вылета/рядом: "
+        f"<b>#{home_rank} из {total}</b>\n"
+
+        f"⚠️ 3. Травмы/дисквалификации фаворита: "
+        f"<b>не проверяются в простой версии</b>\n"
+
+        f"⚠️ 4. Состав на матч: "
+        f"<b>не проверяется в простой версии</b>\n"
+
+        f"✅ 5. Женские и молодёжные лиги отсеяны\n\n"
+
+        f"<i>Это предотбор, не гарантия результата. "
+        f"Ставки — риск.</i>"
+    )
+
+
 def scan():
     day = target_day()
     season = int(day[:4])
 
     sent = load_json(STATE_FILE, {})
+    all_matches = load_json(ALL_FILE, {})
     messages = []
     standings_cache = {}
 
@@ -327,9 +397,6 @@ def scan():
 
             state_key = f"{league_code}:{match_id}"
 
-            if state_key in sent:
-                continue
-
             ranks, total = get_standings(
                 league_code,
                 season,
@@ -337,61 +404,87 @@ def scan():
             )
 
             if not ranks or not total:
+                save_all_match(
+                    all_matches,
+                    match,
+                    day,
+                    False,
+                    "нет таблицы лиги"
+                )
                 continue
 
             home_rank = ranks.get(match["home_id"])
             away_rank = ranks.get(match["away_id"])
 
             if not home_rank or not away_rank:
+                save_all_match(
+                    all_matches,
+                    match,
+                    day,
+                    False,
+                    "нет места команды в таблице",
+                    home_rank,
+                    away_rank,
+                    total
+                )
                 continue
 
-            # Аутсайдер по таблице — команда с худшим местом.
-            # Если хозяин ниже гостя — аутсайдер играет дома.
             underdog_is_home = home_rank > away_rank
 
             if not underdog_is_home:
+                save_all_match(
+                    all_matches,
+                    match,
+                    day,
+                    False,
+                    "аутсайдер не дома",
+                    home_rank,
+                    away_rank,
+                    total
+                )
                 continue
 
-            # ПУНКТ 2: аутсайдер в зоне вылета или рядом
             if not in_relegation_zone(home_rank, total):
+                save_all_match(
+                    all_matches,
+                    match,
+                    day,
+                    False,
+                    "аутсайдер не в зоне вылета/рядом",
+                    home_rank,
+                    away_rank,
+                    total
+                )
                 continue
 
-            kickoff_text = format_kickoff(match["kickoff"])
-
-            text = (
-                f"🔥 <b>ПРЕДКАНДИДАТ</b>\n"
-                f"<b>{e(match['home_name'])} — {e(match['away_name'])}</b>\n"
-                f"Лига: {e(match['league_name'])}\n"
-                f"Старт: {e(kickoff_text)}\n\n"
-
-                f"✅ 1. Аутсайдер играет дома: "
-                f"<b>{e(match['home_name'])}</b>\n"
-
-                f"✅ 2. Аутсайдер в зоне вылета/рядом: "
-                f"<b>#{home_rank} из {total}</b>\n"
-
-                f"⚠️ 3. Травмы/дисквалификации фаворита: "
-                f"<b>не проверяются в простой версии</b>\n"
-
-                f"⚠️ 4. Состав на матч: "
-                f"<b>не проверяется в простой версии</b>\n"
-
-                f"✅ 5. Женские и молодёжные лиги отсеяны\n\n"
-
-                f"<i>Это предотбор, не гарантия результата. "
-                f"Ставки — риск.</i>"
+            save_all_match(
+                all_matches,
+                match,
+                day,
+                True,
+                "прошёл фильтр: аутсайдер дома + зона вылета",
+                home_rank,
+                away_rank,
+                total
             )
 
-            messages.append(text)
+            if state_key in sent:
+                continue
+
+            messages.append(
+                build_candidate_message(match, home_rank, total)
+            )
 
             sent[state_key] = {
                 "date": day,
                 "match": f"{match['home_name']} - {match['away_name']}",
                 "league": match["league_name"],
-                "sent_at": datetime.now().isoformat()
+                "sent_at": now_msk()
             }
 
     save_json(STATE_FILE, sent)
+    save_json(ALL_FILE, all_matches)
+
     return messages
 
 
