@@ -1592,5 +1592,28 @@
     "filter_reason": "нет места команды в таблице",
     "finished_at": "2026-12-14T05:51:19.558162+03:00",
     "checked_at": "2026-12-14T05:51:19.558162+03:00"
+  },
+  "mex.1:401938872": {
+    "date": "2026-12-13",
+    "league_code": "mex.1",
+    "league": "mex.1",
+    "event_id": "401938872",
+    "match": "Guadalajara - Cruz Azul",
+    "home_name": "Guadalajara",
+    "away_name": "Cruz Azul",
+    "final_home_goals": 1,
+    "final_away_goals": 0,
+    "final_total_goals": 1,
+    "final_score": "1-0",
+    "home_ht_goals": 0,
+    "away_ht_goals": 0,
+    "ht_score": "0-0",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "никто, был 0:0",
+    "result_1h": "LOSE",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-14T07:37:03.354875+03:00",
+    "checked_at": "2026-12-14T07:37:03.354875+03:00"
   }
 }
