@@ -1523,5 +1523,28 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-14T02:46:49.918312+03:00",
     "checked_at": "2026-12-14T02:46:49.918312+03:00"
+  },
+  "per.1:401936453": {
+    "date": "2026-12-13",
+    "league_code": "per.1",
+    "league": "per.1",
+    "event_id": "401936453",
+    "match": "Alianza Lima - Universitario",
+    "home_name": "Alianza Lima",
+    "away_name": "Universitario",
+    "final_home_goals": 0,
+    "final_away_goals": 1,
+    "final_total_goals": 1,
+    "final_score": "0-1",
+    "home_ht_goals": 0,
+    "away_ht_goals": 0,
+    "ht_score": "0-0",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "никто, был 0:0",
+    "result_1h": "LOSE",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-14T03:58:46.216128+03:00",
+    "checked_at": "2026-12-14T03:58:46.216128+03:00"
   }
 }
