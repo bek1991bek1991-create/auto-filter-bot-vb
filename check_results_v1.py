@@ -433,7 +433,7 @@ def calc_stats(rows):
     passed_winrate = 0
     if passed_decided:
         passed_winrate = round(
-            passed_plus / len(passed_decided),
+            passed_plus / len(passed_decided) * 100,
             1
         )
     total_goals = []
