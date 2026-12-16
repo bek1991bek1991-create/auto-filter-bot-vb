@@ -166,5 +166,29 @@
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-16T15:31:40.901416+03:00",
     "checked_at": "2026-12-16T15:31:40.901416+03:00"
+  },
+  "gre.1:401896749": {
+    "date": "2026-12-16",
+    "league_code": "gre.1",
+    "league": "gre.1",
+    "event_id": "401896749",
+    "match": "Atromitos - AEK Athens",
+    "home_name": "Atromitos",
+    "away_name": "AEK Athens",
+    "final_home_goals": 0,
+    "final_away_goals": 3,
+    "final_total_goals": 3,
+    "final_score": "0-3",
+    "home_ht_goals": 0,
+    "away_ht_goals": 0,
+    "ht_score": "0-0",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "никто, был 0:0",
+    "result_1h": "LOSE",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-16T22:08:10.638023+03:00",
+    "checked_at": "2026-12-16T22:08:10.638023+03:00"
   }
 }
