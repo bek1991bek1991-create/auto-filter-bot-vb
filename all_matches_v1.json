@@ -169,5 +169,24 @@
     "total_teams": 4,
     "first_seen_at": "2026-12-16T01:02:45.988842+03:00",
     "last_seen_at": "2026-12-16T23:31:41.123520+03:00"
+  },
+  "eng.4:401881214": {
+    "date": "2026-12-17",
+    "league_code": "eng.4",
+    "league_name": "eng.4",
+    "event_id": "401881214",
+    "match": "Crewe Alexandra - Salford City",
+    "home_name": "Crewe Alexandra",
+    "away_name": "Salford City",
+    "home_id": "396",
+    "away_id": "4703",
+    "kickoff": "2026-12-17T20:00Z",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не в зоне вылета/рядом",
+    "home_rank": 11,
+    "away_rank": 2,
+    "total_teams": 24,
+    "first_seen_at": "2026-12-17T00:30:35.019682+03:00",
+    "last_seen_at": "2026-12-17T00:30:35.019695+03:00"
   }
 }
