@@ -34,5 +34,35 @@
     "match": "Gamba Osaka - Kashiwa Reysol",
     "league": "jpn.1",
     "sent_at": "2026-12-16T01:02:43.001825+03:00"
+  },
+  "ger.2:401885012": {
+    "date": "2026-12-18",
+    "match": "Energie Cottbus - Holstein Kiel",
+    "league": "ger.2",
+    "sent_at": "2026-12-18T00:29:29.473166+03:00"
+  },
+  "ned.2:401875479": {
+    "date": "2026-12-18",
+    "match": "FC Dordrecht - FC Den Bosch",
+    "league": "ned.2",
+    "sent_at": "2026-12-18T00:29:30.258468+03:00"
+  },
+  "ned.2:401875478": {
+    "date": "2026-12-18",
+    "match": "Helmond Sport - Jong AZ",
+    "league": "ned.2",
+    "sent_at": "2026-12-18T00:29:30.258490+03:00"
+  },
+  "bel.1:401878914": {
+    "date": "2026-12-18",
+    "match": "Antwerp - OH Leuven",
+    "league": "bel.1",
+    "sent_at": "2026-12-18T00:29:30.750372+03:00"
+  },
+  "sco.2:401878503": {
+    "date": "2026-12-18",
+    "match": "Queen's Park - Raith Rovers",
+    "league": "sco.2",
+    "sent_at": "2026-12-18T00:29:31.225794+03:00"
   }
 }
