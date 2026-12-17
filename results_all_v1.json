@@ -214,5 +214,29 @@
     "filter_reason": "нет места команды в таблице",
     "finished_at": "2026-12-17T06:05:00.842257+03:00",
     "checked_at": "2026-12-17T06:05:00.842257+03:00"
+  },
+  "eng.4:401881214": {
+    "date": "2026-12-17",
+    "league_code": "eng.4",
+    "league": "eng.4",
+    "event_id": "401881214",
+    "match": "Crewe Alexandra - Salford City",
+    "home_name": "Crewe Alexandra",
+    "away_name": "Salford City",
+    "final_home_goals": 1,
+    "final_away_goals": 1,
+    "final_total_goals": 2,
+    "final_score": "1-1",
+    "home_ht_goals": 0,
+    "away_ht_goals": 1,
+    "ht_score": "0-1",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "гости: Salford City",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не в зоне вылета/рядом",
+    "finished_at": "2026-12-18T01:01:44.948353+03:00",
+    "checked_at": "2026-12-18T01:01:44.948353+03:00"
   }
 }
