@@ -238,5 +238,29 @@
     "filter_reason": "аутсайдер не в зоне вылета/рядом",
     "finished_at": "2026-12-18T01:01:44.948353+03:00",
     "checked_at": "2026-12-18T01:01:44.948353+03:00"
+  },
+  "aus.1:401892122": {
+    "date": "2026-12-18",
+    "league_code": "aus.1",
+    "league": "aus.1",
+    "event_id": "401892122",
+    "match": "Sydney FC - Perth Glory FC",
+    "home_name": "Sydney FC",
+    "away_name": "Perth Glory FC",
+    "final_home_goals": 2,
+    "final_away_goals": 1,
+    "final_total_goals": 3,
+    "final_score": "2-1",
+    "home_ht_goals": 0,
+    "away_ht_goals": 0,
+    "ht_score": "0-0",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "никто, был 0:0",
+    "result_1h": "LOSE",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "finished_at": "2026-12-18T14:06:19.083998+03:00",
+    "checked_at": "2026-12-18T14:06:19.083998+03:00"
   }
 }
