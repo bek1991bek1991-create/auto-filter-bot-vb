@@ -382,5 +382,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-18T22:59:41.005019+03:00",
     "checked_at": "2026-12-18T22:59:41.005019+03:00"
+  },
+  "ned.2:401876074": {
+    "date": "2026-12-18",
+    "league_code": "ned.2",
+    "league": "ned.2",
+    "event_id": "401876074",
+    "match": "MVV Maastricht - TOP Oss",
+    "home_name": "MVV Maastricht",
+    "away_name": "TOP Oss",
+    "final_home_goals": 1,
+    "final_away_goals": 4,
+    "final_total_goals": 5,
+    "final_score": "1-4",
+    "home_ht_goals": 1,
+    "away_ht_goals": 2,
+    "ht_score": "1-2",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "обе команды",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не в зоне вылета/рядом",
+    "finished_at": "2026-12-18T23:27:03.609752+03:00",
+    "checked_at": "2026-12-18T23:27:03.609752+03:00"
   }
 }
