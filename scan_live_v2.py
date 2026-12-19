@@ -16,7 +16,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 ALERT_FILE = Path("live_alerts_v2.json")
 KEEP_DAYS = 7
-WORKERS = 8
+WORKERS = 12
 
 # Окно стратегии: гол во 2-м тайме с 46-й по 60-ю минуту включительно.
 TRIGGER_START = 46
@@ -25,81 +25,37 @@ TRIGGER_END = 60
 LATEST_ALERT_MINUTE = 65
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+CORE = "https://sports.core.api.espn.com/v2/sports/soccer"
 
-# Мужские взрослые лиги и кубки (ESPN).
-# Если какой-то код не существует, ESPN вернёт пусто — не поломка.
-LEAGUES = [
-    # Англия
-    "eng.1", "eng.2", "eng.3", "eng.4", "eng.5",
-    "eng.fa", "eng.league_cup",
-    # Шотландия, Ирландия, Уэльс, Сев. Ирландия
-    "sco.1", "sco.2", "sco.3", "sco.4", "sco.cup", "sco.league_cup",
-    "irl.1", "wal.1", "nir.1",
-    # Испания
-    "esp.1", "esp.2", "esp.copa_del_rey", "esp.super_cup",
-    # Италия
-    "ita.1", "ita.2", "ita.coppa_italia", "ita.super_cup",
-    # Германия
-    "ger.1", "ger.2", "ger.3", "ger.dfb_pokal", "ger.super_cup",
-    # Франция
+# Страховочный список на случай, если ESPN не отдаст полный перечень.
+LEAGUES_FALLBACK = [
+    "eng.1", "eng.2", "eng.3", "eng.4", "eng.5", "eng.fa", "eng.league_cup",
+    "esp.1", "esp.2", "esp.copa_del_rey",
+    "ita.1", "ita.2", "ita.coppa_italia",
+    "ger.1", "ger.2", "ger.3", "ger.dfb_pokal",
     "fra.1", "fra.2", "fra.coupe_de_france",
-    # Португалия, Нидерланды, Бельгия
-    "por.1", "por.2", "por.taca_de_portugal",
-    "ned.1", "ned.2", "ned.knvb_beker",
-    "bel.1", "bel.2", "bel.cup",
-    # Австрия, Швейцария
-    "aut.1", "aut.2", "aut.cup",
-    "sui.1", "sui.2", "sui.cup",
-    # Турция, Греция, Кипр, Израиль
-    "tur.1", "tur.2", "tur.cup",
-    "gre.1", "gre.2", "gre.cup",
-    "cyp.1", "isr.1",
-    # Восточная Европа
-    "rus.1", "rus.2", "rus.cup",
-    "ukr.1", "ukr.cup",
-    "cze.1", "cze.cup", "pol.1", "pol.2",
-    "hun.1", "hun.cup", "rou.1", "bul.1",
-    "svk.1", "svn.1", "srb.1", "hrv.1", "hrv.2",
-    "bih.1", "mkd.1", "alb.1", "mne.1",
-    # Прибалтика и СНГ
-    "est.1", "lva.1", "ltu.1", "blr.1",
-    "geo.1", "arm.1", "aze.1", "kaz.1",
-    # Скандинавия
-    "nor.1", "nor.2", "nor.cup",
-    "swe.1", "swe.2", "swe.cup",
-    "den.1", "den.2", "den.cup",
-    "isl.1", "fin.1", "fin.2",
-    # Южная Америка
-    "bra.1", "bra.2", "bra.copa_do_brasil",
-    "arg.1", "arg.2",
-    "chi.1", "col.1", "per.1", "uru.1",
-    "ecu.1", "par.1", "ven.1", "bol.1",
-    # Северная и Центральная Америка
-    "mex.1", "mex.2", "usa.1", "usa.usl.1", "can.1",
-    "crc.1", "gua.1", "hon.1", "slv.1", "pan.1", "jam.1",
-    # Азия
-    "jpn.1", "jpn.2", "kor.1", "kor.2",
-    "chn.1", "chn.2", "aus.1",
-    "ksa.1", "ksa.2", "uae.1", "qat.1", "irn.1", "irq.1",
-    "ind.1", "ind.2", "tha.1", "vie.1", "sgp.1", "mys.1",
-    "idn.1", "uzb.1",
-    # Африка
-    "rsa.1", "egy.1", "mar.1", "tun.1", "alg.1",
-    "nga.1", "gha.1", "ken.1",
-    # Еврокубки и международные турниры
+    "por.1", "ned.1", "bel.1", "tur.1", "gre.1", "sco.1", "sco.2",
+    "rus.1", "ukr.1", "aut.1", "sui.1", "den.1", "nor.1", "swe.1",
+    "bra.1", "arg.1", "mex.1", "usa.1", "jpn.1", "kor.1", "aus.1",
+    "ksa.1", "chn.1", "ind.1", "tha.1", "vie.1", "rsa.1", "egy.1",
     "uefa.champions", "uefa.europa", "uefa.europa.conf",
     "conmebol.libertadores", "conmebol.sudamericana",
-    "concacaf.champions", "afc.champions", "fifa.cwc",
 ]
 
-# Женские и молодёжные лиги отсеиваются по названию.
+# Женские и молодёжные лиги отсеиваются по названию лиги...
 BLOCK_WORDS = [
     "women", "woman", "womens", "female",
     "feminino", "femenino", "féminin", "feminin",
     "frauen", "kvinner", "kvinnelig", "damer",
     "damallsvenskan",
-    "u15", "u16", "u17", "u18", "u19", "u20", "u21", "u22", "u23", "u24",
+    "u14", "u15", "u16", "u17", "u18", "u19", "u20",
+    "u21", "u22", "u23", "u24",
     "youth", "junior", "reserve", "promesas",
+]
+# ...и по коду лиги (на случай, если в коде есть пометки).
+SLUG_BLOCK_WORDS = [
+    "women", "wwc", "wsl", "wleague",
+    "futsal", "esoccer", "e-soccer", "beach",
 ]
 
 
@@ -140,7 +96,6 @@ def get_json(url, params=None):
                 url, params=params, headers=HEADERS, timeout=15
             )
             if r.status_code == 429:
-                print("429, жду 3 секунды и пробую снова")
                 time.sleep(3)
                 continue
             if not r.ok:
@@ -183,9 +138,43 @@ def int_or_none(value):
         return None
 
 
+def slug_blocked(slug):
+    s = str(slug or "").lower()
+    return any(w in s for w in SLUG_BLOCK_WORDS)
+
+
 def league_blocked(name):
     name = str(name or "").lower()
     return any(w in name for w in BLOCK_WORDS)
+
+
+def get_all_leagues():
+    # ESPN сам отдаёт полный перечень лиг — забираем его целиком.
+    slugs = set()
+    page = 0
+    while page < 10:
+        data = get_json(
+            f"{CORE}/leagues",
+            {"limit": "1000", "page": str(page)}
+        )
+        items = data.get("items") or []
+        if not items:
+            break
+        for item in items:
+            ref = item if isinstance(item, str) else (item.get("$ref") or "")
+            if "/leagues/" in ref:
+                slug = ref.split("/leagues/")[1].split("?")[0]
+                if slug:
+                    slugs.add(slug)
+        page_count = int_or_none(data.get("pageCount")) or 1
+        page += 1
+        if page >= page_count:
+            break
+    # Отсекаем женские/молодёжные/не-футбол по коду.
+    slugs = {s for s in slugs if not slug_blocked(s)}
+    # Страховочный список добавляем всегда.
+    slugs.update(LEAGUES_FALLBACK)
+    return sorted(slugs)
 
 
 def event_text(item):
@@ -201,7 +190,7 @@ def event_text(item):
 def clock_minute(item):
     # "45'+2'" -> 45, "90'+4'" -> 90: берём число ДО плюса.
     # Добавленное время 1-го тайма остаётся 1-м таймом,
-    # добавленное время 2-го тайма остаётся 2-м таймом.
+    # добавленное время 2-го тайма остаётся основным временем.
     clock = item.get("clock") or {}
     text = " ".join(
         str(x) for x in [
@@ -261,7 +250,7 @@ def collect_goals(summary):
 def is_second_half_trigger(minute, period):
     # ТОЛЬКО основной 2-й тайм (период 2) в окне 46-60 включительно.
     # Период 1 — первый тайм (включая 45+X).
-    # Периоды 3, 4 — овертайм: исключены.
+    # Периоды 3, 4 — овертайм: исключён.
     # Период 5 — серия пенальти: исключена.
     if period not in (None, 2):
         return False
@@ -349,8 +338,11 @@ def scan():
     cleanup_old(alerts)
     days = (today_msk(), days_before_msk(1))
 
+    leagues = get_all_leagues()
+    print(f"Лиг в списке: {len(leagues)}")
+
     # Этап 1: все лиги за сегодня и вчера — параллельно.
-    tasks = [(lg, d) for lg in LEAGUES for d in days]
+    tasks = [(lg, d) for lg in leagues for d in days]
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         results = list(pool.map(fetch_scoreboard, tasks))
 
@@ -374,6 +366,8 @@ def scan():
             if key in alerts:
                 continue
             live.append((league, day, lg_name or league, ev, event_id))
+
+    print(f"Живых матчей сейчас: {len(live)}")
 
     # Этап 3: summaries живых матчей — параллельно, решение последовательно.
     sent = 0
