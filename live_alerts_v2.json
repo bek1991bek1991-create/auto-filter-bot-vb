@@ -302,5 +302,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-19T19:39:33.772564+03:00"
+  },
+  "caf.confed:401932100": {
+    "date": "2026-12-19",
+    "league_code": "caf.confed",
+    "league": "CAF Confederation Cup",
+    "event_id": "401932100",
+    "match": "CD Primeiro de Agosto - ASKO Kara",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T20:37:45.079427+03:00"
   }
 }
