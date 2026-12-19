@@ -490,5 +490,46 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-19T23:43:41.950597+03:00"
+  },
+  "bel.1:401878911": {
+    "date": "2026-12-20",
+    "league_code": "bel.1",
+    "league": "Belgian Pro League",
+    "event_id": "401878911",
+    "match": "Lommel SK - RAAL La Louvière",
+    "trigger_minutes": [
+      48
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T00:11:57.133876+03:00"
+  },
+  "bel.1:401878912": {
+    "date": "2026-12-20",
+    "league_code": "bel.1",
+    "league": "Belgian Pro League",
+    "event_id": "401878912",
+    "match": "Royal Charleroi SC - Racing Genk",
+    "trigger_minutes": [
+      47,
+      56
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T00:11:57.134132+03:00"
+  },
+  "ger.2:401885014": {
+    "date": "2026-12-20",
+    "league_code": "ger.2",
+    "league": "German 2. Bundesliga",
+    "event_id": "401885014",
+    "match": "VfL Bochum - 1. FC Magdeburg",
+    "trigger_minutes": [
+      46,
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T00:11:57.214713+03:00"
   }
 }
