@@ -414,28 +414,6 @@ def calc_stats(rows):
     winrate = 0
     if decided:
         winrate = round(plus / len(decided) * 100, 1)
-    passed = [
-        r for r in rows
-        if r.get("passed_filter")
-    ]
-    passed_decided = [
-        r for r in passed
-        if r.get("result_1h") in ("WIN", "LOSE")
-    ]
-    passed_plus = sum(
-        1 for r in passed_decided
-        if r.get("result_1h") == "WIN"
-    )
-    passed_minus = sum(
-        1 for r in passed_decided
-        if r.get("result_1h") == "LOSE"
-    )
-    passed_winrate = 0
-    if passed_decided:
-        passed_winrate = round(
-            passed_plus / len(passed_decided) * 100,
-            1
-        )
     total_goals = []
     for r in rows:
         h = r.get("final_home_goals")
@@ -452,28 +430,19 @@ def calc_stats(rows):
         "minus": minus,
         "unknown": unknown,
         "winrate": winrate,
-        "passed": len(passed),
-        "passed_plus": passed_plus,
-        "passed_minus": passed_minus,
-        "passed_winrate": passed_winrate,
         "avg_total": avg_total,
     }
 
 
 def render_stats(st):
     return (
-        f"Всего проверено матчей: {st['total']}\n"
-        f"Завершено и определено: {st['decided']}\n"
-        f"Прошло фильтр / кандидатов: {st['passed']}\n\n"
+        f"Всего кандидатов: {st['total']}\n"
+        f"Завершено и определено: {st['decided']}\n\n"
         f"Гол в 1-м тайме любой команды:\n"
         f"➕ Плюс: {st['plus']}\n"
         f"➖ Минус: {st['minus']}\n"
         f"❓ Неизвестно: {st['unknown']}\n"
         f"Winrate: {st['winrate']}%\n\n"
-        f"Среди матчей, прошедших фильтр:\n"
-        f"➕ Плюс: {st['passed_plus']}\n"
-        f"➖ Минус: {st['passed_minus']}\n"
-        f"Winrate: {st['passed_winrate']}%\n"
         f"Средний тотал за матч: {st['avg_total']}"
     )
 
@@ -494,13 +463,13 @@ def stats_block(results):
     today_stats = calc_stats(today_rows)
     total_stats = calc_stats(all_rows)
     return (
-        f"🌙 <b>СТАТИСТИКА ПО МАТЧАМ ВЧЕРА ({yesterday})</b>\n"
+        f"🌙 <b>КАНДИДАТЫ ВЧЕРА ({yesterday})</b>\n"
         f"{render_stats(yesterday_stats)}\n\n"
         f"━━━━━━━━━━━━━━━━━━\n\n"
-        f"📊 <b>СТАТИСТИКА ПО МАТЧАМ СЕГОДНЯ ({today})</b>\n"
+        f"📊 <b>КАНДИДАТЫ СЕГОДНЯ ({today})</b>\n"
         f"{render_stats(today_stats)}\n\n"
         f"━━━━━━━━━━━━━━━━━━\n\n"
-        f"📈 <b>СТАТИСТИКА ЗА ВСЁ ВРЕМЯ</b>\n"
+        f"📈 <b>КАНДИДАТЫ ЗА ВСЁ ВРЕМЯ</b>\n"
         f"{render_stats(total_stats)}"
     )
 
@@ -523,8 +492,6 @@ def build_result_lines(items):
             f"Кто забил в 1-м тайме: {e(item['scored_by'])}",
             f"Гол в 1-м тайме любой команды: "
             f"<b>{item['result_1h']}</b>",
-            f"Прошёл фильтр: "
-            f"<b>{'да' if item['passed_filter'] else 'нет'}</b>",
             f"Голов в матче всего: <b>{item['final_total_goals']}</b>",
             ""
         ]
@@ -553,6 +520,13 @@ def main():
         raise RuntimeError("Нет TELEGRAM_CHAT_ID")
     all_matches = load_json(ALL_FILE, {})
     results = load_json(RESULT_FILE, {})
+
+    # Убираем из статистики старые записи матчей,
+    # которые не прошли фильтр (если такие остались).
+    for k in list(results.keys()):
+        if not results[k].get("passed_filter"):
+            del results[k]
+
     new_results = []
     cache = {}
     print(
@@ -561,6 +535,9 @@ def main():
     )
     for key, match in all_matches.items():
         if not key or ":" not in key:
+            continue
+        # Считаем только матчи, прошедшие фильтр отбора.
+        if not match.get("passed_filter"):
             continue
         existing = results.get(key)
         # Пропускаем только матчи, посчитанные текущей версией логики.
