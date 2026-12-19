@@ -332,17 +332,15 @@ def cleanup_old(alerts):
             del alerts[key]
 
 
-def fetch_scoreboard(args):
-    league, day = args
-    ymd = day.replace("-", "")
-    data, status = get_json_ex(
-        f"{BASE}/{league}/scoreboard", {"dates": ymd}
-    )
-    return league, day, data, status
+def fetch_scoreboard(league):
+    # БЕЗ параметра даты: ESPN отдаёт текущий список матчей,
+    # включая все, что идут прямо сейчас, независимо от часовых поясов.
+    data, status = get_json_ex(f"{BASE}/{league}/scoreboard")
+    return league, data, status
 
 
 def fetch_summary(item):
-    league, day, lg_name, ev, event_id = item
+    league, lg_name, ev, event_id = item
     summary = get_json(f"{BASE}/{league}/summary", {"event": event_id})
     return item, summary
 
@@ -350,29 +348,30 @@ def fetch_summary(item):
 def scan():
     alerts = load_json(ALERT_FILE, {})
     cleanup_old(alerts)
-    days = (today_msk(), days_before_msk(1))
 
     leagues = get_all_leagues()
     print(f"Лиг в списке: {len(leagues)}")
 
-    # Этап 1: все лиги за сегодня и вчера — параллельно, вежливо.
-    tasks = [(lg, d) for lg in leagues for d in days]
+    # Этап 1: текущие списки матчей всех лиг — параллельно, вежливо.
     results = []
     stats = {"ok": 0, "nodata": 0, "429": 0, "err": 0}
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        for league, day, data, status in pool.map(fetch_scoreboard, tasks):
+        for league, data, status in pool.map(fetch_scoreboard, leagues):
             stats[status] = stats.get(status, 0) + 1
-            results.append((league, day, data))
+            results.append((league, data))
 
     print(
-        f"Запросов лиг: {len(tasks)} | ок: {stats['ok']} | "
+        f"Запросов лиг: {len(leagues)} | ок: {stats['ok']} | "
         f"нет данных: {stats['nodata']} | "
         f"429 (отказ): {stats['429']} | др. ошибки: {stats['err']}"
     )
 
-    # Этап 2: собираем живые матчи, которые ещё не в базе.
+    # Этап 2: собираем живые матчи + диагностике по статусам.
     live = []
-    for league, day, data in results:
+    states = {}
+    total_events = 0
+    live_by_league = {}
+    for league, data in results:
         if not data:
             continue
         lg_list = data.get("leagues") or []
@@ -380,24 +379,38 @@ def scan():
         if league_blocked(lg_name):
             continue
         for ev in data.get("events", []):
+            total_events += 1
             typ = (ev.get("status") or {}).get("type") or {}
-            if str(typ.get("state") or "").lower() != "in":
+            state = str(typ.get("state") or "?").lower() or "?"
+            states[state] = states.get(state, 0) + 1
+            if state != "in":
                 continue
             event_id = str(ev.get("id") or "")
             if not event_id:
                 continue
+            live_by_league[league] = live_by_league.get(league, 0) + 1
             key = f"{league}:{event_id}"
             if key in alerts:
                 continue
-            live.append((league, day, lg_name or league, ev, event_id))
+            live.append((league, lg_name or league, ev, event_id))
 
-    print(f"Живых матчей сейчас: {len(live)}")
+    print(
+        f"Событий всего: {total_events} | "
+        f"по статусам: {states}"
+    )
+    if live_by_league:
+        pretty = ", ".join(
+            f"{lg}: {n}" for lg, n in sorted(live_by_league.items())
+        )
+        print(f"Живые матчи по лигам: {pretty}")
+    print(f"Живых всего: {len(live_by_league) and sum(live_by_league.values())}, "
+          f"новых среди них: {len(live)}")
 
     # Этап 3: summaries живых матчей — параллельно, решение последовательно.
     sent = 0
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         for item, summary in pool.map(fetch_summary, live):
-            league, day, lg_name, ev, event_id = item
+            league, lg_name, ev, event_id = item
             if not summary:
                 continue
             goals = collect_goals(summary)
@@ -413,7 +426,7 @@ def scan():
             cur = current_match_minute(ev, summary)
             if cur is not None and cur > LATEST_ALERT_MINUTE:
                 alerts[key] = {
-                    "date": day,
+                    "date": today_msk(),
                     "league_code": league,
                     "league": lg_name,
                     "event_id": event_id,
@@ -426,7 +439,7 @@ def scan():
                 continue
             h_score, a_score = score_from_summary(summary)
             record = {
-                "date": day,
+                "date": today_msk(),
                 "league_code": league,
                 "league": lg_name,
                 "event_id": event_id,
