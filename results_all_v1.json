@@ -334,5 +334,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-19T11:01:49.716615+03:00",
     "checked_at": "2026-12-19T11:01:49.716615+03:00"
+  },
+  "ger.2:401885013": {
+    "date": "2026-12-19",
+    "league_code": "ger.2",
+    "league": "ger.2",
+    "event_id": "401885013",
+    "match": "Karlsruher SC - Dynamo Dresden",
+    "home_name": "Karlsruher SC",
+    "away_name": "Dynamo Dresden",
+    "final_home_goals": 3,
+    "final_away_goals": 4,
+    "final_total_goals": 7,
+    "final_score": "3-4",
+    "home_ht_goals": 1,
+    "away_ht_goals": 2,
+    "ht_score": "1-2",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "обе команды",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-19T16:56:02.853955+03:00",
+    "checked_at": "2026-12-19T16:56:02.853955+03:00"
   }
 }
