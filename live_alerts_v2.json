@@ -451,5 +451,44 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-19T22:47:22.303956+03:00"
+  },
+  "caf.champions:401932149": {
+    "date": "2026-12-19",
+    "league_code": "caf.champions",
+    "league": "CAF Champions League",
+    "event_id": "401932149",
+    "match": "Maghreb As De Fès - Horoya",
+    "trigger_minutes": [
+      52
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T23:43:38.548186+03:00"
+  },
+  "caf.champions:401932150": {
+    "date": "2026-12-19",
+    "league_code": "caf.champions",
+    "league": "CAF Champions League",
+    "event_id": "401932150",
+    "match": "RSB Berkane - Simba SC",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T23:43:38.548517+03:00"
+  },
+  "ned.2:401875481": {
+    "date": "2026-12-19",
+    "league_code": "ned.2",
+    "league": "Dutch Keuken Kampioen Divisie",
+    "event_id": "401875481",
+    "match": "Almere City - Vitesse",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T23:43:41.950597+03:00"
   }
 }
