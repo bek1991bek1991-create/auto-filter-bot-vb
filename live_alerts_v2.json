@@ -328,5 +328,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-19T20:37:45.079427+03:00"
+  },
+  "caf.champions:401932153": {
+    "date": "2026-12-19",
+    "league_code": "caf.champions",
+    "league": "CAF Champions League",
+    "event_id": "401932153",
+    "match": "Club Africain - MC Alger",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T21:02:09.772614+03:00"
   }
 }
