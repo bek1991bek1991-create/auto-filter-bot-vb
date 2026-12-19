@@ -341,5 +341,62 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-19T21:02:09.772614+03:00"
+  },
+  "bel.1:401878913": {
+    "date": "2026-12-19",
+    "league_code": "bel.1",
+    "league": "Belgian Pro League",
+    "event_id": "401878913",
+    "match": "Cercle Brugge KSV - Zulte-Waregem",
+    "home_name": "Cercle Brugge KSV",
+    "away_name": "Zulte-Waregem",
+    "trigger_minutes": [
+      48,
+      54,
+      56
+    ],
+    "score_at_alert": "2-3",
+    "current_minute": 62,
+    "alerted_at": "2026-12-19T21:37:03.409342+03:00"
+  },
+  "fra.coupe_de_france:401937576": {
+    "date": "2026-12-19",
+    "league_code": "fra.coupe_de_france",
+    "league": "Coupe de France",
+    "event_id": "401937576",
+    "match": "Lannion - Le Mans",
+    "trigger_minutes": [
+      52
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T21:37:03.797601+03:00"
+  },
+  "fra.coupe_de_france:401937582": {
+    "date": "2026-12-19",
+    "league_code": "fra.coupe_de_france",
+    "league": "Coupe de France",
+    "event_id": "401937582",
+    "match": "Racing Club de France - Le Havre AC",
+    "trigger_minutes": [
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T21:37:03.797948+03:00"
+  },
+  "fra.coupe_de_france:401937560": {
+    "date": "2026-12-19",
+    "league_code": "fra.coupe_de_france",
+    "league": "Coupe de France",
+    "event_id": "401937560",
+    "match": "St Paul en Jarez - Troyes",
+    "trigger_minutes": [
+      47,
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T21:37:03.798278+03:00"
   }
 }
