@@ -838,5 +838,29 @@
     "filter_reason": "аутсайдер не дома",
     "finished_at": "2026-12-19T08:56:50.996898+03:00",
     "checked_at": "2026-12-19T08:56:50.996898+03:00"
+  },
+  "jpn.1:401877498": {
+    "date": "2026-12-18",
+    "league_code": "jpn.1",
+    "league": "jpn.1",
+    "event_id": "401877498",
+    "match": "Kyoto Sanga - Fagiano Okayama",
+    "home_name": "Kyoto Sanga",
+    "away_name": "Fagiano Okayama",
+    "final_home_goals": 5,
+    "final_away_goals": 1,
+    "final_total_goals": 6,
+    "final_score": "5-1",
+    "home_ht_goals": 1,
+    "away_ht_goals": 0,
+    "ht_score": "1-0",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "хозяева: Kyoto Sanga",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не в зоне вылета/рядом",
+    "finished_at": "2026-12-19T09:26:51.791207+03:00",
+    "checked_at": "2026-12-19T09:26:51.791207+03:00"
   }
 }
