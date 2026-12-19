@@ -1,1 +1,29 @@
-{}
+{
+  "esp.2:401883082": {
+    "date": "2026-12-19",
+    "league_code": "esp.2",
+    "league": "Spanish LALIGA 2",
+    "event_id": "401883082",
+    "match": "CD Sabadell - Las Palmas",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T17:37:07.793554+03:00"
+  },
+  "ind.2:401930668": {
+    "date": "2026-12-19",
+    "league_code": "ind.2",
+    "league": "Indian Football League",
+    "event_id": "401930668",
+    "match": "Gokulam Kerala FC - Shillong Lajong FC",
+    "trigger_minutes": [
+      58,
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T17:37:08.056724+03:00"
+  }
+}
