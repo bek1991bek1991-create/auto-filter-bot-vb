@@ -51,5 +51,45 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-19T18:36:14.459338+03:00"
+  },
+  "fra.coupe_de_france:401937594": {
+    "date": "2026-12-19",
+    "league_code": "fra.coupe_de_france",
+    "league": "Coupe de France",
+    "event_id": "401937594",
+    "match": "ES Thaon - US Quevilly",
+    "trigger_minutes": [
+      53
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:05:57.758024+03:00"
+  },
+  "fra.coupe_de_france:401937575": {
+    "date": "2026-12-19",
+    "league_code": "fra.coupe_de_france",
+    "league": "Coupe de France",
+    "event_id": "401937575",
+    "match": "FC Limonest - Annecy",
+    "trigger_minutes": [
+      49
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:05:57.758964+03:00"
+  },
+  "ger.1:401884692": {
+    "date": "2026-12-19",
+    "league_code": "ger.1",
+    "league": "German Bundesliga",
+    "event_id": "401884692",
+    "match": "SV Elversberg - Hamburg SV",
+    "trigger_minutes": [
+      49,
+      52
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:05:57.762466+03:00"
   }
 }
