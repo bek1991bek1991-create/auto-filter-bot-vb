@@ -357,7 +357,21 @@
     ],
     "score_at_alert": "2-3",
     "current_minute": 62,
-    "alerted_at": "2026-12-19T21:37:03.409342+03:00"
+    "alerted_at": "2026-12-19T21:37:03.409342+03:00",
+    "all_goal_minutes": [
+      32,
+      45,
+      48,
+      54,
+      56,
+      90
+    ],
+    "goals_after_60": [
+      90
+    ],
+    "final_score": "3-3",
+    "result": "WIN",
+    "resolved_at": "2026-12-19T22:48:34.482346+03:00"
   },
   "fra.coupe_de_france:401937576": {
     "date": "2026-12-19",
