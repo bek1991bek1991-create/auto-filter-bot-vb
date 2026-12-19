@@ -557,5 +557,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T00:39:52.587182+03:00"
+  },
+  "arg.2:401938815": {
+    "date": "2026-12-20",
+    "league_code": "arg.2",
+    "league": "Argentine Nacional B",
+    "event_id": "401938815",
+    "match": "Deportivo Madryn - Colón (Santa Fe)",
+    "trigger_minutes": [
+      52
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T01:07:06.291104+03:00"
   }
 }
