@@ -424,5 +424,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-19T22:16:30.904841+03:00"
+  },
+  "gre.1:401896705": {
+    "date": "2026-12-19",
+    "league_code": "gre.1",
+    "league": "Greek Super League",
+    "event_id": "401896705",
+    "match": "Kifisia - Atromitos",
+    "trigger_minutes": [
+      46
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T22:47:22.303956+03:00"
   }
 }
