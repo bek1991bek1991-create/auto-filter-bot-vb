@@ -91,5 +91,216 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-19T19:05:57.762466+03:00"
+  },
+  "bel.1:401878915": {
+    "date": "2026-12-19",
+    "league_code": "bel.1",
+    "league": "Belgian Pro League",
+    "event_id": "401878915",
+    "match": "Waasland-Beveren - KV Mechelen",
+    "trigger_minutes": [
+      50
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:32.623546+03:00"
+  },
+  "eng.2:401880086": {
+    "date": "2026-12-19",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401880086",
+    "match": "Burnley - Stoke City",
+    "trigger_minutes": [
+      50,
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:32.710747+03:00"
+  },
+  "eng.2:401880084": {
+    "date": "2026-12-19",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401880084",
+    "match": "Middlesbrough - Portsmouth",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:32.711885+03:00"
+  },
+  "eng.2:401880082": {
+    "date": "2026-12-19",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401880082",
+    "match": "Norwich City - Wolverhampton Wanderers",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:32.712465+03:00"
+  },
+  "eng.2:401880081": {
+    "date": "2026-12-19",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401880081",
+    "match": "Southampton - Blackburn Rovers",
+    "trigger_minutes": [
+      52
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:32.713060+03:00"
+  },
+  "eng.2:401880077": {
+    "date": "2026-12-19",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401880077",
+    "match": "Wrexham - Queens Park Rangers",
+    "trigger_minutes": [
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:32.713614+03:00"
+  },
+  "eng.3:401880054": {
+    "date": "2026-12-19",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880054",
+    "match": "Reading - Leicester City",
+    "trigger_minutes": [
+      49
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:32.822040+03:00"
+  },
+  "eng.4:401881209": {
+    "date": "2026-12-19",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401881209",
+    "match": "Port Vale - Rotherham United",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:32.948237+03:00"
+  },
+  "eng.4:401881207": {
+    "date": "2026-12-19",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401881207",
+    "match": "Swindon Town - Tranmere Rovers",
+    "trigger_minutes": [
+      46
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:32.955674+03:00"
+  },
+  "eng.4:401881206": {
+    "date": "2026-12-19",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401881206",
+    "match": "Walsall - Shrewsbury Town",
+    "trigger_minutes": [
+      56
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:32.975567+03:00"
+  },
+  "eng.4:401880701": {
+    "date": "2026-12-19",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880701",
+    "match": "York City - Crawley Town",
+    "trigger_minutes": [
+      50
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:33.018023+03:00"
+  },
+  "ned.2:401876077": {
+    "date": "2026-12-19",
+    "league_code": "ned.2",
+    "league": "Dutch Keuken Kampioen Divisie",
+    "event_id": "401876077",
+    "match": "VVV-Venlo - Jong FC Utrecht",
+    "home_name": "VVV-Venlo",
+    "away_name": "Jong FC Utrecht",
+    "trigger_minutes": [
+      46
+    ],
+    "score_at_alert": "1-1",
+    "current_minute": 48,
+    "alerted_at": "2026-12-19T19:39:33.179528+03:00"
+  },
+  "sco.1:401878307": {
+    "date": "2026-12-19",
+    "league_code": "sco.1",
+    "league": "Scottish Premiership",
+    "event_id": "401878307",
+    "match": "Dundee United - Kilmarnock",
+    "trigger_minutes": [
+      53
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:33.769995+03:00"
+  },
+  "sco.1:401878305": {
+    "date": "2026-12-19",
+    "league_code": "sco.1",
+    "league": "Scottish Premiership",
+    "event_id": "401878305",
+    "match": "Motherwell - Dundee",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:33.771182+03:00"
+  },
+  "sco.1:401878303": {
+    "date": "2026-12-19",
+    "league_code": "sco.1",
+    "league": "Scottish Premiership",
+    "event_id": "401878303",
+    "match": "St Mirren - Falkirk",
+    "trigger_minutes": [
+      56
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:33.772103+03:00"
+  },
+  "sco.2:401878506": {
+    "date": "2026-12-19",
+    "league_code": "sco.2",
+    "league": "Scottish Championship",
+    "event_id": "401878506",
+    "match": "Greenock Morton - Arbroath",
+    "trigger_minutes": [
+      50
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T19:39:33.772564+03:00"
   }
 }
