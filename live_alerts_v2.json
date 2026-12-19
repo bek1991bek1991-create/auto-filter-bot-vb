@@ -25,5 +25,31 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-19T17:37:08.056724+03:00"
+  },
+  "ita.2:401899488": {
+    "date": "2026-12-19",
+    "league_code": "ita.2",
+    "league": "Italian Serie B",
+    "event_id": "401899488",
+    "match": "Benevento - Pisa",
+    "trigger_minutes": [
+      57
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T18:36:14.406258+03:00"
+  },
+  "ita.2:401899483": {
+    "date": "2026-12-19",
+    "league_code": "ita.2",
+    "league": "Italian Serie B",
+    "event_id": "401899483",
+    "match": "Juve Stabia - Mantova",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T18:36:14.459338+03:00"
   }
 }
