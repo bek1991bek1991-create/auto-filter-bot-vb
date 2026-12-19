@@ -531,5 +531,31 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T00:11:57.214713+03:00"
+  },
+  "esp.1:401882762": {
+    "date": "2026-12-20",
+    "league_code": "esp.1",
+    "league": "Spanish LALIGA",
+    "event_id": "401882762",
+    "match": "Barcelona - Real Sociedad",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T00:39:52.580333+03:00"
+  },
+  "fra.coupe_de_france:401937577": {
+    "date": "2026-12-20",
+    "league_code": "fra.coupe_de_france",
+    "league": "Coupe de France",
+    "event_id": "401937577",
+    "match": "Saint-Pierre Milizac - Paris Saint-Germain",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T00:39:52.587182+03:00"
   }
 }
