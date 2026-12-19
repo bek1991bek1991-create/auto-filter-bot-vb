@@ -16,7 +16,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 ALERT_FILE = Path("live_alerts_v2.json")
 KEEP_DAYS = 7
-WORKERS = 12
+WORKERS = 6
 
 # Окно стратегии: гол во 2-м тайме с 46-й по 60-ю минуту включительно.
 TRIGGER_START = 46
@@ -52,7 +52,7 @@ BLOCK_WORDS = [
     "u21", "u22", "u23", "u24",
     "youth", "junior", "reserve", "promesas",
 ]
-# ...и по коду лиги (на случай, если в коде есть пометки).
+# ...и по коду лиги.
 SLUG_BLOCK_WORDS = [
     "women", "wwc", "wsl", "wleague",
     "futsal", "esoccer", "e-soccer", "beach",
@@ -89,21 +89,35 @@ def save_json(path, data):
     )
 
 
-def get_json(url, params=None):
-    for attempt in (1, 2):
+def get_json_ex(url, params=None):
+    # Возвращает (данные, статус). Статус: ok / nodata / 429 / err.
+    for attempt in (1, 2, 3):
         try:
             r = requests.get(
-                url, params=params, headers=HEADERS, timeout=15
+                url, params=params, headers=HEADERS, timeout=20
             )
             if r.status_code == 429:
+                if attempt < 3:
+                    time.sleep(5)
+                    continue
+                return {}, "429"
+            if not r.ok:
+                return {}, "err"
+            try:
+                return r.json(), "ok"
+            except Exception:
+                return {}, "nodata"
+        except Exception:
+            if attempt < 3:
                 time.sleep(3)
                 continue
-            if not r.ok:
-                return {}
-            return r.json()
-        except Exception:
-            return {}
-    return {}
+            return {}, "err"
+    return {}, "err"
+
+
+def get_json(url, params=None):
+    data, _ = get_json_ex(url, params)
+    return data
 
 
 def telegram_send(text):
@@ -170,9 +184,7 @@ def get_all_leagues():
         page += 1
         if page >= page_count:
             break
-    # Отсекаем женские/молодёжные/не-футбол по коду.
     slugs = {s for s in slugs if not slug_blocked(s)}
-    # Страховочный список добавляем всегда.
     slugs.update(LEAGUES_FALLBACK)
     return sorted(slugs)
 
@@ -323,8 +335,10 @@ def cleanup_old(alerts):
 def fetch_scoreboard(args):
     league, day = args
     ymd = day.replace("-", "")
-    data = get_json(f"{BASE}/{league}/scoreboard", {"dates": ymd})
-    return league, day, data
+    data, status = get_json_ex(
+        f"{BASE}/{league}/scoreboard", {"dates": ymd}
+    )
+    return league, day, data, status
 
 
 def fetch_summary(item):
@@ -341,10 +355,20 @@ def scan():
     leagues = get_all_leagues()
     print(f"Лиг в списке: {len(leagues)}")
 
-    # Этап 1: все лиги за сегодня и вчера — параллельно.
+    # Этап 1: все лиги за сегодня и вчера — параллельно, вежливо.
     tasks = [(lg, d) for lg in leagues for d in days]
+    results = []
+    stats = {"ok": 0, "nodata": 0, "429": 0, "err": 0}
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        results = list(pool.map(fetch_scoreboard, tasks))
+        for league, day, data, status in pool.map(fetch_scoreboard, tasks):
+            stats[status] = stats.get(status, 0) + 1
+            results.append((league, day, data))
+
+    print(
+        f"Запросов лиг: {len(tasks)} | ок: {stats['ok']} | "
+        f"нет данных: {stats['nodata']} | "
+        f"429 (отказ): {stats['429']} | др. ошибки: {stats['err']}"
+    )
 
     # Этап 2: собираем живые матчи, которые ещё не в базе.
     live = []
