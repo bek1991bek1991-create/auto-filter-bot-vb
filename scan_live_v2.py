@@ -18,7 +18,11 @@ ALERT_FILE = Path("live_alerts_v2.json")
 KEEP_DAYS = 7
 WORKERS = 6
 
-# Окно стратегии: гол во 2-м тайме с 46-й по 60-ю минуту включительно.
+# СТРАТЕГИЯ:
+# Сигнал = гол во 2-м тайме (ТОЛЬКО период 2) на 46-60 минуте включительно.
+# Любая команда, любой тип гола: обычный, автогол, пенальти и т.д.
+# 45+1, 45+2 и т.д. - это 1-й тайм, НЕ сигнал.
+# Овертайм (периоды 3-4) и серия пенальти (период 5) - НЕ сигнал.
 TRIGGER_START = 46
 TRIGGER_END = 60
 # Заметили гол, когда матч уже дальше этой минуты — сигнал не шлём.
@@ -27,7 +31,6 @@ LATEST_ALERT_MINUTE = 65
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 CORE = "https://sports.core.api.espn.com/v2/sports/soccer"
 
-# Страховочный список на случай, если ESPN не отдаст полный перечень.
 LEAGUES_FALLBACK = [
     "eng.1", "eng.2", "eng.3", "eng.4", "eng.5", "eng.fa", "eng.league_cup",
     "esp.1", "esp.2", "esp.copa_del_rey",
@@ -42,21 +45,29 @@ LEAGUES_FALLBACK = [
     "conmebol.libertadores", "conmebol.sudamericana",
 ]
 
-# Женские и молодёжные лиги отсеиваются по названию лиги...
 BLOCK_WORDS = [
-    "women", "woman", "womens", "female",
-    "feminino", "femenino", "féminin", "feminin",
-    "frauen", "kvinner", "kvinnelig", "damer",
-    "damallsvenskan",
+    "women", "woman", "womens", "female", "ladies", "girls",
+    "femenino", "feminino", "feminin", "féminin", "femenil",
+    "frauen", "kvinner", "damer", "damallsvenskan",
+    "u14", "u15", "u16", "u17", "u18", "u19", "u20",
+    "u21", "u22", "u23", "u24", "u-14", "u-15", "u-16", "u-17",
+    "u-18", "u-19", "u-20", "u-21", "u-22", "u-23",
+    "under 14", "under 15", "under 16", "under 17", "under 18",
+    "under 19", "under 20", "under 21", "under 23",
+    "youth", "junior", "reserve", "promesas", "academy", "primavera",
+]
+
+SLUG_BLOCK_WORDS = [
+    "women", "womens", "female", "wwc", "wsl", "nwsl", "wleague",
     "u14", "u15", "u16", "u17", "u18", "u19", "u20",
     "u21", "u22", "u23", "u24",
-    "youth", "junior", "reserve", "promesas",
-]
-# ...и по коду лиги.
-SLUG_BLOCK_WORDS = [
-    "women", "wwc", "wsl", "wleague",
+    "youth", "junior", "academy", "primavera", "reserve",
     "futsal", "esoccer", "e-soccer", "beach",
 ]
+
+YOUTH_RE = re.compile(
+    r"\b(?:u|under)[\s\-]?(?:1[4-9]|2[0-4])\b", re.I
+)
 
 
 def e(value):
@@ -90,7 +101,6 @@ def save_json(path, data):
 
 
 def get_json_ex(url, params=None):
-    # Возвращает (данные, статус). Статус: ok / nodata / 429 / err.
     for attempt in (1, 2, 3):
         try:
             r = requests.get(
@@ -154,16 +164,37 @@ def int_or_none(value):
 
 def slug_blocked(slug):
     s = str(slug or "").lower()
+    if re.search(r"(^|\.)w(\.|$)", s):
+        return True
+    if YOUTH_RE.search(s):
+        return True
     return any(w in s for w in SLUG_BLOCK_WORDS)
 
 
 def league_blocked(name):
-    name = str(name or "").lower()
-    return any(w in name for w in BLOCK_WORDS)
+    text = str(name or "")
+    low = text.lower()
+    if YOUTH_RE.search(text):
+        return True
+    return any(w in low for w in BLOCK_WORDS)
+
+
+def team_blocked(name):
+    text = str(name or "").strip()
+    low = text.lower()
+    if league_blocked(text):
+        return True
+    if "(w)" in low or "[w]" in low:
+        return True
+    if low.endswith(" w") or low.endswith(" women"):
+        return True
+    # Команды-дубли: Alaves B, Levante II и т.п.
+    if re.search(r"\s(?:b|ii|iii)$", low):
+        return True
+    return False
 
 
 def get_all_leagues():
-    # ESPN сам отдаёт полный перечень лиг — забираем его целиком.
     slugs = set()
     page = 0
     while page < 10:
@@ -199,44 +230,75 @@ def event_text(item):
     return " ".join(str(x) for x in parts if x).lower()
 
 
-def clock_minute(item):
-    # "45'+2'" -> 45, "90'+4'" -> 90: берём число ДО плюса.
-    # Добавленное время 1-го тайма остаётся 1-м таймом,
-    # добавленное время 2-го тайма остаётся основным временем.
+def clock_info(item):
+    # "45'+2'" -> (45, "45'+2'"): берём число ДО плюса.
+    # Поэтому добавленное время 1-го тайма не становится 47-й минутой.
     clock = item.get("clock") or {}
-    text = " ".join(
-        str(x) for x in [
-            clock.get("displayValue"), clock.get("displayText"),
-        ] if x
-    )
+    parts = [
+        clock.get("displayValue"), clock.get("displayText"),
+        item.get("clockDisplay"), item.get("displayClock"),
+    ]
+    text = " ".join(str(x) for x in parts if x)
     if text:
         m = re.search(r"(\d{1,3})", text)
         if m:
-            return int(m.group(1))
-    return None
+            return int(m.group(1)), text
+    return None, text
 
 
 def event_period(item):
-    period = item.get("period") or {}
+    period = item.get("period")
+    if isinstance(period, (int, float)):
+        return int(period)
+    period = period or {}
     return int_or_none(period.get("number"))
 
 
+def effective_period(item, minute):
+    # Если ESPN указал период - верим только ему, строго.
+    # Если периода нет - выводим из минуты (45+X уже превращён в 45 выше).
+    period = event_period(item)
+    if period is not None:
+        return period
+    if minute is None:
+        return None
+    if minute <= 45:
+        return 1
+    if minute <= 90:
+        return 2
+    if minute <= 105:
+        return 3
+    if minute <= 120:
+        return 4
+    return None
+
+
 def is_goal_event(item, text):
-    if "disallowed" in text or "overturned" in text:
+    # Считаем ВСЕ голы: обычные, автоголы, пенальти и т.д.
+    if any(x in text for x in (
+        "disallowed", "overturned", "ruled out", "no goal",
+    )):
         return False
     if bool(item.get("scoringPlay")):
         return True
-    if "goal kick" in text or "saved" in text:
+    if any(x in text for x in (
+        "goal kick", "saved", "missed", "off target",
+        "woodwork", "blocked", "penalty saved", "penalty missed",
+    )):
         return False
+    if "own goal" in text:
+        return True
     if "goal" in text:
         return True
-    if "penalty" in text and ("scored" in text or "converted" in text):
+    if "penalty" in text and (
+        "scored" in text or "converted" in text
+    ):
         return True
     return False
 
 
 def collect_goals(summary):
-    # Список пар (базовая минута, период).
+    # Список троек (минута, период, как ESPN написал время).
     items = []
     for key in ("keyEvents", "plays"):
         value = summary.get(key) or []
@@ -255,16 +317,14 @@ def collect_goals(summary):
         text = event_text(item)
         if not is_goal_event(item, text):
             continue
-        goals.append((clock_minute(item), event_period(item)))
+        minute, raw = clock_info(item)
+        goals.append((minute, effective_period(item, minute), raw))
     return goals
 
 
-def is_second_half_trigger(minute, period):
-    # ТОЛЬКО основной 2-й тайм (период 2) в окне 46-60 включительно.
-    # Период 1 — первый тайм (включая 45+X).
-    # Периоды 3, 4 — овертайм: исключён.
-    # Период 5 — серия пенальти: исключена.
-    if period not in (None, 2):
+def is_trigger_goal(minute, period):
+    # ГЛАВНОЕ ПРАВИЛО: только период 2 и минута 46-60 включительно.
+    if period != 2:
         return False
     if minute is None:
         return False
@@ -272,11 +332,12 @@ def is_second_half_trigger(minute, period):
 
 
 def current_match_minute(ev, summary):
-    for clock_text in [
+    candidates = [
         (ev.get("status") or {}).get("displayClock"),
         ((summary.get("header") or {}).get("competitions") or [{}])[0]
         .get("status", {}).get("displayClock"),
-    ]:
+    ]
+    for clock_text in candidates:
         if clock_text:
             m = re.search(r"(\d{1,3})", str(clock_text))
             if m:
@@ -318,7 +379,7 @@ def build_signal(a):
         f"⚽ <b>{e(a['match'])}</b>\n"
         f"Лига: {e(a['league'])}\n"
         f"Счёт сейчас: {e(a['score_at_alert'])}\n"
-        f"Гол в окне 46–60: <b>{trigger}</b>\n\n"
+        f"Гол во 2-м тайме: <b>{trigger}</b>\n\n"
         f"✅ Условие выполнено.\n"
         f"Ставка: <b>ещё один гол до конца основного времени</b>\n\n"
         f"⚠️ Это сигнал, а не гарантия. Ставки — риск."
@@ -333,8 +394,7 @@ def cleanup_old(alerts):
 
 
 def fetch_scoreboard(league):
-    # БЕЗ параметра даты: ESPN отдаёт текущий список матчей,
-    # включая все, что идут прямо сейчас, независимо от часовых поясов.
+    # БЕЗ даты: ESPN отдаёт то, что идёт прямо сейчас.
     data, status = get_json_ex(f"{BASE}/{league}/scoreboard")
     return league, data, status
 
@@ -352,7 +412,6 @@ def scan():
     leagues = get_all_leagues()
     print(f"Лиг в списке: {len(leagues)}")
 
-    # Этап 1: текущие списки матчей всех лиг — параллельно, вежливо.
     results = []
     stats = {"ok": 0, "nodata": 0, "429": 0, "err": 0}
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
@@ -366,13 +425,14 @@ def scan():
         f"429 (отказ): {stats['429']} | др. ошибки: {stats['err']}"
     )
 
-    # Этап 2: собираем живые матчи + диагностике по статусам.
     live = []
     states = {}
     total_events = 0
     live_by_league = {}
     for league, data in results:
         if not data:
+            continue
+        if slug_blocked(league):
             continue
         lg_list = data.get("leagues") or []
         lg_name = lg_list[0].get("name") or "" if lg_list else ""
@@ -388,42 +448,54 @@ def scan():
             event_id = str(ev.get("id") or "")
             if not event_id:
                 continue
+            home_name, away_name = teams_from_event(ev)
+            if team_blocked(home_name) or team_blocked(away_name):
+                continue
             live_by_league[league] = live_by_league.get(league, 0) + 1
             key = f"{league}:{event_id}"
             if key in alerts:
                 continue
             live.append((league, lg_name or league, ev, event_id))
 
-    print(
-        f"Событий всего: {total_events} | "
-        f"по статусам: {states}"
-    )
+    print(f"Событий всего: {total_events} | по статусам: {states}")
     if live_by_league:
         pretty = ", ".join(
             f"{lg}: {n}" for lg, n in sorted(live_by_league.items())
         )
         print(f"Живые матчи по лигам: {pretty}")
-    print(f"Живых всего: {len(live_by_league) and sum(live_by_league.values())}, "
-          f"новых среди них: {len(live)}")
+    print(
+        f"Живых всего: {sum(live_by_league.values())}, "
+        f"новых среди них: {len(live)}"
+    )
 
-    # Этап 3: summaries живых матчей — параллельно, решение последовательно.
     sent = 0
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         for item, summary in pool.map(fetch_summary, live):
             league, lg_name, ev, event_id = item
+            home_name, away_name = teams_from_event(ev)
+            match = f"{home_name} - {away_name}"
             if not summary:
+                print(f"Проверка: {lg_name} | {match} | нет данных ESPN")
                 continue
             goals = collect_goals(summary)
             trigger = sorted({
-                m for m, p in goals
-                if is_second_half_trigger(m, p)
+                m for m, p, raw in goals
+                if is_trigger_goal(m, p)
             })
+            cur = current_match_minute(ev, summary)
+            goals_text = ", ".join(
+                f"{m}'(период {p})" if m is not None else f"?(период {p})"
+                for m, p, raw in goals
+            ) or "голов нет"
+            print(
+                f"Проверка: {lg_name} | {match} | "
+                f"текущая: {cur if cur is not None else '?'}' | "
+                f"голы: {goals_text} | триггер 46-60/2-й тайм: "
+                f"{trigger or 'нет'}"
+            )
             if not trigger:
                 continue
             key = f"{league}:{event_id}"
-            home_name, away_name = teams_from_event(ev)
-            match = f"{home_name} - {away_name}"
-            cur = current_match_minute(ev, summary)
             if cur is not None and cur > LATEST_ALERT_MINUTE:
                 alerts[key] = {
                     "date": today_msk(),
