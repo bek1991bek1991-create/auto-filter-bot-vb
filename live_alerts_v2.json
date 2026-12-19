@@ -398,5 +398,31 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-19T21:37:03.798278+03:00"
+  },
+  "eng.1:401879200": {
+    "date": "2026-12-19",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401879200",
+    "match": "Liverpool - Tottenham Hotspur",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T22:16:30.861353+03:00"
+  },
+  "eng.5:401889141": {
+    "date": "2026-12-19",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889141",
+    "match": "Forest Green Rovers - Scunthorpe United",
+    "trigger_minutes": [
+      53
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-19T22:16:30.904841+03:00"
   }
 }
