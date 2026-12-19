@@ -1,5 +1,6 @@
 import os
 import json
+import re
 import time
 import requests
 from datetime import datetime, timedelta, timezone
@@ -11,23 +12,13 @@ CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 SEND_STATUS = os.environ.get("SEND_STATUS", "false").lower() == "true"
 TIMEZONE_OFFSET_HOURS = int(os.environ.get("TIMEZONE_OFFSET_HOURS", "3"))
 MSK = timezone(timedelta(hours=TIMEZONE_OFFSET_HOURS))
+HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 ALERT_FILE = Path("live_alerts_v2.json")
 MAX_ATTEMPTS = 3
 KEEP_DAYS = 7
 
-BASES = [
-    "https://api.sofascore.com/api/v1",
-    "https://www.sofascore.com/api/v1",
-]
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                  "AppleWebKit/537.36 (KHTML, like Gecko) "
-                  "Chrome/124.0 Safari/537.36",
-    "Accept": "application/json, text/plain, */*",
-    "Referer": "https://www.sofascore.com/",
-    "Accept-Language": "en-US,en;q=0.9",
-}
+BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 
 
 def e(value):
@@ -54,23 +45,31 @@ def load_json(path, default):
 
 
 def save_json(path, data):
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2),
-                    encoding="utf-8")
+    path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
 
 
-def sofa_get(path):
-    for base in BASES:
-        for attempt in (1, 2):
-            try:
-                r = requests.get(base + path, headers=HEADERS, timeout=20)
-                if r.status_code == 200:
-                    return r.json()
-                if r.status_code == 429:
+def get_json(url, params=None):
+    for attempt in (1, 2, 3):
+        try:
+            r = requests.get(
+                url, params=params, headers=HEADERS, timeout=20
+            )
+            if r.status_code == 429:
+                if attempt < 3:
                     time.sleep(5)
                     continue
-                break
-            except Exception:
-                time.sleep(2)
+                return {}
+            if not r.ok:
+                return {}
+            return r.json()
+        except Exception:
+            if attempt < 3:
+                time.sleep(3)
+                continue
+            return {}
     return {}
 
 
@@ -78,12 +77,18 @@ def telegram_send(text):
     if not TOKEN or not CHAT_ID:
         print("Нет BOT_TOKEN или TELEGRAM_CHAT_ID")
         return False
+    url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
     try:
         r = requests.post(
-            f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-            data={"chat_id": CHAT_ID, "text": text, "parse_mode": "HTML",
-                  "disable_web_page_preview": True},
-            timeout=25)
+            url,
+            data={
+                "chat_id": CHAT_ID,
+                "text": text,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True
+            },
+            timeout=25
+        )
         if not r.ok:
             print("Telegram error:", r.text)
             return False
@@ -100,58 +105,123 @@ def int_or_none(value):
         return None
 
 
-def parse_goals(incidents):
-    # Период: 1 = 1-й тайм, 2 = 2-й тайм основного времени,
-    # 3 = овертайм, 5 = серия пенальти.
-    raw = list(incidents or [])
-    if raw:
-        times = [int_or_none(x.get("time")) or 0 for x in raw]
-        items = raw if times[0] <= times[-1] else list(reversed(raw))
-    else:
-        items = raw
+def event_text(item):
+    typ = item.get("type") or {}
+    parts = [
+        typ.get("text"), typ.get("displayText"),
+        typ.get("description"), typ.get("displayName"),
+        typ.get("name"), item.get("text"), item.get("description"),
+    ]
+    return " ".join(str(x) for x in parts if x).lower()
+
+
+def clock_info(item):
+    clock = item.get("clock") or {}
+    parts = [
+        clock.get("displayValue"), clock.get("displayText"),
+        item.get("clockDisplay"), item.get("displayClock"),
+    ]
+    text = " ".join(str(x) for x in parts if x)
+    if text:
+        m = re.search(r"(\d{1,3})", text)
+        if m:
+            return int(m.group(1)), text
+    return None, text
+
+
+def event_period(item):
+    period = item.get("period")
+    if isinstance(period, (int, float)):
+        return int(period)
+    period = period or {}
+    return int_or_none(period.get("number"))
+
+
+def effective_period(item, minute):
+    period = event_period(item)
+    if period is not None:
+        return period
+    if minute is None:
+        return None
+    if minute <= 45:
+        return 1
+    if minute <= 90:
+        return 2
+    if minute <= 105:
+        return 3
+    if minute <= 120:
+        return 4
+    return None
+
+
+def is_goal_event(item, text):
+    if any(x in text for x in (
+        "disallowed", "overturned", "ruled out", "no goal",
+    )):
+        return False
+    if bool(item.get("scoringPlay")):
+        return True
+    if any(x in text for x in (
+        "goal kick", "saved", "missed", "off target",
+        "woodwork", "blocked", "penalty saved", "penalty missed",
+    )):
+        return False
+    if "own goal" in text:
+        return True
+    if "goal" in text:
+        return True
+    if "penalty" in text and (
+        "scored" in text or "converted" in text
+    ):
+        return True
+    return False
+
+
+def collect_goals(summary):
+    items = []
+    for key in ("keyEvents", "plays"):
+        value = summary.get(key) or []
+        if isinstance(value, list) and value:
+            items = value
+            break
+    if not items:
+        header = summary.get("header") or {}
+        for comp in header.get("competitions") or []:
+            details = comp.get("details") or []
+            if details:
+                items = details
+                break
     goals = []
-    phase = 1
-    for inc in items:
-        itype = inc.get("incidentType")
-        if itype == "period":
-            txt = str(inc.get("text") or "").strip().upper()
-            if txt == "HT":
-                phase = 2
-            elif "PEN" in txt:
-                phase = 5
-            elif txt == "FT" or "ET" in txt:
-                phase = 3
+    for item in items:
+        text = event_text(item)
+        if not is_goal_event(item, text):
             continue
-        if itype != "goal":
-            continue
-        minute = int_or_none(inc.get("time"))
-        effective = phase
-        if minute is not None:
-            if minute <= 45:
-                effective = 1
-            elif 46 <= minute <= 90 and phase == 1:
-                effective = 2
-            elif minute > 90 and phase == 2:
-                effective = 3
-            if phase >= 3:
-                effective = phase
-        goals.append((minute, effective))
+        minute, raw = clock_info(item)
+        goals.append((minute, effective_period(item, minute)))
     return goals
 
 
-def regular_time_score(ev):
-    # Счёт именно основного времени (без овертайма).
-    out = []
-    for key in ("homeScore", "awayScore"):
-        obj = ev.get(key) or {}
-        if isinstance(obj, (int, float)):
-            out.append(int(obj))
-        else:
-            val = obj.get("normaltime")
-            if val is None:
-                val = obj.get("current")
-            out.append(int_or_none(val))
-    return out[0], out[1]
+def final_score_from_summary(summary):
+    header = summary.get("header") or {}
+    for comp in header.get("competitions") or []:
+        h_score = a_score = None
+        for team in comp.get("competitors") or []:
+            val = int_or_none(team.get("score"))
+            if team.get("homeAway") == "home":
+                h_score = val
+            elif team.get("homeAway") == "away":
+                a_score = val
+        if h_score is not None and a_score is not None:
+            return h_score, a_score
+    return None, None
+
+
+def status_from_summary(summary):
+    header = summary.get("header") or {}
+    comps = header.get("competitions") or []
+    if not comps:
+        return {}
+    return (comps[0].get("status") or {}).get("type") or {}
 
 
 def cleanup_old(alerts):
@@ -164,38 +234,39 @@ def cleanup_old(alerts):
 def resolve(alerts):
     new_results = []
     for key, a in alerts.items():
-        if not key.startswith("sofa:"):
+        if key.startswith("sofa:"):
             continue
         if a.get("missed"):
             continue
         if a.get("result") in ("WIN", "LOSE", "UNKNOWN", "CANCELLED"):
             continue
+        league = a.get("league_code") or ""
         event_id = str(a.get("event_id") or "")
-        if not event_id:
+        if not league or not event_id:
             continue
-        data = sofa_get(f"/event/{event_id}")
-        ev = data.get("event") or {}
-        if not ev:
+        summary = get_json(
+            f"{BASE}/{league}/summary", {"event": event_id}
+        )
+        if not summary:
             a["attempts"] = a.get("attempts", 0) + 1
             if a["attempts"] >= MAX_ATTEMPTS:
                 a["result"] = "UNKNOWN"
-                a["unknown_reason"] = "матч не найден"
+                a["unknown_reason"] = "матч не найден в ESPN"
                 a["resolved_at"] = now_msk()
             continue
-        status = ev.get("status") or {}
-        stype = str(status.get("type") or "").lower()
-        sdesc = str(status.get("description") or "").lower()
-        if stype in ("canceled", "cancelled", "postponed") \
-                or "cancel" in sdesc or "postpon" in sdesc:
+        typ = status_from_summary(summary)
+        state = str(typ.get("state") or "").lower()
+        name = str(typ.get("name") or "").lower()
+        desc = str(typ.get("description") or "").lower()
+        if "cancel" in name or "postpon" in name \
+                or "cancel" in desc or "postpon" in desc:
             a["result"] = "CANCELLED"
             a["resolved_at"] = now_msk()
             continue
-        if stype != "finished":
-            continue
-        inc_data = sofa_get(f"/event/{event_id}/incidents")
-        incidents = inc_data.get("incidents") or []
-        goals = parse_goals(incidents)
-        if not incidents or any(m is None for m, p in goals):
+        if not (typ.get("completed") or state == "post"):
+            continue  # матч ещё идёт
+        goals = collect_goals(summary)
+        if not goals or any(m is None for m, p in goals):
             a["attempts"] = a.get("attempts", 0) + 1
             if a["attempts"] >= MAX_ATTEMPTS:
                 a["result"] = "UNKNOWN"
@@ -203,18 +274,19 @@ def resolve(alerts):
                 a["resolved_at"] = now_msk()
             continue
         # WIN только за гол после 60-й в ОСНОВНОМ времени (период 2).
-        # Овертайм (период 3) и пенальти (период 5) исключены.
+        # Овертайм (периоды 3-4) и пенальти (период 5) исключены.
         after = sorted({
-            m for m, p in goals if p == 2 and 61 <= m <= 90
+            m for m, p in goals if p == 2 and m >= 61
         })
-        h_score, a_score = regular_time_score(ev)
+        h_score, a_score = final_score_from_summary(summary)
         a["all_goal_minutes"] = sorted(
             m for m, p in goals if m is not None
         )
         a["goals_after_60"] = after
         a["final_score"] = (
             f"{h_score}-{a_score}"
-            if h_score is not None and a_score is not None else "—"
+            if h_score is not None and a_score is not None
+            else "—"
         )
         a["result"] = "WIN" if after else "LOSE"
         a["resolved_at"] = now_msk()
@@ -239,7 +311,7 @@ def result_message(items):
         lines += [
             f"{emoji} <b>{e(a['match'])}</b> ({e(a['league'])})",
             f"Гол в окне 46–60: {e(trigger)}",
-            f"Итоговый счёт (осн. время): <b>{e(a.get('final_score', '—'))}</b>",
+            f"Итоговый счёт: <b>{e(a.get('final_score', '—'))}</b>",
             f"Голы после 60-й (осн. время): {e(after)}",
             f"<b>{word}</b>",
             ""
@@ -288,8 +360,9 @@ def main():
     if not new_results:
         print("Новых результатов нет")
         if SEND_STATUS:
-            telegram_send("✅ Проверка сигналов прошла.\n\n"
-                          + stats_block(alerts))
+            telegram_send(
+                "✅ Проверка сигналов прошла.\n\n" + stats_block(alerts)
+            )
         return
     telegram_send(result_message(new_results) + "\n" + stats_block(alerts))
 
