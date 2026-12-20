@@ -1054,5 +1054,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-20T20:38:21.268821+03:00",
     "checked_at": "2026-12-20T20:38:21.268821+03:00"
+  },
+  "ger.1:401884694": {
+    "date": "2026-12-20",
+    "league_code": "ger.1",
+    "league": "ger.1",
+    "event_id": "401884694",
+    "match": "1. FC Union Berlin - TSG Hoffenheim",
+    "home_name": "1. FC Union Berlin",
+    "away_name": "TSG Hoffenheim",
+    "final_home_goals": 1,
+    "final_away_goals": 5,
+    "final_total_goals": 6,
+    "final_score": "1-5",
+    "home_ht_goals": 0,
+    "away_ht_goals": 3,
+    "ht_score": "0-3",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "гости: TSG Hoffenheim",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-20T21:32:21.247091+03:00",
+    "checked_at": "2026-12-20T21:32:21.247091+03:00"
   }
 }
