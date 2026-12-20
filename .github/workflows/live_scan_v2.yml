@@ -3,10 +3,16 @@ name: Live scanner V2
 on:
   schedule:
     - cron: "2-59/5 * * * *"
+  repository_dispatch:
+    types: [scan]
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: v2-state
+  cancel-in-progress: false
 
 jobs:
   scan:
@@ -30,9 +36,17 @@ jobs:
           TIMEZONE_OFFSET_HOURS: "3"
         run: python scan_live_v2.py
 
+      - name: Check signal results
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TIMEZONE_OFFSET_HOURS: "3"
+        run: python check_live_v2.py
+
       - name: Commit state
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
+          git pull --rebase origin main || true
           git add live_alerts_v2.json
-          git diff --cached --quiet || (git commit -m "Update live signals v2" && git push)
+          git diff --cached --quiet || (git commit -m "Update live state v2" && git push)
