@@ -881,5 +881,20 @@
     "score_at_alert": "3-0",
     "current_minute": 62,
     "alerted_at": "2026-12-20T19:20:46.829089+03:00"
+  },
+  "gre.1:401896801": {
+    "date": "2026-12-20",
+    "league_code": "gre.1",
+    "league": "Greek Super League",
+    "event_id": "401896801",
+    "match": "Panathinaikos - Iraklis",
+    "home_name": "Panathinaikos",
+    "away_name": "Iraklis",
+    "trigger_minutes": [
+      48
+    ],
+    "score_at_alert": "1-0",
+    "current_minute": 50,
+    "alerted_at": "2026-12-20T19:40:45.647698+03:00"
   }
 }
