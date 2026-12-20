@@ -951,7 +951,14 @@
     ],
     "score_at_alert": "0-1",
     "current_minute": 51,
-    "alerted_at": "2026-12-20T20:10:50.385162+03:00"
+    "alerted_at": "2026-12-20T20:10:50.385162+03:00",
+    "all_goal_minutes": [
+      50
+    ],
+    "goals_after_60": [],
+    "final_score": "0-1",
+    "result": "LOSE",
+    "resolved_at": "2026-12-20T21:01:10.119759+03:00"
   },
   "tur.1:401888215": {
     "date": "2026-12-20",
