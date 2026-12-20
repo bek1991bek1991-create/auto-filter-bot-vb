@@ -1212,7 +1212,15 @@
     "score_at_alert": "1-0",
     "current_minute": 56,
     "alerted_at": "2026-12-20T23:15:48.815139+03:00",
-    "attempts": 0
+    "attempts": 0,
+    "all_goal_minutes": [
+      52
+    ],
+    "goals_after_trigger": [],
+    "final_score": "1-0",
+    "result": "LOSE",
+    "result_version": "v2-after-trigger",
+    "resolved_at": "2026-12-20T23:55:37.452803+03:00"
   },
   "caf.confed:401932115": {
     "date": "2026-12-20",
