@@ -982,5 +982,20 @@
     "score_at_alert": "3-0",
     "current_minute": 61,
     "alerted_at": "2026-12-20T20:20:49.005720+03:00"
+  },
+  "eng.1:401879204": {
+    "date": "2026-12-20",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401879204",
+    "match": "Arsenal - Manchester United",
+    "home_name": "Arsenal",
+    "away_name": "Manchester United",
+    "trigger_minutes": [
+      49
+    ],
+    "score_at_alert": "3-1",
+    "current_minute": 50,
+    "alerted_at": "2026-12-20T20:39:43.634793+03:00"
   }
 }
