@@ -886,5 +886,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-20T12:58:35.899078+03:00",
     "checked_at": "2026-12-20T12:58:35.899078+03:00"
+  },
+  "tur.1:401888362": {
+    "date": "2026-12-20",
+    "league_code": "tur.1",
+    "league": "tur.1",
+    "event_id": "401888362",
+    "match": "Genclerbirligi - Çorum FK",
+    "home_name": "Genclerbirligi",
+    "away_name": "Çorum FK",
+    "final_home_goals": 2,
+    "final_away_goals": 1,
+    "final_total_goals": 3,
+    "final_score": "2-1",
+    "home_ht_goals": 1,
+    "away_ht_goals": 1,
+    "ht_score": "1-1",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "обе команды",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-20T16:17:20.254154+03:00",
+    "checked_at": "2026-12-20T16:17:20.254154+03:00"
   }
 }
