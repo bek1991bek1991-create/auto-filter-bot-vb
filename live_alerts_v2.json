@@ -679,7 +679,22 @@
     ],
     "score_at_alert": "1-1",
     "current_minute": 64,
-    "alerted_at": "2026-12-20T17:55:00.352305+03:00"
+    "alerted_at": "2026-12-20T17:55:00.352305+03:00",
+    "all_goal_minutes": [
+      9,
+      55,
+      65,
+      71,
+      77
+    ],
+    "goals_after_60": [
+      65,
+      71,
+      77
+    ],
+    "final_score": "1-4",
+    "result": "WIN",
+    "resolved_at": "2026-12-20T18:27:30.431815+03:00"
   },
   "ned.1:401875504": {
     "date": "2026-12-20",
@@ -695,7 +710,18 @@
     ],
     "score_at_alert": "1-1",
     "current_minute": 64,
-    "alerted_at": "2026-12-20T17:55:00.682106+03:00"
+    "alerted_at": "2026-12-20T17:55:00.682106+03:00",
+    "all_goal_minutes": [
+      51,
+      59,
+      81
+    ],
+    "goals_after_60": [
+      81
+    ],
+    "final_score": "1-2",
+    "result": "WIN",
+    "resolved_at": "2026-12-20T18:27:30.489745+03:00"
   },
   "rsa.1:401901979": {
     "date": "2026-12-20",
@@ -709,5 +735,72 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T17:55:01.026145+03:00"
+  },
+  "eng.1:401878739": {
+    "date": "2026-12-20",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401878739",
+    "match": "Brighton & Hove Albion - Ipswich Town",
+    "trigger_minutes": [
+      59
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T18:27:29.739025+03:00"
+  },
+  "eng.1:401879198": {
+    "date": "2026-12-20",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401879198",
+    "match": "Nottingham Forest - Everton",
+    "home_name": "Nottingham Forest",
+    "away_name": "Everton",
+    "trigger_minutes": [
+      60
+    ],
+    "score_at_alert": "2-0",
+    "current_minute": 63,
+    "alerted_at": "2026-12-20T18:27:29.739475+03:00"
+  },
+  "eng.1:401878738": {
+    "date": "2026-12-20",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401878738",
+    "match": "Sunderland - Crystal Palace",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T18:27:30.200348+03:00"
+  },
+  "fra.coupe_de_france:401937599": {
+    "date": "2026-12-20",
+    "league_code": "fra.coupe_de_france",
+    "league": "Coupe de France",
+    "event_id": "401937599",
+    "match": "Paris FC - Sochaux",
+    "trigger_minutes": [
+      52
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T18:27:30.202633+03:00"
+  },
+  "fra.coupe_de_france:401937596": {
+    "date": "2026-12-20",
+    "league_code": "fra.coupe_de_france",
+    "league": "Coupe de France",
+    "event_id": "401937596",
+    "match": "Valenciennes - Lille",
+    "trigger_minutes": [
+      52
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T18:27:30.203316+03:00"
   }
 }
