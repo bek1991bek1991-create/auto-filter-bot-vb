@@ -1040,5 +1040,20 @@
     "final_score": "3-2",
     "result": "LOSE",
     "resolved_at": "2026-12-20T21:25:40.108597+03:00"
+  },
+  "esp.1:401882766": {
+    "date": "2026-12-20",
+    "league_code": "esp.1",
+    "league": "Spanish LALIGA",
+    "event_id": "401882766",
+    "match": "Alavés - Elche",
+    "home_name": "Alavés",
+    "away_name": "Elche",
+    "trigger_minutes": [
+      59
+    ],
+    "score_at_alert": "1-0",
+    "current_minute": 63,
+    "alerted_at": "2026-12-20T21:50:45.895701+03:00"
   }
 }
