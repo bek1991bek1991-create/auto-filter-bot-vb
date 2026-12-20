@@ -1028,6 +1028,17 @@
     ],
     "score_at_alert": "3-1",
     "current_minute": 50,
-    "alerted_at": "2026-12-20T20:39:43.634793+03:00"
+    "alerted_at": "2026-12-20T20:39:43.634793+03:00",
+    "all_goal_minutes": [
+      7,
+      32,
+      45,
+      49,
+      52
+    ],
+    "goals_after_60": [],
+    "final_score": "3-2",
+    "result": "LOSE",
+    "resolved_at": "2026-12-20T21:25:40.108597+03:00"
   }
 }
