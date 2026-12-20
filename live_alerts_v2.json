@@ -851,5 +851,20 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T18:55:52.022907+03:00"
+  },
+  "bel.1:401878909": {
+    "date": "2026-12-20",
+    "league_code": "bel.1",
+    "league": "Belgian Pro League",
+    "event_id": "401878909",
+    "match": "Sint-Truidense - KV Kortrijk",
+    "home_name": "Sint-Truidense",
+    "away_name": "KV Kortrijk",
+    "trigger_minutes": [
+      52
+    ],
+    "score_at_alert": "3-0",
+    "current_minute": 57,
+    "alerted_at": "2026-12-20T19:16:06.029191+03:00"
   }
 }
