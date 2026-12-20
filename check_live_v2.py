@@ -18,6 +18,14 @@ ALERT_FILE = Path("live_alerts_v2.json")
 MAX_ATTEMPTS = 3
 KEEP_DAYS = 7
 
+# Окно стратегии: гол во 2-м тайме с 46-й по 60-ю минуту включительно.
+TRIGGER_START = 46
+TRIGGER_END = 60
+
+# Версия логики определения результата.
+# Все записи без этой метки пересчитываются заново.
+RESULT_VERSION = "v2-after-trigger"
+
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 
 
@@ -52,23 +60,20 @@ def save_json(path, data):
 
 
 def get_json(url, params=None):
-    for attempt in (1, 2, 3):
+    for attempt in (1, 2):
         try:
             r = requests.get(
-                url, params=params, headers=HEADERS, timeout=20
+                url, params=params, headers=HEADERS, timeout=15
             )
             if r.status_code == 429:
-                if attempt < 3:
-                    time.sleep(5)
-                    continue
-                return {}
-            if not r.ok:
-                return {}
-            return r.json()
-        except Exception:
-            if attempt < 3:
                 time.sleep(3)
                 continue
+            if not r.ok:
+                print(f"HTTP error {r.status_code}: {url}")
+                return {}
+            return r.json()
+        except Exception as exc:
+            print(f"Request error: {exc}")
             return {}
     return {}
 
@@ -115,69 +120,44 @@ def event_text(item):
     return " ".join(str(x) for x in parts if x).lower()
 
 
-def clock_info(item):
+def clock_minute(item):
+    # "45'+2'" -> 45, "90'+4'" -> 90: берём число ДО плюса.
+    # Добавленное время 1-го тайма остаётся 1-м таймом,
+    # добавленное время 2-го тайма остаётся основным временем.
     clock = item.get("clock") or {}
-    parts = [
-        clock.get("displayValue"), clock.get("displayText"),
-        item.get("clockDisplay"), item.get("displayClock"),
-    ]
-    text = " ".join(str(x) for x in parts if x)
+    text = " ".join(
+        str(x) for x in [
+            clock.get("displayValue"), clock.get("displayText"),
+        ] if x
+    )
     if text:
         m = re.search(r"(\d{1,3})", text)
         if m:
-            return int(m.group(1)), text
-    return None, text
-
-
-def event_period(item):
-    period = item.get("period")
-    if isinstance(period, (int, float)):
-        return int(period)
-    period = period or {}
-    return int_or_none(period.get("number"))
-
-
-def effective_period(item, minute):
-    period = event_period(item)
-    if period is not None:
-        return period
-    if minute is None:
-        return None
-    if minute <= 45:
-        return 1
-    if minute <= 90:
-        return 2
-    if minute <= 105:
-        return 3
-    if minute <= 120:
-        return 4
+            return int(m.group(1))
     return None
 
 
+def event_period(item):
+    period = item.get("period") or {}
+    return int_or_none(period.get("number"))
+
+
 def is_goal_event(item, text):
-    if any(x in text for x in (
-        "disallowed", "overturned", "ruled out", "no goal",
-    )):
+    if "disallowed" in text or "overturned" in text:
         return False
     if bool(item.get("scoringPlay")):
         return True
-    if any(x in text for x in (
-        "goal kick", "saved", "missed", "off target",
-        "woodwork", "blocked", "penalty saved", "penalty missed",
-    )):
+    if "goal kick" in text or "saved" in text:
         return False
-    if "own goal" in text:
-        return True
     if "goal" in text:
         return True
-    if "penalty" in text and (
-        "scored" in text or "converted" in text
-    ):
+    if "penalty" in text and ("scored" in text or "converted" in text):
         return True
     return False
 
 
 def collect_goals(summary):
+    # Список пар (базовая минута, период).
     items = []
     for key in ("keyEvents", "plays"):
         value = summary.get(key) or []
@@ -196,9 +176,60 @@ def collect_goals(summary):
         text = event_text(item)
         if not is_goal_event(item, text):
             continue
-        minute, raw = clock_info(item)
-        goals.append((minute, effective_period(item, minute)))
+        goals.append((clock_minute(item), event_period(item)))
     return goals
+
+
+def is_second_half_trigger(minute, period):
+    # Триггер: ТОЛЬКО основной 2-й тайм (период 2), минуты 46-60.
+    # Период 1 — первый тайм (включая 45+X).
+    # Периоды 3-4 — овертайм, период 5 — серия пенальти: не триггер.
+    if period not in (None, 2):
+        return False
+    if minute is None:
+        return False
+    return TRIGGER_START <= minute <= TRIGGER_END
+
+
+def goals_after_trigger(goals):
+    # Стратегия: после триггерного гола должен быть ЕЩЁ ОДИН гол
+    # до конца основного времени. ЛЮБОЙ следующий гол 2-го тайма
+    # (в том числе в окне 46-60 и в добавленном 90+X) = WIN.
+    # Овертаймы (периоды 3-4) и серия пенальти (5) не считаются.
+    ordered = sorted(
+        [g for g in goals if g[0] is not None],
+        key=lambda g: g[0]
+    )
+    trig_idx = None
+    trig_minute = None
+    for i, (m, p) in enumerate(ordered):
+        if is_second_half_trigger(m, p):
+            trig_idx = i
+            trig_minute = m
+            break
+    if trig_idx is None:
+        return [], None
+    after = []
+    for m, p in ordered[trig_idx + 1:]:
+        if p == 1 or p in (3, 4, 5):
+            continue
+        if p == 2:
+            # Гол основного 2-го тайма после триггера в списке —
+            # это другой гол (в т.ч. на той же минуте).
+            after.append(m)
+        else:
+            # Период неизвестен: засчитываем только если минута
+            # точно позже триггерной.
+            if m > trig_minute:
+                after.append(m)
+    return sorted(set(after)), trig_minute
+
+
+def find_event(events, event_id):
+    for event in events:
+        if str(event.get("id")) == str(event_id):
+            return event
+    return None
 
 
 def final_score_from_summary(summary):
@@ -216,14 +247,6 @@ def final_score_from_summary(summary):
     return None, None
 
 
-def status_from_summary(summary):
-    header = summary.get("header") or {}
-    comps = header.get("competitions") or []
-    if not comps:
-        return {}
-    return (comps[0].get("status") or {}).get("type") or {}
-
-
 def cleanup_old(alerts):
     cutoff = days_before_msk(KEEP_DAYS)
     for key in list(alerts.keys()):
@@ -234,64 +257,89 @@ def cleanup_old(alerts):
 def resolve(alerts):
     new_results = []
     for key, a in alerts.items():
-        if key.startswith("sofa:"):
-            continue
         if a.get("missed"):
             continue
-        if a.get("result") in ("WIN", "LOSE", "UNKNOWN", "CANCELLED"):
+        # Пропускаем только записи, посчитанные текущей версией логики.
+        if (
+            a.get("result") in ("WIN", "LOSE", "UNKNOWN", "CANCELLED")
+            and a.get("result_version") == RESULT_VERSION
+        ):
             continue
+        prev_result = a.get("result")
+        if a.get("result_version") != RESULT_VERSION:
+            a["attempts"] = 0
         league = a.get("league_code") or ""
+        day = a.get("date") or ""
         event_id = str(a.get("event_id") or "")
-        if not league or not event_id:
+        if not league or not day or not event_id:
             continue
-        summary = get_json(
-            f"{BASE}/{league}/summary", {"event": event_id}
-        )
-        if not summary:
+        ymd = day.replace("-", "")
+        data = get_json(f"{BASE}/{league}/scoreboard", {"dates": ymd})
+        ev = find_event(data.get("events", []), event_id)
+        if ev is None:
             a["attempts"] = a.get("attempts", 0) + 1
             if a["attempts"] >= MAX_ATTEMPTS:
                 a["result"] = "UNKNOWN"
+                a["result_version"] = RESULT_VERSION
                 a["unknown_reason"] = "матч не найден в ESPN"
                 a["resolved_at"] = now_msk()
             continue
-        typ = status_from_summary(summary)
+        typ = (ev.get("status") or {}).get("type") or {}
         state = str(typ.get("state") or "").lower()
         name = str(typ.get("name") or "").lower()
-        desc = str(typ.get("description") or "").lower()
-        if "cancel" in name or "postpon" in name \
-                or "cancel" in desc or "postpon" in desc:
+        if "cancel" in name or "postpon" in name:
             a["result"] = "CANCELLED"
+            a["result_version"] = RESULT_VERSION
             a["resolved_at"] = now_msk()
             continue
+        if state in ("pre", "in"):
+            continue
         if not (typ.get("completed") or state == "post"):
-            continue  # матч ещё идёт
-        goals = collect_goals(summary)
+            a["result"] = "CANCELLED"
+            a["result_version"] = RESULT_VERSION
+            a["resolved_at"] = now_msk()
+            continue
+        summary = get_json(f"{BASE}/{league}/summary", {"event": event_id})
+        goals = collect_goals(summary) if summary else []
         if not goals or any(m is None for m, p in goals):
             a["attempts"] = a.get("attempts", 0) + 1
             if a["attempts"] >= MAX_ATTEMPTS:
                 a["result"] = "UNKNOWN"
+                a["result_version"] = RESULT_VERSION
                 a["unknown_reason"] = "нет надёжных данных по минутам"
                 a["resolved_at"] = now_msk()
             continue
-        # WIN только за гол после 60-й в ОСНОВНОМ времени (период 2).
-        # Овертайм (периоды 3-4) и пенальти (период 5) исключены.
-        after = sorted({
-            m for m, p in goals if p == 2 and m >= 61
-        })
+        after, trig_minute = goals_after_trigger(goals)
         h_score, a_score = final_score_from_summary(summary)
+        if h_score is None or a_score is None:
+            comps = (
+                (ev.get("competitions") or [{}])[0].get("competitors") or []
+            )
+            for t in comps:
+                val = int_or_none(t.get("score"))
+                if t.get("homeAway") == "home":
+                    h_score = val
+                elif t.get("homeAway") == "away":
+                    a_score = val
         a["all_goal_minutes"] = sorted(
             m for m, p in goals if m is not None
         )
-        a["goals_after_60"] = after
+        a["goals_after_trigger"] = after
         a["final_score"] = (
             f"{h_score}-{a_score}"
             if h_score is not None and a_score is not None
             else "—"
         )
-        a["result"] = "WIN" if after else "LOSE"
+        result = "WIN" if after else "LOSE"
+        a["result"] = result
+        a["result_version"] = RESULT_VERSION
         a["resolved_at"] = now_msk()
-        new_results.append(a)
-        print(f"{a['match']}: {a['result']}, голы после 60: {after or 'нет'}")
+        print(
+            f"{a['match']}: {result}, триггер {trig_minute}', "
+            f"голы после триггера: {after or 'нет'}"
+        )
+        if result in ("WIN", "LOSE") and prev_result != result:
+            new_results.append(a)
     return new_results
 
 
@@ -301,18 +349,18 @@ def result_message(items):
         if a["result"] == "WIN":
             emoji, word = "✅", "WIN — ещё гол был"
         elif a["result"] == "LOSE":
-            emoji, word = "❌", "LOSE — после 60-й гола не было"
+            emoji, word = "❌", "LOSE — после триггера гола не было"
         else:
             emoji, word = "❓", "UNKNOWN — нет данных"
         trigger = ", ".join(f"{m}'" for m in a.get("trigger_minutes", []))
         after = ", ".join(
-            f"{m}'" for m in a.get("goals_after_60", [])
+            f"{m}'" for m in a.get("goals_after_trigger", [])
         ) or "нет"
         lines += [
             f"{emoji} <b>{e(a['match'])}</b> ({e(a['league'])})",
             f"Гол в окне 46–60: {e(trigger)}",
             f"Итоговый счёт: <b>{e(a.get('final_score', '—'))}</b>",
-            f"Голы после 60-й (осн. время): {e(after)}",
+            f"Голы после триггера (осн. время): {e(after)}",
             f"<b>{word}</b>",
             ""
         ]
