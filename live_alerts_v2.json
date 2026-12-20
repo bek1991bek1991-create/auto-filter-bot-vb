@@ -1252,5 +1252,21 @@
     "result": "WIN",
     "result_version": "v2-after-trigger",
     "resolved_at": "2026-12-21T00:01:13.761491+03:00"
+  },
+  "esp.2:401882286": {
+    "date": "2026-12-21",
+    "league_code": "esp.2",
+    "league": "Spanish LALIGA 2",
+    "event_id": "401882286",
+    "match": "Castellón - Granada",
+    "home_name": "Castellón",
+    "away_name": "Granada",
+    "trigger_minutes": [
+      60
+    ],
+    "score_at_alert": "1-0",
+    "current_minute": 63,
+    "alerted_at": "2026-12-21T00:20:44.905543+03:00",
+    "attempts": 1
   }
 }
