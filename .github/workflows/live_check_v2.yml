@@ -3,10 +3,16 @@ name: Live check V2
 on:
   schedule:
     - cron: "9,29,49 * * * *"
+  repository_dispatch:
+    types: [check]
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: v2-state
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -34,5 +40,6 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
+          git pull --rebase origin main || true
           git add live_alerts_v2.json
           git diff --cached --quiet || (git commit -m "Update live results v2" && git push)
