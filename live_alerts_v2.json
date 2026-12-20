@@ -1159,7 +1159,16 @@
     "score_at_alert": "1-1",
     "current_minute": 52,
     "alerted_at": "2026-12-20T22:15:48.461143+03:00",
-    "attempts": 0
+    "attempts": 0,
+    "all_goal_minutes": [
+      29,
+      47
+    ],
+    "goals_after_trigger": [],
+    "final_score": "1-1",
+    "result": "LOSE",
+    "result_version": "v2-after-trigger",
+    "resolved_at": "2026-12-20T23:01:15.854829+03:00"
   },
   "ger.1:401884693": {
     "date": "2026-12-20",
