@@ -958,5 +958,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-20T17:17:39.331071+03:00",
     "checked_at": "2026-12-20T17:17:39.331071+03:00"
+  },
+  "esp.2:401882287": {
+    "date": "2026-12-20",
+    "league_code": "esp.2",
+    "league": "esp.2",
+    "event_id": "401882287",
+    "match": "Albacete - Mallorca",
+    "home_name": "Albacete",
+    "away_name": "Mallorca",
+    "final_home_goals": 1,
+    "final_away_goals": 1,
+    "final_total_goals": 2,
+    "final_score": "1-1",
+    "home_ht_goals": 0,
+    "away_ht_goals": 1,
+    "ht_score": "0-1",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "гости: Mallorca",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-20T18:03:56.130945+03:00",
+    "checked_at": "2026-12-20T18:03:56.130945+03:00"
   }
 }
