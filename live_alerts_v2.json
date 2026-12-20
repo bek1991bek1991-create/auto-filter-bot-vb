@@ -649,5 +649,65 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T17:35:13.877741+03:00"
+  },
+  "fra.coupe_de_france:401937566": {
+    "date": "2026-12-20",
+    "league_code": "fra.coupe_de_france",
+    "league": "Coupe de France",
+    "event_id": "401937566",
+    "match": "Castanet - Marseille",
+    "home_name": "Castanet",
+    "away_name": "Marseille",
+    "trigger_minutes": [
+      47,
+      51
+    ],
+    "score_at_alert": "0-4",
+    "current_minute": 53,
+    "alerted_at": "2026-12-20T17:54:59.919771+03:00"
+  },
+  "ned.1:401875509": {
+    "date": "2026-12-20",
+    "league_code": "ned.1",
+    "league": "Dutch Eredivisie",
+    "event_id": "401875509",
+    "match": "Feyenoord Rotterdam - FC Twente",
+    "home_name": "Feyenoord Rotterdam",
+    "away_name": "FC Twente",
+    "trigger_minutes": [
+      55
+    ],
+    "score_at_alert": "1-1",
+    "current_minute": 64,
+    "alerted_at": "2026-12-20T17:55:00.352305+03:00"
+  },
+  "ned.1:401875504": {
+    "date": "2026-12-20",
+    "league_code": "ned.1",
+    "league": "Dutch Eredivisie",
+    "event_id": "401875504",
+    "match": "SC Cambuur - FC Groningen",
+    "home_name": "SC Cambuur",
+    "away_name": "FC Groningen",
+    "trigger_minutes": [
+      51,
+      59
+    ],
+    "score_at_alert": "1-1",
+    "current_minute": 64,
+    "alerted_at": "2026-12-20T17:55:00.682106+03:00"
+  },
+  "rsa.1:401901979": {
+    "date": "2026-12-20",
+    "league_code": "rsa.1",
+    "league": "South African Premiership",
+    "event_id": "401901979",
+    "match": "Richards Bay FC - Siwelele",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T17:55:01.026145+03:00"
   }
 }
