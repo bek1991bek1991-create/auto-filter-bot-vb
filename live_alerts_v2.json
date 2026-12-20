@@ -1133,5 +1133,21 @@
     "current_minute": 63,
     "alerted_at": "2026-12-20T21:50:45.895701+03:00",
     "attempts": 0
+  },
+  "por.1:401885365": {
+    "date": "2026-12-20",
+    "league_code": "por.1",
+    "league": "Portuguese Primeira Liga",
+    "event_id": "401885365",
+    "match": "Estrela - Maritimo",
+    "home_name": "Estrela",
+    "away_name": "Maritimo",
+    "trigger_minutes": [
+      47
+    ],
+    "score_at_alert": "1-1",
+    "current_minute": 52,
+    "alerted_at": "2026-12-20T22:15:48.461143+03:00",
+    "attempts": 0
   }
 }
