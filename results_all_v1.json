@@ -1102,5 +1102,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-20T22:56:42.941269+03:00",
     "checked_at": "2026-12-20T22:56:42.941269+03:00"
+  },
+  "bel.1:401878907": {
+    "date": "2026-12-20",
+    "league_code": "bel.1",
+    "league": "bel.1",
+    "event_id": "401878907",
+    "match": "KVC Westerlo - KAA Gent",
+    "home_name": "KVC Westerlo",
+    "away_name": "KAA Gent",
+    "final_home_goals": 3,
+    "final_away_goals": 2,
+    "final_total_goals": 5,
+    "final_score": "3-2",
+    "home_ht_goals": 2,
+    "away_ht_goals": 0,
+    "ht_score": "2-0",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "хозяева: KVC Westerlo",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-20T23:31:21.158368+03:00",
+    "checked_at": "2026-12-20T23:31:21.158368+03:00"
   }
 }
