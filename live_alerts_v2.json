@@ -924,5 +924,35 @@
     "score_at_alert": "1-0",
     "current_minute": 50,
     "alerted_at": "2026-12-20T19:40:45.647698+03:00"
+  },
+  "caf.champions:401932151": {
+    "date": "2026-12-20",
+    "league_code": "caf.champions",
+    "league": "CAF Champions League",
+    "event_id": "401932151",
+    "match": "Colombe Sportiv Du Dja Et Lobo - Orlando Pirates",
+    "home_name": "Colombe Sportiv Du Dja Et Lobo",
+    "away_name": "Orlando Pirates",
+    "trigger_minutes": [
+      50
+    ],
+    "score_at_alert": "0-1",
+    "current_minute": 51,
+    "alerted_at": "2026-12-20T20:10:50.385162+03:00"
+  },
+  "tur.1:401888215": {
+    "date": "2026-12-20",
+    "league_code": "tur.1",
+    "league": "Turkish Super Lig",
+    "event_id": "401888215",
+    "match": "Besiktas - Caykur Rizespor",
+    "home_name": "Besiktas",
+    "away_name": "Caykur Rizespor",
+    "trigger_minutes": [
+      50
+    ],
+    "score_at_alert": "2-0",
+    "current_minute": 53,
+    "alerted_at": "2026-12-20T20:10:50.743784+03:00"
   }
 }
