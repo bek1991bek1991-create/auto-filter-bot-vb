@@ -570,5 +570,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T01:07:06.291104+03:00"
+  },
+  "aus.1:401892118": {
+    "date": "2026-12-20",
+    "league_code": "aus.1",
+    "league": "Australian A-League Men",
+    "event_id": "401892118",
+    "match": "Adelaide United FC - Newcastle Jets",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T12:54:21.779813+03:00"
   }
 }
