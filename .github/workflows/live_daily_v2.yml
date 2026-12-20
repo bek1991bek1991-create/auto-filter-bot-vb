@@ -2,7 +2,7 @@ name: Daily stats V2
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "23 6 * * *"
   workflow_dispatch:
 
 permissions:
