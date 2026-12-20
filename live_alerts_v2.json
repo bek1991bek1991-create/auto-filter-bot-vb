@@ -635,5 +635,19 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T16:31:06.766373+03:00"
+  },
+  "esp.1:401882759": {
+    "date": "2026-12-20",
+    "league_code": "esp.1",
+    "league": "Spanish LALIGA",
+    "event_id": "401882759",
+    "match": "Rayo Vallecano - Málaga",
+    "trigger_minutes": [
+      50,
+      52
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T17:35:13.877741+03:00"
   }
 }
