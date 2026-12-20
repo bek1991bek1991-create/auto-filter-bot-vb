@@ -622,5 +622,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T16:01:49.217934+03:00"
+  },
+  "eng.5:401889138": {
+    "date": "2026-12-20",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889138",
+    "match": "FC Halifax Town - Solihull Moors",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T16:31:06.766373+03:00"
   }
 }
