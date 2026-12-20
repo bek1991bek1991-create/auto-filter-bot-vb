@@ -773,7 +773,18 @@
     ],
     "score_at_alert": "2-0",
     "current_minute": 63,
-    "alerted_at": "2026-12-20T18:27:29.739475+03:00"
+    "alerted_at": "2026-12-20T18:27:29.739475+03:00",
+    "all_goal_minutes": [
+      42,
+      60,
+      75
+    ],
+    "goals_after_60": [
+      75
+    ],
+    "final_score": "2-1",
+    "result": "WIN",
+    "resolved_at": "2026-12-20T19:00:52.132807+03:00"
   },
   "eng.1:401878738": {
     "date": "2026-12-20",
