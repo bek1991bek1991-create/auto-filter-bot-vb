@@ -262,7 +262,14 @@
     ],
     "final_score": "2-3",
     "result": "WIN",
-    "resolved_at": "2026-12-19T20:47:10.469158+03:00"
+    "resolved_at": "2026-12-20T21:57:50.939145+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      49,
+      60,
+      70
+    ],
+    "result_version": "v2-after-trigger"
   },
   "sco.1:401878307": {
     "date": "2026-12-19",
@@ -371,7 +378,14 @@
     ],
     "final_score": "3-3",
     "result": "WIN",
-    "resolved_at": "2026-12-19T22:48:34.482346+03:00"
+    "resolved_at": "2026-12-20T21:57:51.159482+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      54,
+      56,
+      90
+    ],
+    "result_version": "v2-after-trigger"
   },
   "fra.coupe_de_france:401937576": {
     "date": "2026-12-19",
@@ -674,8 +688,14 @@
     ],
     "goals_after_60": [],
     "final_score": "0-5",
-    "result": "LOSE",
-    "resolved_at": "2026-12-20T18:36:25.708552+03:00"
+    "result": "WIN",
+    "resolved_at": "2026-12-20T21:57:51.370220+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      51,
+      57
+    ],
+    "result_version": "v2-after-trigger"
   },
   "ned.1:401875509": {
     "date": "2026-12-20",
@@ -705,7 +725,14 @@
     ],
     "final_score": "1-4",
     "result": "WIN",
-    "resolved_at": "2026-12-20T18:27:30.431815+03:00"
+    "resolved_at": "2026-12-20T21:57:51.598782+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      65,
+      71,
+      77
+    ],
+    "result_version": "v2-after-trigger"
   },
   "ned.1:401875504": {
     "date": "2026-12-20",
@@ -732,7 +759,13 @@
     ],
     "final_score": "1-2",
     "result": "WIN",
-    "resolved_at": "2026-12-20T18:27:30.489745+03:00"
+    "resolved_at": "2026-12-20T21:57:51.714462+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      59,
+      81
+    ],
+    "result_version": "v2-after-trigger"
   },
   "rsa.1:401901979": {
     "date": "2026-12-20",
@@ -784,7 +817,12 @@
     ],
     "final_score": "2-1",
     "result": "WIN",
-    "resolved_at": "2026-12-20T19:00:52.132807+03:00"
+    "resolved_at": "2026-12-20T21:57:51.912921+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      75
+    ],
+    "result_version": "v2-after-trigger"
   },
   "eng.1:401878738": {
     "date": "2026-12-20",
@@ -880,7 +918,14 @@
     ],
     "final_score": "5-1",
     "result": "WIN",
-    "resolved_at": "2026-12-20T19:50:46.223139+03:00"
+    "resolved_at": "2026-12-20T21:57:52.085470+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      58,
+      70,
+      76
+    ],
+    "result_version": "v2-after-trigger"
   },
   "gre.1:401896704": {
     "date": "2026-12-20",
@@ -908,7 +953,13 @@
     ],
     "final_score": "4-0",
     "result": "WIN",
-    "resolved_at": "2026-12-20T19:53:35.049507+03:00"
+    "resolved_at": "2026-12-20T21:57:52.363413+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      61,
+      89
+    ],
+    "result_version": "v2-after-trigger"
   },
   "gre.1:401896801": {
     "date": "2026-12-20",
@@ -936,7 +987,14 @@
     ],
     "final_score": "3-1",
     "result": "WIN",
-    "resolved_at": "2026-12-20T20:25:37.528983+03:00"
+    "resolved_at": "2026-12-20T21:57:52.489328+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      56,
+      80,
+      90
+    ],
+    "result_version": "v2-after-trigger"
   },
   "caf.champions:401932151": {
     "date": "2026-12-20",
@@ -958,7 +1016,10 @@
     "goals_after_60": [],
     "final_score": "0-1",
     "result": "LOSE",
-    "resolved_at": "2026-12-20T21:01:10.119759+03:00"
+    "resolved_at": "2026-12-20T21:57:52.718115+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [],
+    "result_version": "v2-after-trigger"
   },
   "tur.1:401888215": {
     "date": "2026-12-20",
@@ -984,7 +1045,12 @@
     ],
     "final_score": "3-0",
     "result": "WIN",
-    "resolved_at": "2026-12-20T20:55:40.498857+03:00"
+    "resolved_at": "2026-12-20T21:57:52.842769+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      74
+    ],
+    "result_version": "v2-after-trigger"
   },
   "eng.5:401889136": {
     "date": "2026-12-20",
@@ -1013,7 +1079,13 @@
     ],
     "final_score": "3-2",
     "result": "WIN",
-    "resolved_at": "2026-12-20T20:55:40.581232+03:00"
+    "resolved_at": "2026-12-20T21:57:53.032937+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      72,
+      76
+    ],
+    "result_version": "v2-after-trigger"
   },
   "eng.1:401879204": {
     "date": "2026-12-20",
@@ -1038,8 +1110,13 @@
     ],
     "goals_after_60": [],
     "final_score": "3-2",
-    "result": "LOSE",
-    "resolved_at": "2026-12-20T21:25:40.108597+03:00"
+    "result": "WIN",
+    "resolved_at": "2026-12-20T21:57:53.247652+03:00",
+    "attempts": 0,
+    "goals_after_trigger": [
+      52
+    ],
+    "result_version": "v2-after-trigger"
   },
   "esp.1:401882766": {
     "date": "2026-12-20",
@@ -1054,6 +1131,7 @@
     ],
     "score_at_alert": "1-0",
     "current_minute": 63,
-    "alerted_at": "2026-12-20T21:50:45.895701+03:00"
+    "alerted_at": "2026-12-20T21:50:45.895701+03:00",
+    "attempts": 0
   }
 }
