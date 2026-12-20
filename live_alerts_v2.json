@@ -609,5 +609,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T15:14:30.920340+03:00"
+  },
+  "ita.1:401874836": {
+    "date": "2026-12-20",
+    "league_code": "ita.1",
+    "league": "Italian Serie A",
+    "event_id": "401874836",
+    "match": "Fiorentina - Bologna",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T16:01:49.217934+03:00"
   }
 }
