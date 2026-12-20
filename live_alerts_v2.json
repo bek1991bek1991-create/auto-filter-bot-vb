@@ -813,5 +813,32 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T18:27:30.203316+03:00"
+  },
+  "ger.1:401884697": {
+    "date": "2026-12-20",
+    "league_code": "ger.1",
+    "league": "German Bundesliga",
+    "event_id": "401884697",
+    "match": "SC Freiburg - VfB Stuttgart",
+    "trigger_minutes": [
+      48
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T18:55:51.875105+03:00"
+  },
+  "sco.1:401878304": {
+    "date": "2026-12-20",
+    "league_code": "sco.1",
+    "league": "Scottish Premiership",
+    "event_id": "401878304",
+    "match": "Rangers - Heart of Midlothian",
+    "trigger_minutes": [
+      55,
+      56
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T18:55:52.022907+03:00"
   }
 }
