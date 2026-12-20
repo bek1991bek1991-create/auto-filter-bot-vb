@@ -1078,5 +1078,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-20T21:32:21.247091+03:00",
     "checked_at": "2026-12-20T21:32:21.247091+03:00"
+  },
+  "esp.1:401882761": {
+    "date": "2026-12-20",
+    "league_code": "esp.1",
+    "league": "esp.1",
+    "event_id": "401882761",
+    "match": "Getafe - Levante",
+    "home_name": "Getafe",
+    "away_name": "Levante",
+    "final_home_goals": 1,
+    "final_away_goals": 0,
+    "final_total_goals": 1,
+    "final_score": "1-0",
+    "home_ht_goals": 0,
+    "away_ht_goals": 0,
+    "ht_score": "0-0",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "никто, был 0:0",
+    "result_1h": "LOSE",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-20T22:56:42.941269+03:00",
+    "checked_at": "2026-12-20T22:56:42.941269+03:00"
   }
 }
