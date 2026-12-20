@@ -583,5 +583,31 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-20T12:54:21.779813+03:00"
+  },
+  "ind.2:401930666": {
+    "date": "2026-12-20",
+    "league_code": "ind.2",
+    "league": "Indian Football League",
+    "event_id": "401930666",
+    "match": "Real Kashmir - Rajasthan United FC",
+    "trigger_minutes": [
+      59
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T15:14:30.901208+03:00"
+  },
+  "tur.1:401888362": {
+    "date": "2026-12-20",
+    "league_code": "tur.1",
+    "league": "Turkish Super Lig",
+    "event_id": "401888362",
+    "match": "Genclerbirligi - Çorum FK",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-20T15:14:30.920340+03:00"
   }
 }
