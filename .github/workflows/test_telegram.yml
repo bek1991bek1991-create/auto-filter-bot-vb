@@ -1,0 +1,45 @@
+name: Test Telegram
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Test Telegram delivery
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'EOF'
+          import os
+          import requests
+
+          token = os.environ.get("BOT_TOKEN", "")
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
+          print("Длина TOKEN:", len(token))
+          print("CHAT_ID:", repr(chat_id))
+          r = requests.get(
+              "https://api.telegram.org/bot" + token + "/getMe",
+              timeout=15,
+          )
+          print("getMe:", r.status_code, r.text[:300])
+          r = requests.post(
+              "https://api.telegram.org/bot" + token + "/sendMessage",
+              data={
+                  "chat_id": chat_id,
+                  "text": "Тест доставки V2: если видите это — телеграм работает.",
+              },
+              timeout=15,
+          )
+          print("sendMessage:", r.status_code, r.text[:500])
+          EOF
