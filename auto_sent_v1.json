@@ -280,5 +280,17 @@
     "match": "Adelaide United FC - Newcastle Jets",
     "league": "aus.1",
     "sent_at": "2026-12-20T00:23:08.771117+03:00"
+  },
+  "esp.2:401883300": {
+    "date": "2026-12-21",
+    "match": "RC Celta Fortuna - Eldense",
+    "league": "esp.2",
+    "sent_at": "2026-12-21T00:36:29.573696+03:00"
+  },
+  "por.1:401885360": {
+    "date": "2026-12-21",
+    "match": "Rio Ave - Benfica",
+    "league": "por.1",
+    "sent_at": "2026-12-21T00:36:30.887699+03:00"
   }
 }
