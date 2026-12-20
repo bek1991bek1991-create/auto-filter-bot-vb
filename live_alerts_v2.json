@@ -923,7 +923,20 @@
     ],
     "score_at_alert": "1-0",
     "current_minute": 50,
-    "alerted_at": "2026-12-20T19:40:45.647698+03:00"
+    "alerted_at": "2026-12-20T19:40:45.647698+03:00",
+    "all_goal_minutes": [
+      48,
+      56,
+      80,
+      90
+    ],
+    "goals_after_60": [
+      80,
+      90
+    ],
+    "final_score": "3-1",
+    "result": "WIN",
+    "resolved_at": "2026-12-20T20:25:37.528983+03:00"
   },
   "caf.champions:401932151": {
     "date": "2026-12-20",
