@@ -664,7 +664,18 @@
     ],
     "score_at_alert": "0-4",
     "current_minute": 53,
-    "alerted_at": "2026-12-20T17:54:59.919771+03:00"
+    "alerted_at": "2026-12-20T17:54:59.919771+03:00",
+    "all_goal_minutes": [
+      21,
+      31,
+      47,
+      51,
+      57
+    ],
+    "goals_after_60": [],
+    "final_score": "0-5",
+    "result": "LOSE",
+    "resolved_at": "2026-12-20T18:36:25.708552+03:00"
   },
   "ned.1:401875509": {
     "date": "2026-12-20",
