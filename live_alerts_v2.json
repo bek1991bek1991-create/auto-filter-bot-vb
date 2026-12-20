@@ -966,7 +966,18 @@
     ],
     "score_at_alert": "2-0",
     "current_minute": 53,
-    "alerted_at": "2026-12-20T20:10:50.743784+03:00"
+    "alerted_at": "2026-12-20T20:10:50.743784+03:00",
+    "all_goal_minutes": [
+      44,
+      50,
+      74
+    ],
+    "goals_after_60": [
+      74
+    ],
+    "final_score": "3-0",
+    "result": "WIN",
+    "resolved_at": "2026-12-20T20:55:40.498857+03:00"
   },
   "eng.5:401889136": {
     "date": "2026-12-20",
@@ -981,7 +992,21 @@
     ],
     "score_at_alert": "3-0",
     "current_minute": 61,
-    "alerted_at": "2026-12-20T20:20:49.005720+03:00"
+    "alerted_at": "2026-12-20T20:20:49.005720+03:00",
+    "all_goal_minutes": [
+      7,
+      37,
+      56,
+      72,
+      76
+    ],
+    "goals_after_60": [
+      72,
+      76
+    ],
+    "final_score": "3-2",
+    "result": "WIN",
+    "resolved_at": "2026-12-20T20:55:40.581232+03:00"
   },
   "eng.1:401879204": {
     "date": "2026-12-20",
