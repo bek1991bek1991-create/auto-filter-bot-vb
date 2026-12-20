@@ -2,7 +2,7 @@ name: Live check V2
 
 on:
   schedule:
-    - cron: "3,23,43 * * * *"
+    - cron: "9,29,49 * * * *"
   workflow_dispatch:
 
 permissions:
