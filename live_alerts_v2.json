@@ -1160,5 +1160,21 @@
     "current_minute": 52,
     "alerted_at": "2026-12-20T22:15:48.461143+03:00",
     "attempts": 0
+  },
+  "ger.1:401884693": {
+    "date": "2026-12-20",
+    "league_code": "ger.1",
+    "league": "German Bundesliga",
+    "event_id": "401884693",
+    "match": "Schalke 04 - Borussia Mönchengladbach",
+    "home_name": "Schalke 04",
+    "away_name": "Borussia Mönchengladbach",
+    "trigger_minutes": [
+      50
+    ],
+    "score_at_alert": "1-1",
+    "current_minute": 53,
+    "alerted_at": "2026-12-20T22:40:46.681675+03:00",
+    "attempts": 0
   }
 }
