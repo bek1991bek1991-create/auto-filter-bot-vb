@@ -1340,5 +1340,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-21T23:10:54.715031+03:00"
+  },
+  "esp.2:401883300": {
+    "date": "2026-12-22",
+    "league_code": "esp.2",
+    "league": "Spanish LALIGA 2",
+    "event_id": "401883300",
+    "match": "RC Celta Fortuna - Eldense",
+    "trigger_minutes": [
+      48
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-22T00:01:20.693584+03:00"
   }
 }
