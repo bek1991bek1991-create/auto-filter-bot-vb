@@ -1126,5 +1126,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-20T23:31:21.158368+03:00",
     "checked_at": "2026-12-20T23:31:21.158368+03:00"
+  },
+  "por.1:401885360": {
+    "date": "2026-12-21",
+    "league_code": "por.1",
+    "league": "por.1",
+    "event_id": "401885360",
+    "match": "Rio Ave - Benfica",
+    "home_name": "Rio Ave",
+    "away_name": "Benfica",
+    "final_home_goals": 2,
+    "final_away_goals": 5,
+    "final_total_goals": 7,
+    "final_score": "2-5",
+    "home_ht_goals": 1,
+    "away_ht_goals": 2,
+    "ht_score": "1-2",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "обе команды",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-22T00:03:02.310712+03:00",
+    "checked_at": "2026-12-22T00:03:02.310712+03:00"
   }
 }
