@@ -1299,6 +1299,20 @@
     "score_at_alert": "2-2",
     "current_minute": 53,
     "alerted_at": "2026-12-21T12:11:28.028089+03:00",
-    "attempts": 0
+    "attempts": 0,
+    "all_goal_minutes": [
+      14,
+      20,
+      25,
+      52,
+      56
+    ],
+    "goals_after_trigger": [
+      56
+    ],
+    "final_score": "2-3",
+    "result": "WIN",
+    "result_version": "v2-after-trigger",
+    "resolved_at": "2026-12-21T12:55:38.047048+03:00"
   }
 }
