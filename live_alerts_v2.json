@@ -1366,5 +1366,19 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-22T00:35:43.781241+03:00"
+  },
+  "por.1:401885362": {
+    "date": "2026-12-22",
+    "league_code": "por.1",
+    "league": "Portuguese Primeira Liga",
+    "event_id": "401885362",
+    "match": "FC Famalicao - FC Porto",
+    "trigger_minutes": [
+      50,
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-22T01:15:48.942725+03:00"
   }
 }
