@@ -1353,5 +1353,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-22T00:01:20.693584+03:00"
+  },
+  "esp.1:401882765": {
+    "date": "2026-12-22",
+    "league_code": "esp.1",
+    "league": "Spanish LALIGA",
+    "event_id": "401882765",
+    "match": "Athletic Club - Real Betis",
+    "trigger_minutes": [
+      49
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-22T00:35:43.781241+03:00"
   }
 }
