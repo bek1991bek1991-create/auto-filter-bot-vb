@@ -1314,5 +1314,18 @@
     "result": "WIN",
     "result_version": "v2-after-trigger",
     "resolved_at": "2026-12-21T12:55:38.047048+03:00"
+  },
+  "ksa.1:401900900": {
+    "date": "2026-12-21",
+    "league_code": "ksa.1",
+    "league": "Saudi Pro League",
+    "event_id": "401900900",
+    "match": "Al Riyadh - Al Hilal",
+    "trigger_minutes": [
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-21T19:15:50.348608+03:00"
   }
 }
