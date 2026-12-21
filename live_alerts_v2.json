@@ -1327,5 +1327,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-21T19:15:50.348608+03:00"
+  },
+  "por.1:401885360": {
+    "date": "2026-12-21",
+    "league_code": "por.1",
+    "league": "Portuguese Primeira Liga",
+    "event_id": "401885360",
+    "match": "Rio Ave - Benfica",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-21T23:10:54.715031+03:00"
   }
 }
