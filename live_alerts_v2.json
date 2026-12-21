@@ -1284,5 +1284,21 @@
     "current_minute": 55,
     "alerted_at": "2026-12-21T04:25:47.217348+03:00",
     "attempts": 1
+  },
+  "aus.1:401892117": {
+    "date": "2026-12-21",
+    "league_code": "aus.1",
+    "league": "Australian A-League Men",
+    "event_id": "401892117",
+    "match": "Macarthur FC - Central Coast Mariners FC",
+    "home_name": "Macarthur FC",
+    "away_name": "Central Coast Mariners FC",
+    "trigger_minutes": [
+      52
+    ],
+    "score_at_alert": "2-2",
+    "current_minute": 53,
+    "alerted_at": "2026-12-21T12:11:28.028089+03:00",
+    "attempts": 0
   }
 }
