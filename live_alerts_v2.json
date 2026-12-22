@@ -1380,5 +1380,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-22T01:15:48.942725+03:00"
+  },
+  "ind.1:401925378": {
+    "date": "2026-12-22",
+    "league_code": "ind.1",
+    "league": "Indian Super League",
+    "event_id": "401925378",
+    "match": "FC GOA - Mohun Bagan Super Giant",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-22T18:25:41.132326+03:00"
   }
 }
