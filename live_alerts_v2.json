@@ -1421,5 +1421,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-22T23:25:46.490959+03:00"
+  },
+  "ita.super_cup:401928184": {
+    "date": "2026-12-23",
+    "league_code": "ita.super_cup",
+    "league": "Italian Supercoppa",
+    "event_id": "401928184",
+    "match": "Internazionale - Lazio",
+    "trigger_minutes": [
+      56
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-23T00:31:02.279677+03:00"
   }
 }
