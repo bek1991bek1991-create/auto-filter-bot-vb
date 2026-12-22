@@ -292,5 +292,11 @@
     "match": "Rio Ave - Benfica",
     "league": "por.1",
     "sent_at": "2026-12-21T00:36:30.887699+03:00"
+  },
+  "sco.2:401878501": {
+    "date": "2026-12-23",
+    "match": "Arbroath - Inverness Caledonian Thistle",
+    "league": "sco.2",
+    "sent_at": "2026-12-23T00:27:49.145490+03:00"
   }
 }
