@@ -1393,5 +1393,33 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-22T18:25:41.132326+03:00"
+  },
+  "eng.trophy:401936562": {
+    "date": "2026-12-22",
+    "league_code": "eng.trophy",
+    "league": "English EFL Trophy",
+    "event_id": "401936562",
+    "match": "Barnet - Leicester City",
+    "trigger_minutes": [
+      46,
+      50,
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-22T23:25:46.490442+03:00"
+  },
+  "eng.trophy:401936575": {
+    "date": "2026-12-22",
+    "league_code": "eng.trophy",
+    "league": "English EFL Trophy",
+    "event_id": "401936575",
+    "match": "Notts County - Blackpool",
+    "trigger_minutes": [
+      50
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-22T23:25:46.490959+03:00"
   }
 }
