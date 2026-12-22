@@ -1434,5 +1434,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-23T00:31:02.279677+03:00"
+  },
+  "por.1:401885358": {
+    "date": "2026-12-23",
+    "league_code": "por.1",
+    "league": "Portuguese Primeira Liga",
+    "event_id": "401885358",
+    "match": "Sporting CP - Estoril",
+    "trigger_minutes": [
+      49
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-23T01:25:43.944402+03:00"
   }
 }
