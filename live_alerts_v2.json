@@ -1447,5 +1447,31 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-23T01:25:43.944402+03:00"
+  },
+  "bel.1:401878906": {
+    "date": "2026-12-26",
+    "league_code": "bel.1",
+    "league": "Belgian Pro League",
+    "event_id": "401878906",
+    "match": "Club Brugge - Royal Charleroi SC",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T16:55:35.866310+03:00"
+  },
+  "eng.2:401880075": {
+    "date": "2026-12-26",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401880075",
+    "match": "Bolton Wanderers - Burnley",
+    "trigger_minutes": [
+      47
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T16:55:35.867277+03:00"
   }
 }
