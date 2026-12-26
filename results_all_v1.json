@@ -1438,5 +1438,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-26T22:53:30.892882+03:00",
     "checked_at": "2026-12-26T22:53:30.892882+03:00"
+  },
+  "bel.1:401878899": {
+    "date": "2026-12-26",
+    "league_code": "bel.1",
+    "league": "bel.1",
+    "event_id": "401878899",
+    "match": "RAAL La Louvière - Waasland-Beveren",
+    "home_name": "RAAL La Louvière",
+    "away_name": "Waasland-Beveren",
+    "final_home_goals": 0,
+    "final_away_goals": 1,
+    "final_total_goals": 1,
+    "final_score": "0-1",
+    "home_ht_goals": 0,
+    "away_ht_goals": 0,
+    "ht_score": "0-0",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "никто, был 0:0",
+    "result_1h": "LOSE",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-27T00:55:10.642455+03:00",
+    "checked_at": "2026-12-27T00:55:10.642455+03:00"
   }
 }
