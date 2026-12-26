@@ -1414,5 +1414,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-26T20:20:48.900105+03:00",
     "checked_at": "2026-12-26T20:20:48.900105+03:00"
+  },
+  "sco.1:401878298": {
+    "date": "2026-12-26",
+    "league_code": "sco.1",
+    "league": "sco.1",
+    "event_id": "401878298",
+    "match": "Kilmarnock - Rangers",
+    "home_name": "Kilmarnock",
+    "away_name": "Rangers",
+    "final_home_goals": 1,
+    "final_away_goals": 4,
+    "final_total_goals": 5,
+    "final_score": "1-4",
+    "home_ht_goals": 0,
+    "away_ht_goals": 2,
+    "ht_score": "0-2",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "гости: Rangers",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-26T22:53:30.892882+03:00",
+    "checked_at": "2026-12-26T22:53:30.892882+03:00"
   }
 }
