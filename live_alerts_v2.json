@@ -1696,5 +1696,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-26T19:31:13.439253+03:00"
+  },
+  "eng.4:401880694": {
+    "date": "2026-12-26",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880694",
+    "match": "Fleetwood Town - Crewe Alexandra",
+    "trigger_minutes": [
+      50
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:52:48.664416+03:00"
   }
 }
