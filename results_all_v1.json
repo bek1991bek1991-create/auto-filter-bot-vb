@@ -1198,5 +1198,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-24T00:23:55.003810+03:00",
     "checked_at": "2026-12-24T00:23:55.003810+03:00"
+  },
+  "eng.4:401880692": {
+    "date": "2026-12-26",
+    "league_code": "eng.4",
+    "league": "eng.4",
+    "event_id": "401880692",
+    "match": "Rotherham United - Rochdale",
+    "home_name": "Rotherham United",
+    "away_name": "Rochdale",
+    "final_home_goals": 0,
+    "final_away_goals": 0,
+    "final_total_goals": 0,
+    "final_score": "0-0",
+    "home_ht_goals": null,
+    "away_ht_goals": null,
+    "ht_score": "нет данных",
+    "ht_source": "нет данных ESPN по 1-му тайму",
+    "scored_by": "нет надёжных данных ESPN по 1-му тайму",
+    "result_1h": "UNKNOWN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-26T18:19:11.304791+03:00",
+    "checked_at": "2026-12-26T18:19:11.304791+03:00"
   }
 }
