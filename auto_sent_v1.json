@@ -364,5 +364,41 @@
     "match": "Kilmarnock - Rangers",
     "league": "sco.1",
     "sent_at": "2026-12-26T00:29:27.143708+03:00"
+  },
+  "eng.1:401878736": {
+    "date": "2026-12-27",
+    "match": "Coventry City - Chelsea",
+    "league": "eng.1",
+    "sent_at": "2026-12-27T00:25:44.707206+03:00"
+  },
+  "eng.1:401879195": {
+    "date": "2026-12-27",
+    "match": "Manchester United - Nottingham Forest",
+    "league": "eng.1",
+    "sent_at": "2026-12-27T00:25:44.707255+03:00"
+  },
+  "eng.1:401878735": {
+    "date": "2026-12-27",
+    "match": "Crystal Palace - Arsenal",
+    "league": "eng.1",
+    "sent_at": "2026-12-27T00:25:44.707290+03:00"
+  },
+  "ita.2:401899470": {
+    "date": "2026-12-27",
+    "match": "Virtus Entella - Benevento",
+    "league": "ita.2",
+    "sent_at": "2026-12-27T00:25:45.020104+03:00"
+  },
+  "bel.1:401878900": {
+    "date": "2026-12-27",
+    "match": "KV Mechelen - Zulte-Waregem",
+    "league": "bel.1",
+    "sent_at": "2026-12-27T00:25:46.829524+03:00"
+  },
+  "aus.1:401892114": {
+    "date": "2026-12-27",
+    "match": "Adelaide United FC - Central Coast Mariners FC",
+    "league": "aus.1",
+    "sent_at": "2026-12-27T00:25:51.968643+03:00"
   }
 }
