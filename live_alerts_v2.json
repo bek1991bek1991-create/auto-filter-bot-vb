@@ -1473,5 +1473,176 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-26T16:55:35.867277+03:00"
+  },
+  "eng.1:401878734": {
+    "date": "2026-12-26",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401878734",
+    "match": "Fulham - Brighton & Hove Albion",
+    "trigger_minutes": [
+      50,
+      57
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:35.777231+03:00"
+  },
+  "eng.2:401880071": {
+    "date": "2026-12-26",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401880071",
+    "match": "Portsmouth - Watford",
+    "trigger_minutes": [
+      48
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:35.867628+03:00"
+  },
+  "eng.2:401879680": {
+    "date": "2026-12-26",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401879680",
+    "match": "Stoke City - Wrexham",
+    "trigger_minutes": [
+      59
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:35.869769+03:00"
+  },
+  "eng.3:401880045": {
+    "date": "2026-12-26",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880045",
+    "match": "Leicester City - AFC Wimbledon",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:36.006017+03:00"
+  },
+  "eng.3:401880044": {
+    "date": "2026-12-26",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880044",
+    "match": "Luton Town - Bromley",
+    "trigger_minutes": [
+      49,
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:36.006488+03:00"
+  },
+  "eng.3:401880043": {
+    "date": "2026-12-26",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880043",
+    "match": "Mansfield Town - Barnsley",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:36.017347+03:00"
+  },
+  "eng.3:401880041": {
+    "date": "2026-12-26",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880041",
+    "match": "Notts County - Cambridge United",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:36.335191+03:00"
+  },
+  "eng.3:401880039": {
+    "date": "2026-12-26",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880039",
+    "match": "Peterborough United - Wycombe Wanderers",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:36.336520+03:00"
+  },
+  "eng.3:401880038": {
+    "date": "2026-12-26",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880038",
+    "match": "Stevenage - Reading",
+    "trigger_minutes": [
+      50
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:36.337109+03:00"
+  },
+  "eng.4:401880700": {
+    "date": "2026-12-26",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880700",
+    "match": "Barnet - Colchester United",
+    "trigger_minutes": [
+      46
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:36.337630+03:00"
+  },
+  "eng.4:401880698": {
+    "date": "2026-12-26",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880698",
+    "match": "Cheltenham Town - Port Vale",
+    "trigger_minutes": [
+      57
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:36.619633+03:00"
+  },
+  "eng.5:401889130": {
+    "date": "2026-12-26",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889130",
+    "match": "Harrogate Town - FC Halifax Town",
+    "trigger_minutes": [
+      46
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:36.893072+03:00"
+  },
+  "eng.5:401889126": {
+    "date": "2026-12-26",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889126",
+    "match": "Solihull Moors - Tamworth",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:25:36.894600+03:00"
   }
 }
