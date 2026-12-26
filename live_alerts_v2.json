@@ -1709,5 +1709,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-26T19:52:48.664416+03:00"
+  },
+  "eng.1:401878733": {
+    "date": "2026-12-26",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401878733",
+    "match": "Hull City - Liverpool",
+    "trigger_minutes": [
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T21:55:38.996512+03:00"
   }
 }
