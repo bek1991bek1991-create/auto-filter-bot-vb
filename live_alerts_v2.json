@@ -1644,5 +1644,57 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-26T19:25:36.894600+03:00"
+  },
+  "eng.3:401880042": {
+    "date": "2026-12-26",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880042",
+    "match": "Milton Keynes Dons - Leyton Orient",
+    "trigger_minutes": [
+      49
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:31:13.042418+03:00"
+  },
+  "eng.4:401880699": {
+    "date": "2026-12-26",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880699",
+    "match": "Bristol Rovers - Walsall",
+    "trigger_minutes": [
+      46
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:31:13.043058+03:00"
+  },
+  "eng.4:401880693": {
+    "date": "2026-12-26",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880693",
+    "match": "Oldham Athletic - York City",
+    "trigger_minutes": [
+      59
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:31:13.274017+03:00"
+  },
+  "eng.5:401889125": {
+    "date": "2026-12-26",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889125",
+    "match": "Yeovil Town - Sutton United",
+    "trigger_minutes": [
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-26T19:31:13.439253+03:00"
   }
 }
