@@ -1294,5 +1294,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-27T18:25:35.139296+03:00"
+  },
+  "ita.2:401899474": {
+    "date": "2026-12-27",
+    "league_code": "ita.2",
+    "league": "Italian Serie B",
+    "event_id": "401899474",
+    "match": "Mantova - Padova",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-27T18:31:02.871019+03:00"
   }
 }
