@@ -1320,5 +1320,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-27T20:01:15.828791+03:00"
+  },
+  "ita.2:401899476": {
+    "date": "2026-12-27",
+    "league_code": "ita.2",
+    "league": "Italian Serie B",
+    "event_id": "401899476",
+    "match": "Cesena - Pisa",
+    "trigger_minutes": [
+      48
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-27T20:40:45.900317+03:00"
   }
 }
