@@ -1242,5 +1242,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-27T06:31:12.974477+03:00"
+  },
+  "aus.1:401892115": {
+    "date": "2026-12-27",
+    "league_code": "aus.1",
+    "league": "Australian A-League Men",
+    "event_id": "401892115",
+    "match": "Melbourne City FC - Auckland FC",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-27T11:25:49.456606+03:00"
   }
 }
