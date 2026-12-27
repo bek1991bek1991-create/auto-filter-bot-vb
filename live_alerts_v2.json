@@ -1360,5 +1360,19 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-27T22:40:10.761973+03:00"
+  },
+  "ita.2:401899472": {
+    "date": "2026-12-27",
+    "league_code": "ita.2",
+    "league": "Italian Serie B",
+    "event_id": "401899472",
+    "match": "Sampdoria - Hellas Verona",
+    "trigger_minutes": [
+      48,
+      59
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-27T23:01:12.130905+03:00"
   }
 }
