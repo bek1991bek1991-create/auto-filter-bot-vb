@@ -1268,5 +1268,31 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-27T13:25:36.790381+03:00"
+  },
+  "eng.1:401878736": {
+    "date": "2026-12-27",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401878736",
+    "match": "Coventry City - Chelsea",
+    "trigger_minutes": [
+      56
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-27T18:25:35.138023+03:00"
+  },
+  "ita.2:401899475": {
+    "date": "2026-12-27",
+    "league_code": "ita.2",
+    "league": "Italian Serie B",
+    "event_id": "401899475",
+    "match": "Cremonese - Ascoli",
+    "trigger_minutes": [
+      59
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-27T18:25:35.139296+03:00"
   }
 }
