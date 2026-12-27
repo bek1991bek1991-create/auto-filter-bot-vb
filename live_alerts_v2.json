@@ -1347,5 +1347,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-27T20:55:41.976366+03:00"
+  },
+  "bel.1:401878900": {
+    "date": "2026-12-27",
+    "league_code": "bel.1",
+    "league": "Belgian Pro League",
+    "event_id": "401878900",
+    "match": "KV Mechelen - Zulte-Waregem",
+    "trigger_minutes": [
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-27T22:40:10.761973+03:00"
   }
 }
