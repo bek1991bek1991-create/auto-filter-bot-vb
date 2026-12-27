@@ -1229,5 +1229,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-26T22:10:48.366473+03:00"
+  },
+  "crc.1:401915248": {
+    "date": "2026-12-27",
+    "league_code": "crc.1",
+    "league": "Costa Rican Primera Division",
+    "event_id": "401915248",
+    "match": "Cartaginés - Alajuelense",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-27T06:31:12.974477+03:00"
   }
 }
