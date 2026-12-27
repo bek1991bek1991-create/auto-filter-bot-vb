@@ -1307,5 +1307,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-27T18:31:02.871019+03:00"
+  },
+  "por.1:401885351": {
+    "date": "2026-12-27",
+    "league_code": "por.1",
+    "league": "Portuguese Primeira Liga",
+    "event_id": "401885351",
+    "match": "Santa Clara - Estrela",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-27T20:01:15.828791+03:00"
   }
 }
