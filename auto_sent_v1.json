@@ -400,5 +400,11 @@
     "match": "Adelaide United FC - Central Coast Mariners FC",
     "league": "aus.1",
     "sent_at": "2026-12-27T00:25:51.968643+03:00"
+  },
+  "por.1:401885354": {
+    "date": "2026-12-28",
+    "match": "Maritimo - Braga",
+    "league": "por.1",
+    "sent_at": "2026-12-28T00:25:41.568236+03:00"
   }
 }
