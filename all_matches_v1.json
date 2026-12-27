@@ -4952,11 +4952,11 @@
     "kickoff": "2026-12-27T19:00Z",
     "passed_filter": true,
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
-    "home_rank": 19,
+    "home_rank": 20,
     "away_rank": 1,
     "total_teams": 20,
     "first_seen_at": "2026-12-27T00:25:44.707266+03:00",
-    "last_seen_at": "2026-12-27T20:25:04.300451+03:00"
+    "last_seen_at": "2026-12-27T21:30:13.327047+03:00"
   },
   "ita.2:401899473": {
     "date": "2026-12-27",
@@ -5123,11 +5123,11 @@
     "kickoff": "2026-12-27T18:30Z",
     "passed_filter": false,
     "filter_reason": "аутсайдер не дома",
-    "home_rank": 10,
-    "away_rank": 13,
+    "home_rank": 11,
+    "away_rank": 14,
     "total_teams": 20,
     "first_seen_at": "2026-12-27T00:25:45.020116+03:00",
-    "last_seen_at": "2026-12-27T20:25:05.269360+03:00"
+    "last_seen_at": "2026-12-27T21:30:13.659361+03:00"
   },
   "por.1:401885351": {
     "date": "2026-12-27",
