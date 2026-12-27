@@ -1333,5 +1333,19 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-27T20:40:45.900317+03:00"
+  },
+  "eng.1:401879195": {
+    "date": "2026-12-27",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401879195",
+    "match": "Manchester United - Nottingham Forest",
+    "trigger_minutes": [
+      47,
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-27T20:55:41.976366+03:00"
   }
 }
