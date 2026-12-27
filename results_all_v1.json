@@ -1558,5 +1558,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-27T22:09:02.998990+03:00",
     "checked_at": "2026-12-27T22:09:02.998990+03:00"
+  },
+  "bel.1:401878900": {
+    "date": "2026-12-27",
+    "league_code": "bel.1",
+    "league": "bel.1",
+    "event_id": "401878900",
+    "match": "KV Mechelen - Zulte-Waregem",
+    "home_name": "KV Mechelen",
+    "away_name": "Zulte-Waregem",
+    "final_home_goals": 2,
+    "final_away_goals": 1,
+    "final_total_goals": 3,
+    "final_score": "2-1",
+    "home_ht_goals": 0,
+    "away_ht_goals": 0,
+    "ht_score": "0-0",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "никто, был 0:0",
+    "result_1h": "LOSE",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-27T23:17:15.160571+03:00",
+    "checked_at": "2026-12-27T23:17:15.160571+03:00"
   }
 }
