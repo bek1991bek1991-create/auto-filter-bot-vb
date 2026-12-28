@@ -626,5 +626,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-27T23:01:12.130905+03:00"
+  },
+  "aus.1:401892113": {
+    "date": "2026-12-28",
+    "league_code": "aus.1",
+    "league": "Australian A-League Men",
+    "event_id": "401892113",
+    "match": "Sydney FC - Macarthur FC",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-28T12:25:40.458166+03:00"
   }
 }
