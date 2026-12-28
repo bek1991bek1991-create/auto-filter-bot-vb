@@ -639,5 +639,44 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-28T12:25:40.458166+03:00"
+  },
+  "eng.5:401889124": {
+    "date": "2026-12-28",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889124",
+    "match": "AFC Fylde - Gateshead",
+    "trigger_minutes": [
+      57
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-28T19:25:44.295994+03:00"
+  },
+  "eng.5:401889120": {
+    "date": "2026-12-28",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889120",
+    "match": "FC Halifax Town - Scunthorpe United",
+    "trigger_minutes": [
+      50
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-28T19:25:44.909416+03:00"
+  },
+  "eng.5:401889115": {
+    "date": "2026-12-28",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889115",
+    "match": "Woking - Yeovil Town",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-28T19:25:45.196244+03:00"
   }
 }
