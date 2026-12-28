@@ -659,5 +659,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-28T22:25:45.502485+03:00"
+  },
+  "por.1:401885352": {
+    "date": "2026-12-29",
+    "league_code": "por.1",
+    "league": "Portuguese Primeira Liga",
+    "event_id": "401885352",
+    "match": "FC Porto - C.D. Nacional",
+    "trigger_minutes": [
+      49
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-29T01:15:53.114298+03:00"
   }
 }
