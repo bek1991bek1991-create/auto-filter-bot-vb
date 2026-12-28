@@ -678,5 +678,60 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-28T19:25:45.196244+03:00"
+  },
+  "eng.5:401889123": {
+    "date": "2026-12-28",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889123",
+    "match": "Altrincham - Barrow",
+    "trigger_minutes": [
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-28T19:31:31.427305+03:00"
+  },
+  "eng.5:401889121": {
+    "date": "2026-12-28",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889121",
+    "match": "Carlisle United - Hartlepool United",
+    "trigger_minutes": [
+      46,
+      48
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-28T19:31:31.427730+03:00"
+  },
+  "eng.5:401889117": {
+    "date": "2026-12-28",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889117",
+    "match": "Tamworth - Kidderminster Harriers",
+    "trigger_minutes": [
+      55,
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-28T19:31:31.431546+03:00"
+  },
+  "eng.5:401889114": {
+    "date": "2026-12-28",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889114",
+    "match": "Worthing - Aldershot Town",
+    "trigger_minutes": [
+      59,
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-28T19:31:31.431863+03:00"
   }
 }
