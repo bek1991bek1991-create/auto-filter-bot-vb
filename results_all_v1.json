@@ -1606,5 +1606,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-27T23:56:19.500700+03:00",
     "checked_at": "2026-12-27T23:56:19.500700+03:00"
+  },
+  "por.1:401885354": {
+    "date": "2026-12-28",
+    "league_code": "por.1",
+    "league": "por.1",
+    "event_id": "401885354",
+    "match": "Maritimo - Braga",
+    "home_name": "Maritimo",
+    "away_name": "Braga",
+    "final_home_goals": 0,
+    "final_away_goals": 2,
+    "final_total_goals": 2,
+    "final_score": "0-2",
+    "home_ht_goals": 0,
+    "away_ht_goals": 0,
+    "ht_score": "0-0",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "никто, был 0:0",
+    "result_1h": "LOSE",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-28T23:03:40.407439+03:00",
+    "checked_at": "2026-12-28T23:03:40.407439+03:00"
   }
 }
