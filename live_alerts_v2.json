@@ -802,5 +802,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-30T00:15:54.139353+03:00"
+  },
+  "eng.2:401879677": {
+    "date": "2026-12-30",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401879677",
+    "match": "Birmingham City - Cardiff City",
+    "trigger_minutes": [
+      46
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-30T00:31:09.406563+03:00"
   }
 }
