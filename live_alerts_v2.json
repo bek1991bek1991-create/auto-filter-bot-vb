@@ -685,5 +685,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-29T13:15:53.526415+03:00"
+  },
+  "eng.2:401879666": {
+    "date": "2026-12-29",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401879666",
+    "match": "Wrexham - Blackburn Rovers",
+    "trigger_minutes": [
+      59
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-29T22:26:03.973891+03:00"
   }
 }
