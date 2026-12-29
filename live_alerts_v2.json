@@ -643,5 +643,98 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-29T23:31:08.520582+03:00"
+  },
+  "eng.2:401879667": {
+    "date": "2026-12-30",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401879667",
+    "match": "West Bromwich Albion - Preston North End",
+    "trigger_minutes": [
+      57
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-30T00:10:50.772880+03:00"
+  },
+  "eng.3:401880027": {
+    "date": "2026-12-30",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880027",
+    "match": "Wycombe Wanderers - Stevenage",
+    "trigger_minutes": [
+      52
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-30T00:10:57.142275+03:00"
+  },
+  "eng.4:401880688": {
+    "date": "2026-12-30",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880688",
+    "match": "Accrington Stanley - Rotherham United",
+    "trigger_minutes": [
+      50
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-30T00:10:57.143418+03:00"
+  },
+  "eng.4:401880687": {
+    "date": "2026-12-30",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880687",
+    "match": "Colchester United - Crawley Town",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-30T00:10:57.144003+03:00"
+  },
+  "eng.4:401880685": {
+    "date": "2026-12-30",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880685",
+    "match": "Gillingham - Barnet",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-30T00:10:57.145131+03:00"
+  },
+  "eng.4:401880677": {
+    "date": "2026-12-30",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880677",
+    "match": "York City - Fleetwood Town",
+    "trigger_minutes": [
+      47,
+      52,
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-30T00:10:57.149496+03:00"
+  },
+  "eng.5:401889116": {
+    "date": "2026-12-30",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889116",
+    "match": "Wealdstone - Eastleigh",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-30T00:10:57.150679+03:00"
   }
 }
