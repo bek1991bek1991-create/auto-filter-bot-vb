@@ -1630,5 +1630,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-28T23:03:40.407439+03:00",
     "checked_at": "2026-12-28T23:03:40.407439+03:00"
+  },
+  "aus.1:401892112": {
+    "date": "2026-12-29",
+    "league_code": "aus.1",
+    "league": "aus.1",
+    "event_id": "401892112",
+    "match": "Melbourne Victory - Wellington Phoenix",
+    "home_name": "Melbourne Victory",
+    "away_name": "Wellington Phoenix",
+    "final_home_goals": 1,
+    "final_away_goals": 2,
+    "final_total_goals": 3,
+    "final_score": "1-2",
+    "home_ht_goals": 0,
+    "away_ht_goals": 2,
+    "ht_score": "0-2",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "гости: Wellington Phoenix",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-29T14:33:37.723322+03:00",
+    "checked_at": "2026-12-29T14:33:37.723322+03:00"
   }
 }
