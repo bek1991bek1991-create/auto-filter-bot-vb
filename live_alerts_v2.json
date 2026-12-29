@@ -698,5 +698,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-29T22:26:03.973891+03:00"
+  },
+  "por.1:401885357": {
+    "date": "2026-12-29",
+    "league_code": "por.1",
+    "league": "Portuguese Primeira Liga",
+    "event_id": "401885357",
+    "match": "Casa Pia - FC Famalicao",
+    "trigger_minutes": [
+      53
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-29T23:10:50.135628+03:00"
   }
 }
