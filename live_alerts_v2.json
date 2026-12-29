@@ -711,5 +711,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-29T23:10:50.135628+03:00"
+  },
+  "eng.5:401889119": {
+    "date": "2026-12-29",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889119",
+    "match": "Forest Green Rovers - Solihull Moors",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-29T23:31:08.520582+03:00"
   }
 }
