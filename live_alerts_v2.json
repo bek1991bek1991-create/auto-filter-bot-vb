@@ -672,5 +672,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-29T01:15:53.114298+03:00"
+  },
+  "aus.1:401892112": {
+    "date": "2026-12-29",
+    "league_code": "aus.1",
+    "league": "Australian A-League Men",
+    "event_id": "401892112",
+    "match": "Melbourne Victory - Wellington Phoenix",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-29T13:15:53.526415+03:00"
   }
 }
