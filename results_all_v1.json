@@ -1654,5 +1654,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-29T14:33:37.723322+03:00",
     "checked_at": "2026-12-29T14:33:37.723322+03:00"
+  },
+  "por.1:401885357": {
+    "date": "2026-12-29",
+    "league_code": "por.1",
+    "league": "por.1",
+    "event_id": "401885357",
+    "match": "Casa Pia - FC Famalicao",
+    "home_name": "Casa Pia",
+    "away_name": "FC Famalicao",
+    "final_home_goals": 2,
+    "final_away_goals": 2,
+    "final_total_goals": 4,
+    "final_score": "2-2",
+    "home_ht_goals": 1,
+    "away_ht_goals": 1,
+    "ht_score": "1-1",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "обе команды",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-30T00:05:14.695010+03:00",
+    "checked_at": "2026-12-30T00:05:14.695010+03:00"
   }
 }
