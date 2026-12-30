@@ -6439,5 +6439,43 @@
     "total_teams": 12,
     "first_seen_at": "2026-12-30T00:32:11.803489+03:00",
     "last_seen_at": "2026-12-30T10:58:57.769746+03:00"
+  },
+  "aus.1:401892110": {
+    "date": "2026-12-31",
+    "league_code": "aus.1",
+    "league_name": "aus.1",
+    "event_id": "401892110",
+    "match": "Central Coast Mariners FC - Melbourne City FC",
+    "home_name": "Central Coast Mariners FC",
+    "away_name": "Melbourne City FC",
+    "home_id": "5325",
+    "away_id": "11143",
+    "kickoff": "2026-12-31T08:00Z",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "home_rank": 10,
+    "away_rank": 5,
+    "total_teams": 12,
+    "first_seen_at": "2026-12-31T00:31:52.920318+03:00",
+    "last_seen_at": "2026-12-31T00:31:52.920328+03:00"
+  },
+  "aus.1:401892109": {
+    "date": "2026-12-31",
+    "league_code": "aus.1",
+    "league_name": "aus.1",
+    "event_id": "401892109",
+    "match": "Auckland FC - Adelaide United FC",
+    "home_name": "Auckland FC",
+    "away_name": "Adelaide United FC",
+    "home_id": "22344",
+    "away_id": "5321",
+    "kickoff": "2027-01-01T04:00Z",
+    "passed_filter": false,
+    "filter_reason": "аутсайдер не дома",
+    "home_rank": 7,
+    "away_rank": 11,
+    "total_teams": 12,
+    "first_seen_at": "2026-12-31T00:31:52.920381+03:00",
+    "last_seen_at": "2026-12-31T00:31:52.920383+03:00"
   }
 }

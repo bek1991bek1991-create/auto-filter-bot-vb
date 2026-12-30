@@ -532,5 +532,11 @@
     "match": "St Johnstone - Heart of Midlothian",
     "league": "sco.1",
     "sent_at": "2026-12-30T00:32:06.337782+03:00"
+  },
+  "aus.1:401892110": {
+    "date": "2026-12-31",
+    "match": "Central Coast Mariners FC - Melbourne City FC",
+    "league": "aus.1",
+    "sent_at": "2026-12-31T00:31:52.920374+03:00"
   }
 }
