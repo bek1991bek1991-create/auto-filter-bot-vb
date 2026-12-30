@@ -841,5 +841,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-30T13:10:47.742310+03:00"
+  },
+  "eng.1:401879187": {
+    "date": "2026-12-30",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401879187",
+    "match": "Newcastle United - Nottingham Forest",
+    "trigger_minutes": [
+      49
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-30T23:55:44.817922+03:00"
   }
 }
