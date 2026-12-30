@@ -828,5 +828,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-30T00:41:07.630633+03:00"
+  },
+  "aus.1:401892111": {
+    "date": "2026-12-30",
+    "league_code": "aus.1",
+    "league": "Australian A-League Men",
+    "event_id": "401892111",
+    "match": "Brisbane Roar FC - Perth Glory FC",
+    "trigger_minutes": [
+      56
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-30T13:10:47.742310+03:00"
   }
 }
