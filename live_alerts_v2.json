@@ -828,5 +828,31 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-30T23:55:44.817922+03:00"
+  },
+  "eng.1:401879189": {
+    "date": "2026-12-31",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401879189",
+    "match": "Ipswich Town - Chelsea",
+    "trigger_minutes": [
+      50
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-31T00:40:52.128513+03:00"
+  },
+  "por.1:401885356": {
+    "date": "2026-12-31",
+    "league_code": "por.1",
+    "league": "Portuguese Primeira Liga",
+    "event_id": "401885356",
+    "match": "Estoril - Alverca",
+    "trigger_minutes": [
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-31T00:40:52.164703+03:00"
   }
 }
