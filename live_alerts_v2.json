@@ -893,5 +893,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-31T19:40:48.762984+03:00"
+  },
+  "ksa.1:401900843": {
+    "date": "2026-12-31",
+    "league_code": "ksa.1",
+    "league": "Saudi Pro League",
+    "event_id": "401900843",
+    "match": "Al Ittihad - Al Taawoun",
+    "trigger_minutes": [
+      57
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-31T21:31:02.722926+03:00"
   }
 }
