@@ -880,5 +880,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-31T17:35:35.964044+03:00"
+  },
+  "ksa.1:401900842": {
+    "date": "2026-12-31",
+    "league_code": "ksa.1",
+    "league": "Saudi Pro League",
+    "event_id": "401900842",
+    "match": "Al Kholood - Al Hazem",
+    "trigger_minutes": [
+      60
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-31T19:40:48.762984+03:00"
   }
 }
