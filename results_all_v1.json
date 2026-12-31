@@ -2134,5 +2134,29 @@
     "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
     "finished_at": "2026-12-31T01:58:32.245597+03:00",
     "checked_at": "2026-12-31T01:58:32.245597+03:00"
+  },
+  "aus.1:401892110": {
+    "date": "2026-12-31",
+    "league_code": "aus.1",
+    "league": "aus.1",
+    "event_id": "401892110",
+    "match": "Central Coast Mariners FC - Melbourne City FC",
+    "home_name": "Central Coast Mariners FC",
+    "away_name": "Melbourne City FC",
+    "final_home_goals": 2,
+    "final_away_goals": 5,
+    "final_total_goals": 7,
+    "final_score": "2-5",
+    "home_ht_goals": 0,
+    "away_ht_goals": 2,
+    "ht_score": "0-2",
+    "ht_source": "ESPN summary: счёт 1-го тайма",
+    "scored_by": "гости: Melbourne City FC",
+    "result_1h": "WIN",
+    "ht_version": "v3-scoringplay",
+    "passed_filter": true,
+    "filter_reason": "прошёл фильтр: аутсайдер дома + зона вылета",
+    "finished_at": "2026-12-31T13:36:56.612829+03:00",
+    "checked_at": "2026-12-31T13:36:56.612829+03:00"
   }
 }
