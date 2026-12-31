@@ -854,5 +854,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-31T00:40:52.164703+03:00"
+  },
+  "aus.1:401892110": {
+    "date": "2026-12-31",
+    "league_code": "aus.1",
+    "league": "Australian A-League Men",
+    "event_id": "401892110",
+    "match": "Central Coast Mariners FC - Melbourne City FC",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-31T12:25:57.340953+03:00"
   }
 }
