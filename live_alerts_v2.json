@@ -867,5 +867,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-31T12:25:57.340953+03:00"
+  },
+  "ksa.1:401900844": {
+    "date": "2026-12-31",
+    "league_code": "ksa.1",
+    "league": "Saudi Pro League",
+    "event_id": "401900844",
+    "match": "Al Ettifaq - Al Fayha",
+    "trigger_minutes": [
+      56
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2026-12-31T17:35:35.964044+03:00"
   }
 }
