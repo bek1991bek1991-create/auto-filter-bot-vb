@@ -919,5 +919,137 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-01T18:25:37.782265+03:00"
+  },
+  "eng.2:401879664": {
+    "date": "2027-01-01",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401879664",
+    "match": "Bristol City - West Ham United",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:25:58.618702+03:00"
+  },
+  "eng.2:401879661": {
+    "date": "2027-01-01",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401879661",
+    "match": "Middlesbrough - Preston North End",
+    "trigger_minutes": [
+      48,
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:25:58.619744+03:00"
+  },
+  "eng.2:401879659": {
+    "date": "2027-01-01",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401879659",
+    "match": "Norwich City - Lincoln City",
+    "trigger_minutes": [
+      53,
+      59
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:25:58.620216+03:00"
+  },
+  "eng.2:401879658": {
+    "date": "2027-01-01",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401879658",
+    "match": "Southampton - Cardiff City",
+    "trigger_minutes": [
+      53
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:25:58.620555+03:00"
+  },
+  "eng.2:401880563": {
+    "date": "2027-01-01",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401880563",
+    "match": "West Bromwich Albion - Stoke City",
+    "trigger_minutes": [
+      57
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:25:58.621861+03:00"
+  },
+  "eng.3:401880024": {
+    "date": "2027-01-01",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880024",
+    "match": "Barnsley - Notts County",
+    "trigger_minutes": [
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:25:59.142989+03:00"
+  },
+  "eng.3:401880018": {
+    "date": "2027-01-01",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880018",
+    "match": "Reading - Milton Keynes Dons",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:25:59.144417+03:00"
+  },
+  "eng.4:401880674": {
+    "date": "2027-01-01",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880674",
+    "match": "Crewe Alexandra - Oldham Athletic",
+    "trigger_minutes": [
+      53
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:25:59.146265+03:00"
+  },
+  "eng.4:401880671": {
+    "date": "2027-01-01",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880671",
+    "match": "Newport County - Barnet",
+    "trigger_minutes": [
+      48
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:25:59.146888+03:00"
+  },
+  "eng.4:401880665": {
+    "date": "2027-01-01",
+    "league_code": "eng.4",
+    "league": "English League Two",
+    "event_id": "401880665",
+    "match": "York City - Salford City",
+    "trigger_minutes": [
+      53
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:25:59.148469+03:00"
   }
 }
