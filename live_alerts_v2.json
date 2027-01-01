@@ -906,5 +906,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2026-12-31T21:31:02.722926+03:00"
+  },
+  "ksa.1:401900838": {
+    "date": "2027-01-01",
+    "league_code": "ksa.1",
+    "league": "Saudi Pro League",
+    "event_id": "401900838",
+    "match": "Neom SC - Al Ahli",
+    "trigger_minutes": [
+      49
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T18:25:37.782265+03:00"
   }
 }
