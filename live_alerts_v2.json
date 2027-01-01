@@ -1077,5 +1077,19 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-01T19:30:59.672995+03:00"
+  },
+  "eng.2:401879663": {
+    "date": "2027-01-01",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401879663",
+    "match": "Burnley - Sheffield United",
+    "trigger_minutes": [
+      54,
+      56
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T21:55:34.453192+03:00"
   }
 }
