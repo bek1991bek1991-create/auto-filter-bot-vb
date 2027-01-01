@@ -1051,5 +1051,31 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-01T19:25:59.148469+03:00"
+  },
+  "eng.2:401879665": {
+    "date": "2027-01-01",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401879665",
+    "match": "Birmingham City - Portsmouth",
+    "trigger_minutes": [
+      57
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:30:59.670950+03:00"
+  },
+  "eng.2:401880564": {
+    "date": "2027-01-01",
+    "league_code": "eng.2",
+    "league": "English League Championship",
+    "event_id": "401880564",
+    "match": "Wrexham - Bolton Wanderers",
+    "trigger_minutes": [
+      56
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-01T19:30:59.672995+03:00"
   }
 }
