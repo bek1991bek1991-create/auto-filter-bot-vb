@@ -1133,5 +1133,19 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-02T17:30:56.323672+03:00"
+  },
+  "ksa.1:401900841": {
+    "date": "2027-01-02",
+    "league_code": "ksa.1",
+    "league": "Saudi Pro League",
+    "event_id": "401900841",
+    "match": "Al Faisaly - Al Riyadh",
+    "trigger_minutes": [
+      55,
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T17:58:44.160366+03:00"
   }
 }
