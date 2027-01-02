@@ -1091,5 +1091,18 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-01T21:55:34.453192+03:00"
+  },
+  "ita.1:401875057": {
+    "date": "2027-01-02",
+    "league_code": "ita.1",
+    "league": "Italian Serie A",
+    "event_id": "401875057",
+    "match": "Cagliari - Genoa",
+    "trigger_minutes": [
+      47
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T16:01:05.736048+03:00"
   }
 }
