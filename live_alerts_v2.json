@@ -1147,5 +1147,19 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-02T17:58:44.160366+03:00"
+  },
+  "ita.1:401875014": {
+    "date": "2027-01-02",
+    "league_code": "ita.1",
+    "league": "Italian Serie A",
+    "event_id": "401875014",
+    "match": "Fiorentina - Lazio",
+    "trigger_minutes": [
+      49,
+      53
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T18:29:08.428848+03:00"
   }
 }
