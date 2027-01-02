@@ -1104,5 +1104,20 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-02T16:01:05.736048+03:00"
+  },
+  "eng.1:401878728": {
+    "date": "2027-01-02",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401878728",
+    "match": "Brighton & Hove Albion - Manchester United",
+    "trigger_minutes": [
+      47,
+      49,
+      51
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T16:54:06.996203+03:00"
   }
 }
