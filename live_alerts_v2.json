@@ -1119,5 +1119,19 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-02T16:54:06.996203+03:00"
+  },
+  "eng.5:401889105": {
+    "date": "2027-01-02",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889105",
+    "match": "Wealdstone - Aldershot Town",
+    "trigger_minutes": [
+      49,
+      57
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T17:30:56.323672+03:00"
   }
 }
