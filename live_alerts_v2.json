@@ -1279,5 +1279,19 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-02T19:40:44.417688+03:00"
+  },
+  "ita.1:401875076": {
+    "date": "2027-01-02",
+    "league_code": "ita.1",
+    "league": "Italian Serie A",
+    "event_id": "401875076",
+    "match": "AS Roma - Frosinone",
+    "trigger_minutes": [
+      48,
+      52
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T21:31:15.544130+03:00"
   }
 }
