@@ -1161,5 +1161,109 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-02T18:29:08.428848+03:00"
+  },
+  "eng.1:401879185": {
+    "date": "2027-01-02",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401879185",
+    "match": "Arsenal - Ipswich Town",
+    "trigger_minutes": [
+      54
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T19:25:34.389284+03:00"
+  },
+  "eng.1:401879184": {
+    "date": "2027-01-02",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401879184",
+    "match": "Brentford - Crystal Palace",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T19:25:34.425180+03:00"
+  },
+  "eng.1:401879178": {
+    "date": "2027-01-02",
+    "league_code": "eng.1",
+    "league": "English Premier League",
+    "event_id": "401879178",
+    "match": "Sunderland - Hull City",
+    "trigger_minutes": [
+      50
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T19:25:34.435503+03:00"
+  },
+  "eng.3:401880021": {
+    "date": "2027-01-02",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880021",
+    "match": "Cambridge United - Mansfield Town",
+    "trigger_minutes": [
+      49
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T19:25:34.435958+03:00"
+  },
+  "eng.3:401880016": {
+    "date": "2027-01-02",
+    "league_code": "eng.3",
+    "league": "English League One",
+    "event_id": "401880016",
+    "match": "Stockport County - Burton Albion",
+    "trigger_minutes": [
+      53
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T19:25:34.485819+03:00"
+  },
+  "eng.5:401889111": {
+    "date": "2027-01-02",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889111",
+    "match": "Boston United - Eastleigh",
+    "trigger_minutes": [
+      49
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T19:25:34.503408+03:00"
+  },
+  "eng.5:401889106": {
+    "date": "2027-01-02",
+    "league_code": "eng.5",
+    "league": "English National League",
+    "event_id": "401889106",
+    "match": "Tamworth - Gateshead",
+    "trigger_minutes": [
+      58
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T19:25:34.550196+03:00"
+  },
+  "sco.1:401878287": {
+    "date": "2027-01-02",
+    "league_code": "sco.1",
+    "league": "Scottish Premiership",
+    "event_id": "401878287",
+    "match": "Motherwell - St Johnstone",
+    "trigger_minutes": [
+      47
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T19:25:34.828534+03:00"
   }
 }
