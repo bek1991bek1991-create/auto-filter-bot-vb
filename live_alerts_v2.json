@@ -1265,5 +1265,19 @@
     "missed": true,
     "missed_reason": "обнаружено слишком поздно",
     "seen_at": "2027-01-02T19:25:34.828534+03:00"
+  },
+  "esp.2:401883075": {
+    "date": "2027-01-02",
+    "league_code": "esp.2",
+    "league": "Spanish LALIGA 2",
+    "event_id": "401883075",
+    "match": "Girona - CD Sabadell",
+    "trigger_minutes": [
+      51,
+      55
+    ],
+    "missed": true,
+    "missed_reason": "обнаружено слишком поздно",
+    "seen_at": "2027-01-02T19:40:44.417688+03:00"
   }
 }
